@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "PyLearn — изучение Python",
+  "short_name": "PyLearn",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f7f3",
+  "theme_color": "#42794c",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

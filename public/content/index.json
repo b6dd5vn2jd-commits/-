@@ -1,0 +1,21 @@
+{
+  "levels": [
+    {
+      "id": "2",
+      "title": "Уровень 2",
+      "modules": [
+        {
+          "id": "2.1",
+          "title": "Функции",
+          "lessons": [
+            {
+              "id": "2.1-functions-intro",
+              "title": "Функции: первые шаги",
+              "file": "2.1-functions-intro.json"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

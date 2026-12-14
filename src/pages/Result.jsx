@@ -1,0 +1,1 @@
+export default function Result({lesson,onNext}){return <section className="page"><h1>Теория просмотрена!</h1><p>{lesson.title}</p><div className="panel">⚡ 0 XP · Ошибки: 0</div><small>Проверка заданий пока не подключена.</small><button className="primary" onClick={onNext}>Дальше</button></section>}

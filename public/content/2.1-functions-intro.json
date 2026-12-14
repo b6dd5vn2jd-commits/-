@@ -1,0 +1,44 @@
+{
+  "id": "2.1-functions-intro",
+  "module": "2.1",
+  "title": "Функции: первые шаги",
+  "theory": "Функция — именованный блок кода, который можно вызывать много раз. Она принимает параметры и может вернуть результат через return.",
+  "example": "def greet(name):\n    return f'Привет, {name}!'\n\nprint(greet('мир'))",
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какое слово возвращает значение из функции?",
+      "options": [
+        "print",
+        "return",
+        "def"
+      ],
+      "answer": 1,
+      "explain": "return завершает функцию и отдаёт результат."
+    },
+    {
+      "type": "fill",
+      "code": "def add(a, b):\n    ___ a + b",
+      "answers": [
+        "return"
+      ],
+      "explain": "Без return функция вернёт None."
+    },
+    {
+      "type": "predict",
+      "code": "def f(x):\n    return x * 2\nprint(f(3))",
+      "answer": "6",
+      "explain": "f(3) возвращает 3 * 2."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши функцию square(n), которая возвращает квадрат числа.",
+      "starter": "def square(n):\n    pass",
+      "tests": [
+        "assert square(3) == 9",
+        "assert square(-2) == 4"
+      ],
+      "hint": "Используй n * n."
+    }
+  ]
+}

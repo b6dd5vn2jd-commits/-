@@ -1,0 +1,1 @@
+export default function Review(){return <section className="page"><h1>Повторение</h1><article className="panel"><h2>Пока нечего повторять</h2><p>Интервалы: 1, 3, 7 и 14 дней.</p><small>Система повторений появится на четвёртом этапе.</small></article></section>}
