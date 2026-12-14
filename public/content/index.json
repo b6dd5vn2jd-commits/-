@@ -309,6 +309,13 @@
               "revision": 3
             },
             {
+              "id": "map-review-009",
+              "title": "Повторение: Истина и ложь / Сравнение значений / Условие if / Альтернативная ветка",
+              "file": "map-review-009.json",
+              "minutes": 9,
+              "revision": 3
+            },
+            {
               "id": "5.1-elif",
               "title": "Несколько веток",
               "file": "5.1-elif.json",
@@ -333,6 +340,34 @@
               "id": "map-not",
               "title": "Отрицание условия",
               "file": "map-not.json",
+              "minutes": 9,
+              "revision": 3
+            },
+            {
+              "id": "map-review-010",
+              "title": "Повторение: Несколько веток / Оба условия / Хотя бы одно условие / Отрицание условия",
+              "file": "map-review-010.json",
+              "minutes": 9,
+              "revision": 3
+            },
+            {
+              "id": "map-nested-if",
+              "title": "Условие внутри условия",
+              "file": "map-nested-if.json",
+              "minutes": 9,
+              "revision": 3
+            },
+            {
+              "id": "map-in-str",
+              "title": "Поиск фрагмента строки",
+              "file": "map-in-str.json",
+              "minutes": 9,
+              "revision": 3
+            },
+            {
+              "id": "map-logic-checkpoint",
+              "title": "Контрольная по модулю: Истина и ложь",
+              "file": "map-logic-checkpoint.json",
               "minutes": 9,
               "revision": 3
             }

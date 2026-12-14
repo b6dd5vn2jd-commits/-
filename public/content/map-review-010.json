@@ -1,0 +1,123 @@
+{
+  "id": "map-review-010",
+  "module": "logic",
+  "title": "Повторение: Несколько веток / Оба условия / Хотя бы одно условие / Отрицание условия",
+  "revision": 3,
+  "recap": "elif, and, or и not.",
+  "goal": "Применить изученные идеи вместе",
+  "theory": "В цепочке if/elif/else выбирается первая подходящая ветка. Выражение A or B истинно, если верно хотя бы одно условие; A and B — когда верны оба. Оператор not меняет логическое значение.",
+  "example": "score = 4\nis_guest = False\nif score > 5 or is_guest:\n    print('Доступ')\nelif not is_guest and score > 0:\n    print('Проверка')\nelse:\n    print('Отказ')",
+  "exampleOutput": "Проверка\n",
+  "exampleStdin": [],
+  "lecture": [
+    {
+      "title": "Разбор",
+      "text": "В цепочке if/elif/else выбирается первая подходящая ветка. Выражение A or B истинно, если верно хотя бы одно условие; A and B — когда верны оба. Оператор not меняет логическое значение."
+    },
+    {
+      "title": "Типичная ошибка",
+      "text": "Не путай порядок веток, строгость сравнения и отступы. Сначала подставь данные в условие, затем предскажи вывод."
+    }
+  ],
+  "summary": "Проверь результат ещё раз: В цепочке if/elif/else выбирается первая подходящая ветка. Выражение A or B истинно, если верно хотя бы одно условие; A and B — когда верны оба. Оператор not меняет логическое значение.",
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какая ветка выполнится при score = 0 и is_guest = False?",
+      "options": [
+        "else: отказ",
+        "if: доступ",
+        "elif: проверка"
+      ],
+      "answer": 0,
+      "explain": "В цепочке if/elif/else выбирается первая подходящая ветка. Выражение A or B истинно, если верно хотя бы одно условие; A and B — когда верны оба. Оператор not меняет логическое значение."
+    },
+    {
+      "type": "predict",
+      "prompt": "Предскажи результат примера.",
+      "code": "score = 4\nis_guest = False\nif score > 5 or is_guest:\n    print('Доступ')\nelif not is_guest and score > 0:\n    print('Проверка')\nelse:\n    print('Отказ')",
+      "stdin": [],
+      "answer": "Проверка\n",
+      "explain": "В цепочке if/elif/else выбирается первая подходящая ветка. Выражение A or B истинно, если верно хотя бы одно условие; A and B — когда верны оба. Оператор not меняет логическое значение."
+    },
+    {
+      "type": "quiz",
+      "question": "Как правильно проверять подобную программу?",
+      "options": [
+        "По очереди вычислять условия и учитывать отступы",
+        "Игнорировать значения переменных",
+        "Выполнять все ветки if и else"
+      ],
+      "answer": 0,
+      "explain": "Вывод определяется условиями и принадлежностью команд веткам."
+    },
+    {
+      "type": "predict",
+      "prompt": "Что напечатается после изменения данных?",
+      "code": "score = 0\nis_guest = False\nif score > 5 or is_guest:\n    print('Доступ')\nelif not is_guest and score > 0:\n    print('Проверка')\nelse:\n    print('Отказ')",
+      "stdin": [],
+      "answer": "Отказ\n",
+      "explain": "Теперь проследи другие исходные значения."
+    },
+    {
+      "type": "fill",
+      "prompt": "Восстанови недостающую конструкцию, чтобы получить \"Отказ\".",
+      "code": "score = 0\nis_guest = False\nif score > 5 or is_guest:\n    print('Доступ')\n___ not is_guest and score > 0:\n    print('Проверка')\nelse:\n    print('Отказ')",
+      "stdin": [],
+      "answers": [
+        "elif"
+      ],
+      "expectedOutput": "Отказ\n",
+      "explain": "Нужна конструкция elif."
+    },
+    {
+      "type": "find-error",
+      "prompt": "Исправь исходную программу. Ожидается: \"Отказ\".",
+      "broken_code": "score = 0\nis_guest = False\nif score > 5 or is_guest:\n    print('Доступ')\nelif not is_guest and score >= 0:\n    print('Проверка')\nelse:\n    print('Отказ')",
+      "solution": "score = 0\nis_guest = False\nif score > 5 or is_guest:\n    print('Доступ')\nelif not is_guest and score > 0:\n    print('Проверка')\nelse:\n    print('Отказ')",
+      "expected_output": "Отказ\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "Отказ\n"
+        }
+      ],
+      "hints": [
+        "Проверь, какие значения имеют переменные в момент проверки.",
+        "Пройди условия сверху вниз и сравни с разобранным примером.",
+        "Проверь оператор elif и отступы веток."
+      ]
+    },
+    {
+      "type": "script",
+      "prompt": "Измени исходный пример и получи вывод \"Отказ\".",
+      "starter": "score = 4\nis_guest = False\nif score > 5 or is_guest:\n    print('Доступ')\nelif not is_guest and score > 0:\n    print('Проверка')\nelse:\n    print('Отказ')",
+      "solution": "score = 0\nis_guest = False\nif score > 5 or is_guest:\n    print('Доступ')\nelif not is_guest and score > 0:\n    print('Проверка')\nelse:\n    print('Отказ')",
+      "transfer": true,
+      "requires_construct": [
+        "node:BoolOp"
+      ],
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "Отказ\n"
+        },
+        {
+          "ast": [
+            "node:BoolOp"
+          ]
+        },
+        {
+          "ast": [
+            "call:print"
+          ]
+        }
+      ],
+      "hints": [
+        "Проверь, какие значения имеют переменные в момент проверки.",
+        "Пройди условия сверху вниз и сравни с разобранным примером.",
+        "Проверь оператор elif и отступы веток."
+      ]
+    }
+  ]
+}

@@ -52,7 +52,7 @@
     {
       "type": "find-error",
       "prompt": "Исправь код. Вывод: False",
-      "broken_code": "print('False')",
+      "broken_code": "print(True)",
       "solution": "print(False)",
       "expected_output": "False\n",
       "tests": [
