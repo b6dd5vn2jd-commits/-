@@ -21,7 +21,7 @@ test('every lesson is loadable and every task has a valid schema',()=>{
   for(const t of l.tasks){
    if(t.type==='find-error'||t.hints!==undefined)validateTask(t);
    assert.ok(['quiz','fill','predict','fix','order','code','script','find-error'].includes(t.type),entry.id);
-   if(['code','script'].includes(t.type)){assert.equal(typeof (t.type==='find-error'?t.broken_code:t.starter),'string',entry.id);assert.ok(Array.isArray(t.tests)&&t.tests.length,entry.id)}
+   if(['code','script','find-error'].includes(t.type)){assert.equal(typeof (t.type==='find-error'?t.broken_code:t.starter),'string',entry.id);assert.ok(Array.isArray(t.tests)&&t.tests.length,entry.id)}
    else{const answer=t.type==='fill'||t.type==='fix'?t.answers[0]:t.answer;assert.ok(checkAnswer(t,answer),entry.id);if(t.type==='quiz')assert.ok(t.answer>=0&&t.answer<t.options.length,entry.id)}
   }
  }
