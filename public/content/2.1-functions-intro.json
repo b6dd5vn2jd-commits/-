@@ -39,6 +39,28 @@
         "assert square(-2) == 4"
       ],
       "hint": "Используй n * n."
+    },
+    {
+      "type": "predict",
+      "code": "def f():\n    print('A')\nprint(f())",
+      "answer": "A\nNone",
+      "explain": "Вывод программы:\nA\nNone"
+    },
+    {
+      "type": "fill",
+      "code": "def f(x):\n    ___ x + 1",
+      "answers": [
+        "return"
+      ],
+      "explain": "В этом примере используется return."
+    }
+  ],
+  "lecture": [
+    {
+      "title": "Параметры, аргументы и результат",
+      "text": "Параметры — имена в определении функции, аргументы — значения при вызове. return прекращает выполнение функции и передаёт результат вызывающему коду. Без return результат None. Локальные имена обычно недоступны снаружи.",
+      "code": "def twice(x):\n    return x * 2\nvalue = twice(5)\nprint(value)",
+      "note": "print и return выполняют разные задачи."
     }
   ]
 }

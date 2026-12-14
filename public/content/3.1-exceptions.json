@@ -1,0 +1,44 @@
+{
+  "id": "3.1-exceptions",
+  "module": "3.1",
+  "title": "Исключения",
+  "theory": "try выполняет защищённый блок. except перехватывает указанный тип исключения. Перехватывай только ожидаемые ошибки, не скрывай все исключения без причины.",
+  "example": "try:\n    print(int('x'))\nexcept ValueError:\n    print('error')",
+  "lecture": [
+    {
+      "title": "Разбор конструкции",
+      "text": "try выполняет защищённый блок. except перехватывает указанный тип исключения. Перехватывай только ожидаемые ошибки, не скрывай все исключения без причины.\n\nПроследи за изменением значений в примере. Затем попробуй предсказать результат до запуска.",
+      "note": "Используй try и except ValueError."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какое исключение вызывает int('x')?",
+      "options": [
+        "TypeError",
+        "ValueError",
+        "IndexError"
+      ],
+      "answer": 1,
+      "explain": "try выполняет защищённый блок. except перехватывает указанный тип исключения. Перехватывай только ожидаемые ошибки, не скрывай все исключения без причины."
+    },
+    {
+      "type": "predict",
+      "code": "try:\n    print(1/0)\nexcept ZeroDivisionError:\n    print('zero')",
+      "answer": "zero",
+      "explain": "Вывод:\nzero"
+    },
+    {
+      "type": "code",
+      "starter": "def safe_int(s):\n    pass",
+      "prompt": "Верни int(s), а при ValueError — None. s всегда строка.",
+      "tests": [
+        "assert safe_int('12')==12",
+        "assert safe_int('x') is None",
+        "assert safe_int('-3')==-3"
+      ],
+      "hint": "Используй try и except ValueError."
+    }
+  ]
+}

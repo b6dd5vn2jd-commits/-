@@ -32,6 +32,28 @@
         "assert sum_to(10)==55"
       ],
       "hint": "Используй range(n+1) и накопитель."
+    },
+    {
+      "type": "predict",
+      "code": "print(list(range(2, 8, 2)))",
+      "answer": "[2, 4, 6]",
+      "explain": "Вывод программы:\n[2, 4, 6]"
+    },
+    {
+      "type": "fill",
+      "code": "for i in ___(3):\n    print(i)",
+      "answers": [
+        "range"
+      ],
+      "explain": "В этом примере используется range."
+    }
+  ],
+  "lecture": [
+    {
+      "title": "Накопители и границы",
+      "text": "Цикл for получает очередной элемент из итерируемого объекта. range(start, stop, step) не включает stop. Накопитель инициализируют перед циклом, иначе результат будет сбрасываться на каждой итерации.",
+      "code": "total = 0\nfor n in range(1, 4):\n    total += n\nprint(total)",
+      "note": "Для диапазона от 1 до n включительно нужен stop=n+1."
     }
   ]
 }

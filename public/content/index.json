@@ -68,6 +68,48 @@
           ]
         }
       ]
+    },
+    {
+      "id": "3",
+      "title": "Уровень 3 · Практика Python",
+      "modules": [
+        {
+          "id": "3.1",
+          "title": "Управление данными и ошибки",
+          "lessons": [
+            {
+              "id": "3.1-while",
+              "title": "Цикл while",
+              "file": "3.1-while.json"
+            },
+            {
+              "id": "3.1-dict",
+              "title": "Словари",
+              "file": "3.1-dict.json"
+            },
+            {
+              "id": "3.1-sets",
+              "title": "Множества",
+              "file": "3.1-sets.json"
+            },
+            {
+              "id": "3.1-tuples",
+              "title": "Кортежи",
+              "file": "3.1-tuples.json"
+            },
+            {
+              "id": "3.1-exceptions",
+              "title": "Исключения",
+              "file": "3.1-exceptions.json"
+            },
+            {
+              "id": "3.1-comprehensions",
+              "title": "Списковые включения",
+              "file": "3.1-comprehensions.json"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
