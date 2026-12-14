@@ -2,7 +2,9 @@ import {test,expect} from '@playwright/test';
 test('pilot lesson, Python execution, retry, draft and progress',async({page})=>{
  test.setTimeout(180000);
  await page.goto('http://127.0.0.1:4173');
- await expect(page.getByText('210 уроков',{exact:false}).first()).toBeVisible();
+ const index=await (await page.request.get('http://127.0.0.1:4173/content/index.json')).json();
+ const count=index.levels.flatMap(l=>l.modules.flatMap(m=>m.lessons)).length;
+ await expect(page.getByText(`${count} уроков`,{exact:false}).first()).toBeVisible();
  await page.getByRole('button',{name:'Продолжить обучение'}).click();
  await expect(page.getByRole('heading',{name:'Первая программа: запуск и вывод текста'})).toBeVisible();
  await page.getByRole('button',{name:/Начать практику/}).click();
@@ -28,5 +30,5 @@ test('pilot lesson, Python execution, retry, draft and progress',async({page})=>
  }
  await expect(page.getByRole('heading',{name:'Урок завершён!'})).toBeVisible();
  await page.reload();
- await expect(page.getByText('1/210',{exact:true}).first()).toBeVisible();
+ await expect(page.getByText(`1/${count}`,{exact:true}).first()).toBeVisible();
 });
