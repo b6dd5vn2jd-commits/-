@@ -1,0 +1,6749 @@
+[
+  {
+    "id": "1.1-print",
+    "title": "Первая программа: запуск и вывод текста",
+    "module": "start",
+    "order": 1,
+    "key_idea": "Первая программа: запуск и вывод текста",
+    "introduces": [
+      "program",
+      "run",
+      "string-literal",
+      "print",
+      "call"
+    ],
+    "requires": [],
+    "existing_id": "1.1-print",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-comments",
+    "title": "Комментарии",
+    "module": "start",
+    "order": 2,
+    "key_idea": "Комментарии",
+    "introduces": [
+      "comment"
+    ],
+    "requires": [
+      "1.1-print"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-error",
+    "title": "Первое знакомство с ошибкой",
+    "module": "start",
+    "order": 3,
+    "key_idea": "Первое знакомство с ошибкой",
+    "introduces": [
+      "error"
+    ],
+    "requires": [
+      "map-comments"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-traceback",
+    "title": "Последняя строка сообщения об ошибке",
+    "module": "start",
+    "order": 4,
+    "key_idea": "Последняя строка сообщения об ошибке",
+    "introduces": [
+      "traceback-basic"
+    ],
+    "requires": [
+      "map-error"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "7.1-keywords",
+    "title": "Именованный аргумент: print(..., sep=...)",
+    "module": "start",
+    "order": 5,
+    "key_idea": "Именованный аргумент: print(..., sep=...)",
+    "introduces": [
+      "keyword-call",
+      "print.sep"
+    ],
+    "requires": [
+      "map-traceback"
+    ],
+    "existing_id": "7.1-keywords",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-002",
+    "title": "Повторение: Комментарии / Первое знакомство с ошибкой / Последняя строка сообщения об ошибке / Именованные аргументы при вызове",
+    "module": "start",
+    "level": 1,
+    "order": 6,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "7.1-keywords",
+      "map-comments",
+      "map-error",
+      "map-traceback"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-end",
+    "title": "Окончание вывода",
+    "module": "start",
+    "order": 7,
+    "key_idea": "Окончание вывода",
+    "introduces": [
+      "print.end"
+    ],
+    "requires": [
+      "7.1-keywords"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-escape",
+    "title": "Перенос строки и экранирование",
+    "module": "start",
+    "order": 8,
+    "key_idea": "Перенос строки и экранирование",
+    "introduces": [
+      "escape"
+    ],
+    "requires": [
+      "map-end"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-multiline",
+    "title": "Многострочный текст",
+    "module": "start",
+    "order": 9,
+    "key_idea": "Многострочный текст",
+    "introduces": [
+      "triple-quote"
+    ],
+    "requires": [
+      "map-escape"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-003",
+    "title": "Повторение: Разделитель при выводе / Окончание вывода / Перенос строки и экранирование / Многострочный текст",
+    "module": "start",
+    "level": 1,
+    "order": 10,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-multiline",
+      "7.1-keywords",
+      "map-end",
+      "map-escape"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-start-checkpoint",
+    "title": "Контрольная по модулю: Программа и последовательность команд",
+    "module": "start",
+    "order": 11,
+    "key_idea": "Контрольная по модулю: Программа и последовательность команд",
+    "introduces": [],
+    "requires": [
+      "map-review-003",
+      "1.1-print",
+      "map-comments",
+      "map-error",
+      "map-traceback",
+      "7.1-keywords",
+      "map-review-002",
+      "map-end",
+      "map-escape",
+      "map-multiline"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 1
+  },
+  {
+    "id": "1.1-variables",
+    "title": "Переменная и присваивание",
+    "module": "data",
+    "order": 12,
+    "key_idea": "Переменная и присваивание",
+    "introduces": [
+      "assignment",
+      "variable"
+    ],
+    "requires": [
+      "map-start-checkpoint"
+    ],
+    "existing_id": "1.1-variables",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-names",
+    "title": "Правила имён",
+    "module": "data",
+    "order": 13,
+    "key_idea": "Правила имён",
+    "introduces": [
+      "identifier"
+    ],
+    "requires": [
+      "1.1-variables"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "1.1-numbers",
+    "title": "Целые числа",
+    "module": "data",
+    "order": 14,
+    "key_idea": "Целые числа",
+    "introduces": [
+      "int-literal"
+    ],
+    "requires": [
+      "map-names"
+    ],
+    "existing_id": "1.1-numbers",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-float",
+    "title": "Дробные числа",
+    "module": "data",
+    "order": 15,
+    "key_idea": "Дробные числа",
+    "introduces": [
+      "float-literal"
+    ],
+    "requires": [
+      "1.1-numbers"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-004",
+    "title": "Повторение: Переменная и присваивание / Правила имён / Целые числа / Дробные числа",
+    "module": "data",
+    "level": 1,
+    "order": 16,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-float",
+      "1.1-variables",
+      "map-names",
+      "1.1-numbers"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-add",
+    "title": "Сложение и вычитание",
+    "module": "data",
+    "order": 17,
+    "key_idea": "Сложение и вычитание",
+    "introduces": [
+      "add",
+      "subtract",
+      "abs"
+    ],
+    "requires": [
+      "map-review-004"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-mul",
+    "title": "Умножение и деление",
+    "module": "data",
+    "order": 18,
+    "key_idea": "Умножение и деление",
+    "introduces": [
+      "multiply",
+      "divide"
+    ],
+    "requires": [
+      "map-add"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-precedence",
+    "title": "Приоритет операций",
+    "module": "data",
+    "order": 19,
+    "key_idea": "Приоритет операций",
+    "introduces": [
+      "precedence"
+    ],
+    "requires": [
+      "map-mul"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-floor",
+    "title": "Целочисленное деление",
+    "module": "data",
+    "order": 20,
+    "key_idea": "Целочисленное деление",
+    "introduces": [
+      "floor-div"
+    ],
+    "requires": [
+      "map-precedence"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-005",
+    "title": "Повторение: Сложение и вычитание / Умножение и деление / Приоритет операций / Целочисленное деление",
+    "module": "data",
+    "level": 1,
+    "order": 21,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-floor",
+      "map-add",
+      "map-mul",
+      "map-precedence"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-mod",
+    "title": "Остаток от деления",
+    "module": "data",
+    "order": 22,
+    "key_idea": "Остаток от деления",
+    "introduces": [
+      "modulo"
+    ],
+    "requires": [
+      "map-review-005"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-power",
+    "title": "Степень",
+    "module": "data",
+    "order": 23,
+    "key_idea": "Степень",
+    "introduces": [
+      "power"
+    ],
+    "requires": [
+      "map-mod"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "1.1-strings",
+    "title": "Склейка строк",
+    "module": "data",
+    "order": 24,
+    "key_idea": "Склейка строк",
+    "introduces": [
+      "str-concat"
+    ],
+    "requires": [
+      "map-power"
+    ],
+    "existing_id": "1.1-strings",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-repeat",
+    "title": "Повтор строки",
+    "module": "data",
+    "order": 25,
+    "key_idea": "Повтор строки",
+    "introduces": [
+      "str-repeat"
+    ],
+    "requires": [
+      "1.1-strings"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-006",
+    "title": "Повторение: Остаток от деления / Степень / Склейка строк / Повтор строки",
+    "module": "data",
+    "level": 1,
+    "order": 26,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-repeat",
+      "map-mod",
+      "map-power",
+      "1.1-strings"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-len",
+    "title": "Длина строки",
+    "module": "data",
+    "order": 27,
+    "key_idea": "Длина строки",
+    "introduces": [
+      "len"
+    ],
+    "requires": [
+      "map-review-006"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-index",
+    "title": "Индекс символа",
+    "module": "data",
+    "order": 28,
+    "key_idea": "Индекс символа",
+    "introduces": [
+      "string-index"
+    ],
+    "requires": [
+      "map-len"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "6.1-format",
+    "title": "Подстановка в f-строке",
+    "module": "data",
+    "order": 29,
+    "key_idea": "Подстановка в f-строке",
+    "introduces": [
+      "f-string"
+    ],
+    "requires": [
+      "map-index"
+    ],
+    "existing_id": "6.1-format",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-input",
+    "title": "Ввод текста",
+    "module": "data",
+    "order": 30,
+    "key_idea": "Ввод текста",
+    "introduces": [
+      "input"
+    ],
+    "requires": [
+      "6.1-format"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-007",
+    "title": "Повторение: Длина строки / Индекс символа / Подстановка в f-строке / Ввод текста",
+    "module": "data",
+    "level": 1,
+    "order": 31,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-input",
+      "map-len",
+      "map-index",
+      "6.1-format"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "1.1-types",
+    "title": "Преобразование в целое число",
+    "module": "data",
+    "order": 32,
+    "key_idea": "Преобразование в целое число",
+    "introduces": [
+      "int-call"
+    ],
+    "requires": [
+      "map-review-007"
+    ],
+    "existing_id": "1.1-types",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-to-float",
+    "title": "Преобразование в дробное число",
+    "module": "data",
+    "order": 33,
+    "key_idea": "Преобразование в дробное число",
+    "introduces": [
+      "float-call"
+    ],
+    "requires": [
+      "1.1-types"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-to-str",
+    "title": "Преобразование в текст",
+    "module": "data",
+    "order": 34,
+    "key_idea": "Преобразование в текст",
+    "introduces": [
+      "str-call"
+    ],
+    "requires": [
+      "map-to-float"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-type-error",
+    "title": "Несовместимые типы",
+    "module": "data",
+    "order": 35,
+    "key_idea": "Несовместимые типы",
+    "introduces": [
+      "type-error"
+    ],
+    "requires": [
+      "map-to-str"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-008",
+    "title": "Повторение: Преобразование в целое число / Преобразование в дробное число / Преобразование в текст / Несовместимые типы",
+    "module": "data",
+    "level": 1,
+    "order": 36,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-type-error",
+      "1.1-types",
+      "map-to-float",
+      "map-to-str"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-data-checkpoint",
+    "title": "Контрольная по модулю: Переменная и присваивание",
+    "module": "data",
+    "order": 37,
+    "key_idea": "Контрольная по модулю: Переменная и присваивание",
+    "introduces": [],
+    "requires": [
+      "map-review-008",
+      "1.1-variables",
+      "map-names",
+      "1.1-numbers",
+      "map-float",
+      "map-review-004",
+      "map-add",
+      "map-mul",
+      "map-precedence",
+      "map-floor",
+      "map-review-005",
+      "map-mod",
+      "map-power",
+      "1.1-strings",
+      "map-repeat",
+      "map-review-006",
+      "map-len",
+      "map-index",
+      "6.1-format",
+      "map-input",
+      "map-review-007",
+      "1.1-types",
+      "map-to-float",
+      "map-to-str",
+      "map-type-error"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 1
+  },
+  {
+    "id": "5.1-bool",
+    "title": "Истина и ложь",
+    "module": "logic",
+    "order": 38,
+    "key_idea": "Истина и ложь",
+    "introduces": [
+      "bool-literal"
+    ],
+    "requires": [
+      "map-data-checkpoint"
+    ],
+    "existing_id": "5.1-bool",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-compare",
+    "title": "Сравнение значений",
+    "module": "logic",
+    "order": 39,
+    "key_idea": "Сравнение значений",
+    "introduces": [
+      "comparison",
+      "chained-comparison"
+    ],
+    "requires": [
+      "5.1-bool"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "1.1-conditions",
+    "title": "Условие if",
+    "module": "logic",
+    "order": 40,
+    "key_idea": "Условие if",
+    "introduces": [
+      "if",
+      "indent"
+    ],
+    "requires": [
+      "map-compare"
+    ],
+    "existing_id": "1.1-conditions",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-else",
+    "title": "Альтернативная ветка",
+    "module": "logic",
+    "order": 41,
+    "key_idea": "Альтернативная ветка",
+    "introduces": [
+      "else",
+      "conditional-expression"
+    ],
+    "requires": [
+      "1.1-conditions"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-009",
+    "title": "Повторение: Истина и ложь / Сравнение значений / Условие if / Альтернативная ветка",
+    "module": "logic",
+    "level": 1,
+    "order": 42,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-else",
+      "5.1-bool",
+      "map-compare",
+      "1.1-conditions"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "5.1-elif",
+    "title": "Несколько веток",
+    "module": "logic",
+    "order": 43,
+    "key_idea": "Несколько веток",
+    "introduces": [
+      "elif"
+    ],
+    "requires": [
+      "map-review-009"
+    ],
+    "existing_id": "5.1-elif",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-and",
+    "title": "Оба условия",
+    "module": "logic",
+    "order": 44,
+    "key_idea": "Оба условия",
+    "introduces": [
+      "and"
+    ],
+    "requires": [
+      "5.1-elif"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-or",
+    "title": "Хотя бы одно условие",
+    "module": "logic",
+    "order": 45,
+    "key_idea": "Хотя бы одно условие",
+    "introduces": [
+      "or"
+    ],
+    "requires": [
+      "map-and"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-not",
+    "title": "Отрицание условия",
+    "module": "logic",
+    "order": 46,
+    "key_idea": "Отрицание условия",
+    "introduces": [
+      "not"
+    ],
+    "requires": [
+      "map-or"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-010",
+    "title": "Повторение: Несколько веток / Оба условия / Хотя бы одно условие / Отрицание условия",
+    "module": "logic",
+    "level": 1,
+    "order": 47,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-not",
+      "5.1-elif",
+      "map-and",
+      "map-or"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-nested-if",
+    "title": "Условие внутри условия",
+    "module": "logic",
+    "order": 48,
+    "key_idea": "Условие внутри условия",
+    "introduces": [
+      "nested-if"
+    ],
+    "requires": [
+      "map-review-010"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-in-str",
+    "title": "Поиск фрагмента строки",
+    "module": "logic",
+    "order": 49,
+    "key_idea": "Поиск фрагмента строки",
+    "introduces": [
+      "in-string"
+    ],
+    "requires": [
+      "map-nested-if"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-logic-checkpoint",
+    "title": "Контрольная по модулю: Истина и ложь",
+    "module": "logic",
+    "order": 50,
+    "key_idea": "Контрольная по модулю: Истина и ложь",
+    "introduces": [],
+    "requires": [
+      "map-in-str",
+      "5.1-bool",
+      "map-compare",
+      "1.1-conditions",
+      "map-else",
+      "map-review-009",
+      "5.1-elif",
+      "map-and",
+      "map-or",
+      "map-not",
+      "map-review-010",
+      "map-nested-if"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 1
+  },
+  {
+    "id": "3.1-while",
+    "title": "Повторение по условию",
+    "module": "loops",
+    "order": 51,
+    "key_idea": "Повторение по условию",
+    "introduces": [
+      "while"
+    ],
+    "requires": [
+      "map-logic-checkpoint"
+    ],
+    "existing_id": "3.1-while",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-range",
+    "title": "Последовательность чисел range",
+    "module": "loops",
+    "order": 52,
+    "key_idea": "Последовательность чисел range",
+    "introduces": [
+      "range"
+    ],
+    "requires": [
+      "3.1-while"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "1.1-loops",
+    "title": "Обход последовательности for",
+    "module": "loops",
+    "order": 53,
+    "key_idea": "Обход последовательности for",
+    "introduces": [
+      "for"
+    ],
+    "requires": [
+      "map-range"
+    ],
+    "existing_id": "1.1-loops",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "5.1-range",
+    "title": "Шаг диапазона",
+    "module": "loops",
+    "order": 54,
+    "key_idea": "Шаг диапазона",
+    "introduces": [
+      "range-step"
+    ],
+    "requires": [
+      "1.1-loops"
+    ],
+    "existing_id": "5.1-range",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-012",
+    "title": "Повторение: Повторение по условию / Последовательность чисел range / Обход последовательности for / Шаг диапазона",
+    "module": "loops",
+    "level": 1,
+    "order": 55,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "5.1-range",
+      "3.1-while",
+      "map-range",
+      "1.1-loops"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "5.1-break",
+    "title": "Выход из цикла",
+    "module": "loops",
+    "order": 56,
+    "key_idea": "Выход из цикла",
+    "introduces": [
+      "break"
+    ],
+    "requires": [
+      "map-review-012"
+    ],
+    "existing_id": "5.1-break",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-continue",
+    "title": "Пропуск итерации",
+    "module": "loops",
+    "order": 57,
+    "key_idea": "Пропуск итерации",
+    "introduces": [
+      "continue"
+    ],
+    "requires": [
+      "5.1-break"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-sum-loop",
+    "title": "Накопление суммы",
+    "module": "loops",
+    "order": 58,
+    "key_idea": "Накопление суммы",
+    "introduces": [
+      "accumulator",
+      "sum"
+    ],
+    "requires": [
+      "map-continue"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-count-loop",
+    "title": "Подсчёт совпадений",
+    "module": "loops",
+    "order": 59,
+    "key_idea": "Подсчёт совпадений",
+    "introduces": [
+      "counter",
+      "augmented-assignment"
+    ],
+    "requires": [
+      "map-sum-loop"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-013",
+    "title": "Повторение: Выход из цикла / Пропуск итерации / Накопление суммы / Подсчёт совпадений",
+    "module": "loops",
+    "level": 1,
+    "order": 60,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-count-loop",
+      "5.1-break",
+      "map-continue",
+      "map-sum-loop"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-max-loop",
+    "title": "Поиск максимума",
+    "module": "loops",
+    "order": 61,
+    "key_idea": "Поиск максимума",
+    "introduces": [
+      "running-max"
+    ],
+    "requires": [
+      "map-review-013"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-find-loop",
+    "title": "Поиск первого совпадения",
+    "module": "loops",
+    "order": 62,
+    "key_idea": "Поиск первого совпадения",
+    "introduces": [
+      "linear-search"
+    ],
+    "requires": [
+      "map-max-loop"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "5.1-nested",
+    "title": "Цикл внутри цикла",
+    "module": "loops",
+    "order": 63,
+    "key_idea": "Цикл внутри цикла",
+    "introduces": [
+      "nested-loop"
+    ],
+    "requires": [
+      "map-find-loop"
+    ],
+    "existing_id": "5.1-nested",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-014",
+    "title": "Повторение: Поиск максимума / Поиск первого совпадения / Цикл внутри цикла",
+    "module": "loops",
+    "level": 1,
+    "order": 64,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "5.1-nested",
+      "map-max-loop",
+      "map-find-loop"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-loops-checkpoint",
+    "title": "Контрольная по модулю: Повторение по условию",
+    "module": "loops",
+    "order": 65,
+    "key_idea": "Контрольная по модулю: Повторение по условию",
+    "introduces": [],
+    "requires": [
+      "map-review-014",
+      "3.1-while",
+      "map-range",
+      "1.1-loops",
+      "5.1-range",
+      "map-review-012",
+      "5.1-break",
+      "map-continue",
+      "map-sum-loop",
+      "map-count-loop",
+      "map-review-013",
+      "map-max-loop",
+      "map-find-loop",
+      "5.1-nested"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 1
+  },
+  {
+    "id": "1.1-lists",
+    "title": "Список значений",
+    "module": "collections",
+    "order": 66,
+    "key_idea": "Список значений",
+    "introduces": [
+      "list-literal",
+      "list-call"
+    ],
+    "requires": [
+      "map-loops-checkpoint"
+    ],
+    "existing_id": "1.1-lists",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-list-index",
+    "title": "Чтение элемента списка",
+    "module": "collections",
+    "order": 67,
+    "key_idea": "Чтение элемента списка",
+    "introduces": [
+      "list-index"
+    ],
+    "requires": [
+      "1.1-lists"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-list-write",
+    "title": "Замена элемента списка",
+    "module": "collections",
+    "order": 68,
+    "key_idea": "Замена элемента списка",
+    "introduces": [
+      "list-setitem"
+    ],
+    "requires": [
+      "map-list-index"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "6.1-slice",
+    "title": "Срез последовательности",
+    "module": "collections",
+    "order": 69,
+    "key_idea": "Срез последовательности",
+    "introduces": [
+      "slice"
+    ],
+    "requires": [
+      "map-list-write"
+    ],
+    "existing_id": "6.1-slice",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-015",
+    "title": "Повторение: Список значений / Чтение элемента списка / Замена элемента списка / Срез последовательности",
+    "module": "collections",
+    "level": 1,
+    "order": 70,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "6.1-slice",
+      "1.1-lists",
+      "map-list-index",
+      "map-list-write"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-append",
+    "title": "Добавление элемента",
+    "module": "collections",
+    "order": 71,
+    "key_idea": "Добавление элемента",
+    "introduces": [
+      "list.append"
+    ],
+    "requires": [
+      "map-review-015"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-pop",
+    "title": "Удаление элемента",
+    "module": "collections",
+    "order": 72,
+    "key_idea": "Удаление элемента",
+    "introduces": [
+      "list.pop"
+    ],
+    "requires": [
+      "map-append"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-list-loop",
+    "title": "Обход списка",
+    "module": "collections",
+    "order": 73,
+    "key_idea": "Обход списка",
+    "introduces": [
+      "list-iteration"
+    ],
+    "requires": [
+      "map-pop"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "3.1-tuples",
+    "title": "Кортеж",
+    "module": "collections",
+    "order": 74,
+    "key_idea": "Кортеж",
+    "introduces": [
+      "tuple"
+    ],
+    "requires": [
+      "map-list-loop"
+    ],
+    "existing_id": "3.1-tuples",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-016",
+    "title": "Повторение: Добавление элемента / Удаление элемента / Обход списка / Кортеж",
+    "module": "collections",
+    "level": 1,
+    "order": 75,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "3.1-tuples",
+      "map-append",
+      "map-pop",
+      "map-list-loop"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "3.1-sets",
+    "title": "Множество",
+    "module": "collections",
+    "order": 76,
+    "key_idea": "Множество",
+    "introduces": [
+      "set-literal",
+      "set-call",
+      "set-intersection"
+    ],
+    "requires": [
+      "map-review-016"
+    ],
+    "existing_id": "3.1-sets",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-set-add",
+    "title": "Добавление в множество",
+    "module": "collections",
+    "order": 77,
+    "key_idea": "Добавление в множество",
+    "introduces": [
+      "set.add",
+      "set.update"
+    ],
+    "requires": [
+      "3.1-sets"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "3.1-dict",
+    "title": "Словарь",
+    "module": "collections",
+    "order": 78,
+    "key_idea": "Словарь",
+    "introduces": [
+      "dict-literal",
+      "dict-call"
+    ],
+    "requires": [
+      "map-set-add"
+    ],
+    "existing_id": "3.1-dict",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-dict-get",
+    "title": "Чтение по ключу",
+    "module": "collections",
+    "order": 79,
+    "key_idea": "Чтение по ключу",
+    "introduces": [
+      "dict-index"
+    ],
+    "requires": [
+      "3.1-dict"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-017",
+    "title": "Повторение: Множество / Добавление в множество / Словарь / Чтение по ключу",
+    "module": "collections",
+    "level": 1,
+    "order": 80,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-dict-get",
+      "3.1-sets",
+      "map-set-add",
+      "3.1-dict"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-dict-write",
+    "title": "Запись по ключу",
+    "module": "collections",
+    "order": 81,
+    "key_idea": "Запись по ключу",
+    "introduces": [
+      "dict-setitem"
+    ],
+    "requires": [
+      "map-review-017"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-pair-unpack",
+    "title": "Получение двух значений пары",
+    "module": "collections",
+    "order": 82,
+    "key_idea": "Получение двух значений пары",
+    "introduces": [
+      "pair-unpack"
+    ],
+    "requires": [
+      "map-dict-write"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "6.1-dictitems",
+    "title": "Обход пар словаря",
+    "module": "collections",
+    "order": 83,
+    "key_idea": "Обход пар словаря",
+    "introduces": [
+      "dict.items"
+    ],
+    "requires": [
+      "map-pair-unpack"
+    ],
+    "existing_id": "6.1-dictitems",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-nested-data",
+    "title": "Вложенные коллекции",
+    "module": "collections",
+    "order": 84,
+    "key_idea": "Вложенные коллекции",
+    "introduces": [
+      "nested-data"
+    ],
+    "requires": [
+      "6.1-dictitems"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-018",
+    "title": "Повторение: Запись по ключу / Получение двух значений пары / Обход пар словаря / Вложенные коллекции",
+    "module": "collections",
+    "level": 1,
+    "order": 85,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-nested-data",
+      "map-dict-write",
+      "map-pair-unpack",
+      "6.1-dictitems"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "6.1-methods",
+    "title": "Изменение регистра текста",
+    "module": "collections",
+    "order": 86,
+    "key_idea": "Изменение регистра текста",
+    "introduces": [
+      "str.lower",
+      "str.upper"
+    ],
+    "requires": [
+      "map-review-018"
+    ],
+    "existing_id": "6.1-methods",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-strip",
+    "title": "Удаление крайних пробелов",
+    "module": "collections",
+    "order": 87,
+    "key_idea": "Удаление крайних пробелов",
+    "introduces": [
+      "str.strip"
+    ],
+    "requires": [
+      "6.1-methods"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "6.1-split",
+    "title": "Разбиение текста",
+    "module": "collections",
+    "order": 88,
+    "key_idea": "Разбиение текста",
+    "introduces": [
+      "str.split"
+    ],
+    "requires": [
+      "map-strip"
+    ],
+    "existing_id": "6.1-split",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-join",
+    "title": "Соединение строк",
+    "module": "collections",
+    "order": 89,
+    "key_idea": "Соединение строк",
+    "introduces": [
+      "str.join"
+    ],
+    "requires": [
+      "6.1-split"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-019",
+    "title": "Повторение: Изменение регистра текста / Удаление крайних пробелов / Разбиение текста / Соединение строк",
+    "module": "collections",
+    "level": 1,
+    "order": 90,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-join",
+      "6.1-methods",
+      "map-strip",
+      "6.1-split"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "6.1-sort",
+    "title": "Сортировка в новый список",
+    "module": "collections",
+    "order": 91,
+    "key_idea": "Сортировка в новый список",
+    "introduces": [
+      "sorted"
+    ],
+    "requires": [
+      "map-review-019"
+    ],
+    "existing_id": "6.1-sort",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-list-sort",
+    "title": "Сортировка на месте",
+    "module": "collections",
+    "level": 1,
+    "order": 92,
+    "key_idea": "Сортировка на месте",
+    "introduces": [
+      "list.sort"
+    ],
+    "requires": [
+      "6.1-sort"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "5.1-enumerate",
+    "title": "Номер элемента при обходе",
+    "module": "collections",
+    "order": 93,
+    "key_idea": "Номер элемента при обходе",
+    "introduces": [
+      "enumerate"
+    ],
+    "requires": [
+      "map-list-sort"
+    ],
+    "existing_id": "5.1-enumerate",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "5.1-zip",
+    "title": "Параллельный обход",
+    "module": "collections",
+    "order": 94,
+    "key_idea": "Параллельный обход",
+    "introduces": [
+      "zip"
+    ],
+    "requires": [
+      "5.1-enumerate"
+    ],
+    "existing_id": "5.1-zip",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-020",
+    "title": "Повторение: Сортировка в новый список / Сортировка на месте / Номер элемента при обходе / Параллельный обход",
+    "module": "collections",
+    "level": 1,
+    "order": 95,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "5.1-zip",
+      "6.1-sort",
+      "map-list-sort",
+      "5.1-enumerate"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "6.1-dedup",
+    "title": "Уникальность с сохранением порядка",
+    "module": "collections",
+    "order": 96,
+    "key_idea": "Уникальность с сохранением порядка",
+    "introduces": [
+      "stable-dedup"
+    ],
+    "requires": [
+      "map-review-020"
+    ],
+    "existing_id": "6.1-dedup",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-collections-checkpoint",
+    "title": "Контрольная по модулю: Список значений",
+    "module": "collections",
+    "order": 97,
+    "key_idea": "Контрольная по модулю: Список значений",
+    "introduces": [],
+    "requires": [
+      "6.1-dedup",
+      "1.1-lists",
+      "map-list-index",
+      "map-list-write",
+      "6.1-slice",
+      "map-review-015",
+      "map-append",
+      "map-pop",
+      "map-list-loop",
+      "3.1-tuples",
+      "map-review-016",
+      "3.1-sets",
+      "map-set-add",
+      "3.1-dict",
+      "map-dict-get",
+      "map-review-017",
+      "map-dict-write",
+      "map-pair-unpack",
+      "6.1-dictitems",
+      "map-nested-data",
+      "map-review-018",
+      "6.1-methods",
+      "map-strip",
+      "6.1-split",
+      "map-join",
+      "map-review-019",
+      "6.1-sort",
+      "map-list-sort",
+      "5.1-enumerate",
+      "5.1-zip",
+      "map-review-020"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 1
+  },
+  {
+    "id": "2.1-functions-intro",
+    "title": "Объявление и вызов функции",
+    "module": "functions",
+    "order": 98,
+    "key_idea": "Объявление и вызов функции",
+    "introduces": [
+      "def"
+    ],
+    "requires": [
+      "map-collections-checkpoint"
+    ],
+    "existing_id": "2.1-functions-intro",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-parameters",
+    "title": "Параметры функции",
+    "module": "functions",
+    "order": 99,
+    "key_idea": "Параметры функции",
+    "introduces": [
+      "parameter"
+    ],
+    "requires": [
+      "2.1-functions-intro"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-return",
+    "title": "Возврат результата",
+    "module": "functions",
+    "order": 100,
+    "key_idea": "Возврат результата",
+    "introduces": [
+      "return"
+    ],
+    "requires": [
+      "map-parameters"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-none",
+    "title": "Отсутствие результата",
+    "module": "functions",
+    "order": 101,
+    "key_idea": "Отсутствие результата",
+    "introduces": [
+      "None"
+    ],
+    "requires": [
+      "map-return"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-022",
+    "title": "Повторение: Объявление и вызов функции / Параметры функции / Возврат результата / Отсутствие результата",
+    "module": "functions",
+    "level": 1,
+    "order": 102,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-none",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "7.1-defaults",
+    "title": "Значение параметра по умолчанию",
+    "module": "functions",
+    "order": 103,
+    "key_idea": "Значение параметра по умолчанию",
+    "introduces": [
+      "default-parameter"
+    ],
+    "requires": [
+      "map-review-022"
+    ],
+    "existing_id": "7.1-defaults",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "7.1-scope",
+    "title": "Локальные имена",
+    "module": "functions",
+    "order": 104,
+    "key_idea": "Локальные имена",
+    "introduces": [
+      "local-scope"
+    ],
+    "requires": [
+      "7.1-defaults"
+    ],
+    "existing_id": "7.1-scope",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-kwargs-call",
+    "title": "Связь имени аргумента с параметром",
+    "module": "functions",
+    "order": 105,
+    "key_idea": "Связь имени аргумента с параметром",
+    "introduces": [
+      "keyword-binding"
+    ],
+    "requires": [
+      "7.1-scope"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "7.1-args",
+    "title": "Произвольное число позиционных аргументов",
+    "module": "functions",
+    "order": 106,
+    "key_idea": "Произвольное число позиционных аргументов",
+    "introduces": [
+      "args"
+    ],
+    "requires": [
+      "map-kwargs-call"
+    ],
+    "existing_id": "7.1-args",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-023",
+    "title": "Повторение: Значение параметра по умолчанию / Локальные имена / Связь имени аргумента с параметром / Произвольное число позиционных аргументов",
+    "module": "functions",
+    "level": 1,
+    "order": 107,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "7.1-args",
+      "7.1-defaults",
+      "7.1-scope",
+      "map-kwargs-call"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-kwargs",
+    "title": "Произвольное число именованных аргументов",
+    "module": "functions",
+    "order": 108,
+    "key_idea": "Произвольное число именованных аргументов",
+    "introduces": [
+      "kwargs"
+    ],
+    "requires": [
+      "map-review-023"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-docstring",
+    "title": "Строка документации",
+    "module": "functions",
+    "order": 109,
+    "key_idea": "Строка документации",
+    "introduces": [
+      "docstring"
+    ],
+    "requires": [
+      "map-kwargs"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "7.1-lambda",
+    "title": "Короткая функция lambda",
+    "module": "functions",
+    "order": 110,
+    "key_idea": "Короткая функция lambda",
+    "introduces": [
+      "lambda"
+    ],
+    "requires": [
+      "map-docstring"
+    ],
+    "existing_id": "7.1-lambda",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-sort-key",
+    "title": "Ключ сортировки",
+    "module": "functions",
+    "order": 111,
+    "key_idea": "Ключ сортировки",
+    "introduces": [
+      "sort-key"
+    ],
+    "requires": [
+      "7.1-lambda"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-024",
+    "title": "Повторение: Произвольное число именованных аргументов / Строка документации / Короткая функция lambda / Ключ сортировки",
+    "module": "functions",
+    "level": 1,
+    "order": 112,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-sort-key",
+      "map-kwargs",
+      "map-docstring",
+      "7.1-lambda"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "3.1-comprehensions",
+    "title": "Списковое включение",
+    "module": "functions",
+    "order": 113,
+    "key_idea": "Списковое включение",
+    "introduces": [
+      "list-comprehension",
+      "generator-expression",
+      "all",
+      "any",
+      "map"
+    ],
+    "requires": [
+      "map-review-024"
+    ],
+    "existing_id": "3.1-comprehensions",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "7.1-recursion",
+    "title": "Рекурсивный вызов",
+    "module": "functions",
+    "order": 114,
+    "key_idea": "Рекурсивный вызов",
+    "introduces": [
+      "recursion",
+      "nested-def"
+    ],
+    "requires": [
+      "3.1-comprehensions"
+    ],
+    "existing_id": "7.1-recursion",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-functions-checkpoint",
+    "title": "Контрольная по модулю: Объявление и вызов функции",
+    "module": "functions",
+    "order": 115,
+    "key_idea": "Контрольная по модулю: Объявление и вызов функции",
+    "introduces": [],
+    "requires": [
+      "7.1-recursion",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "map-none",
+      "map-review-022",
+      "7.1-defaults",
+      "7.1-scope",
+      "map-kwargs-call",
+      "7.1-args",
+      "map-review-023",
+      "map-kwargs",
+      "map-docstring",
+      "7.1-lambda",
+      "map-sort-key",
+      "map-review-024",
+      "3.1-comprehensions"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 1
+  },
+  {
+    "id": "3.1-exceptions",
+    "title": "Перехват исключения",
+    "module": "reliability",
+    "order": 116,
+    "key_idea": "Перехват исключения",
+    "introduces": [
+      "try",
+      "except"
+    ],
+    "requires": [
+      "map-functions-checkpoint"
+    ],
+    "existing_id": "3.1-exceptions",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "8.1-raise",
+    "title": "Создание исключения",
+    "module": "reliability",
+    "order": 117,
+    "key_idea": "Создание исключения",
+    "introduces": [
+      "raise"
+    ],
+    "requires": [
+      "3.1-exceptions"
+    ],
+    "existing_id": "8.1-raise",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "8.1-finally",
+    "title": "Гарантированное завершение",
+    "module": "reliability",
+    "order": 118,
+    "key_idea": "Гарантированное завершение",
+    "introduces": [
+      "finally"
+    ],
+    "requires": [
+      "8.1-raise"
+    ],
+    "existing_id": "8.1-finally",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-import",
+    "title": "Подключение модуля",
+    "module": "reliability",
+    "order": 119,
+    "key_idea": "Подключение модуля",
+    "introduces": [
+      "import",
+      "math.isqrt",
+      "collections.Counter"
+    ],
+    "requires": [
+      "8.1-finally"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-026",
+    "title": "Повторение: Перехват исключения / Создание исключения / Гарантированное завершение / Подключение модуля",
+    "module": "reliability",
+    "level": 1,
+    "order": 120,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-import",
+      "3.1-exceptions",
+      "8.1-raise",
+      "8.1-finally"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-open",
+    "title": "Открытие файла",
+    "module": "reliability",
+    "order": 121,
+    "key_idea": "Открытие файла",
+    "introduces": [
+      "open"
+    ],
+    "requires": [
+      "map-review-026"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-file-read",
+    "title": "Чтение файла",
+    "module": "reliability",
+    "order": 122,
+    "key_idea": "Чтение файла",
+    "introduces": [
+      "file.read"
+    ],
+    "requires": [
+      "map-open"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-file-write",
+    "title": "Запись файла",
+    "module": "reliability",
+    "order": 123,
+    "key_idea": "Запись файла",
+    "introduces": [
+      "file.write"
+    ],
+    "requires": [
+      "map-file-read"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "8.1-files",
+    "title": "Закрытие файла через with",
+    "module": "reliability",
+    "order": 124,
+    "key_idea": "Закрытие файла через with",
+    "introduces": [
+      "with"
+    ],
+    "requires": [
+      "map-file-write"
+    ],
+    "existing_id": "8.1-files",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-027",
+    "title": "Повторение: Открытие файла / Чтение файла / Запись файла / Закрытие файла через with",
+    "module": "reliability",
+    "level": 1,
+    "order": 125,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "8.1-files",
+      "map-open",
+      "map-file-read",
+      "map-file-write"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "8.1-json",
+    "title": "Чтение и запись JSON",
+    "module": "reliability",
+    "order": 126,
+    "key_idea": "Чтение и запись JSON",
+    "introduces": [
+      "json"
+    ],
+    "requires": [
+      "map-review-027"
+    ],
+    "existing_id": "8.1-json",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "8.1-csv",
+    "title": "Чтение и запись CSV",
+    "module": "reliability",
+    "order": 127,
+    "key_idea": "Чтение и запись CSV",
+    "introduces": [
+      "csv",
+      "io.StringIO",
+      "csv.DictReader"
+    ],
+    "requires": [
+      "8.1-json"
+    ],
+    "existing_id": "8.1-csv",
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-calendar",
+    "title": "Недели календарного месяца",
+    "module": "reliability",
+    "order": 128,
+    "key_idea": "Недели календарного месяца",
+    "introduces": [
+      "calendar",
+      "calendar-api"
+    ],
+    "requires": [
+      "8.1-csv"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-casefold",
+    "title": "Сравнение текста без регистра",
+    "module": "reliability",
+    "order": 129,
+    "key_idea": "Сравнение текста без регистра",
+    "introduces": [
+      "str.casefold"
+    ],
+    "requires": [
+      "map-calendar"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 1
+  },
+  {
+    "id": "map-review-028",
+    "title": "Повторение: Чтение и запись JSON / Чтение и запись CSV / Недели календарного месяца / Сравнение текста без регистра",
+    "module": "reliability",
+    "level": 1,
+    "order": 130,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-casefold",
+      "8.1-json",
+      "8.1-csv",
+      "map-calendar"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "4.1-checkpoint",
+    "title": "Контрольная по модулю: Перехват исключения",
+    "module": "reliability",
+    "order": 131,
+    "key_idea": "Контрольная по модулю: Перехват исключения",
+    "introduces": [],
+    "requires": [
+      "3.1-exceptions",
+      "8.1-raise",
+      "8.1-finally",
+      "map-import",
+      "map-review-026",
+      "map-open",
+      "map-file-read",
+      "map-file-write",
+      "8.1-files",
+      "map-review-027",
+      "8.1-json",
+      "8.1-csv",
+      "map-calendar",
+      "map-casefold",
+      "map-review-028"
+    ],
+    "existing_id": "4.1-checkpoint",
+    "kind": "checkpoint",
+    "level": 1
+  },
+  {
+    "id": "map-basic-project",
+    "title": "Мини-проект: учёт покупок в файле",
+    "module": "reliability",
+    "order": 132,
+    "key_idea": "Мини-проект: учёт покупок в файле",
+    "introduces": [],
+    "requires": [
+      "4.1-checkpoint"
+    ],
+    "existing_id": null,
+    "kind": "project",
+    "level": 1
+  },
+  {
+    "id": "map-format-width",
+    "title": "Ширина поля f-строки",
+    "module": "function-practice",
+    "order": 133,
+    "key_idea": "Ширина поля f-строки",
+    "introduces": [
+      "format-width"
+    ],
+    "requires": [
+      "map-basic-project"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-random",
+    "title": "Случайный выбор",
+    "module": "function-practice",
+    "order": 134,
+    "key_idea": "Случайный выбор",
+    "introduces": [
+      "random"
+    ],
+    "requires": [
+      "map-format-width"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-probability",
+    "title": "Доля успешных испытаний",
+    "module": "function-practice",
+    "order": 135,
+    "key_idea": "Доля успешных испытаний",
+    "introduces": [
+      "trial-rate"
+    ],
+    "requires": [
+      "map-random"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-review-029",
+    "title": "Повторение: Ширина поля f-строки / Случайный выбор / Доля успешных испытаний",
+    "module": "function-practice",
+    "level": 2,
+    "order": 136,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-probability",
+      "map-format-width",
+      "map-random"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-function-practice-checkpoint",
+    "title": "Контрольная по модулю: Ширина поля f-строки",
+    "module": "function-practice",
+    "level": 2,
+    "order": 137,
+    "key_idea": "Контрольная по модулю: Ширина поля f-строки",
+    "introduces": [],
+    "requires": [
+      "map-format-width",
+      "map-random",
+      "map-probability",
+      "map-review-029"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint"
+  },
+  {
+    "id": "idiom-unpack",
+    "title": "Распаковка последовательности",
+    "module": "idioms",
+    "order": 138,
+    "key_idea": "Распаковка последовательности",
+    "introduces": [
+      "extended-unpack"
+    ],
+    "requires": [
+      "map-function-practice-checkpoint"
+    ],
+    "existing_id": "idiom-unpack",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-star-unpack",
+    "title": "Распаковка со звёздочкой",
+    "module": "idioms",
+    "level": 2,
+    "order": 139,
+    "key_idea": "Распаковка со звёздочкой",
+    "introduces": [
+      "star-unpack"
+    ],
+    "requires": [
+      "idiom-unpack"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "idiom-mutable",
+    "title": "Ссылки на один объект",
+    "module": "idioms",
+    "order": 140,
+    "key_idea": "Ссылки на один объект",
+    "introduces": [
+      "aliasing"
+    ],
+    "requires": [
+      "map-star-unpack"
+    ],
+    "existing_id": "idiom-mutable",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-mutability",
+    "title": "Изменяемые объекты",
+    "module": "idioms",
+    "level": 2,
+    "order": 141,
+    "key_idea": "Изменяемые объекты",
+    "introduces": [
+      "mutability"
+    ],
+    "requires": [
+      "idiom-mutable"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "map-review-030",
+    "title": "Повторение: Распаковка последовательности / Распаковка со звёздочкой / Ссылки на один объект / Изменяемые объекты",
+    "module": "idioms",
+    "level": 2,
+    "order": 142,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-mutability",
+      "idiom-unpack",
+      "map-star-unpack",
+      "idiom-mutable"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-identity",
+    "title": "Идентичность и равенство",
+    "module": "idioms",
+    "level": 2,
+    "order": 143,
+    "key_idea": "Идентичность и равенство",
+    "introduces": [
+      "identity",
+      "is"
+    ],
+    "requires": [
+      "map-review-030"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "idiom-unicode",
+    "title": "Символы Unicode",
+    "module": "idioms",
+    "order": 144,
+    "key_idea": "Символы Unicode",
+    "introduces": [
+      "unicode"
+    ],
+    "requires": [
+      "map-identity"
+    ],
+    "existing_id": "idiom-unicode",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-bytes",
+    "title": "Кодирование и декодирование байтов",
+    "module": "idioms",
+    "order": 145,
+    "key_idea": "Кодирование и декодирование байтов",
+    "introduces": [
+      "bytes-codec"
+    ],
+    "requires": [
+      "idiom-unicode"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-copy",
+    "title": "Поверхностная копия",
+    "module": "idioms",
+    "order": 146,
+    "key_idea": "Поверхностная копия",
+    "introduces": [
+      "shallow-copy"
+    ],
+    "requires": [
+      "map-bytes"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-review-031",
+    "title": "Повторение: Идентичность и равенство / Символы Unicode / Кодирование и декодирование байтов / Поверхностная копия",
+    "module": "idioms",
+    "level": 2,
+    "order": 147,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-copy",
+      "map-identity",
+      "idiom-unicode",
+      "map-bytes"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-dict-comp",
+    "title": "Словарное включение",
+    "module": "idioms",
+    "order": 148,
+    "key_idea": "Словарное включение",
+    "introduces": [
+      "dict-comprehension"
+    ],
+    "requires": [
+      "map-review-031"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-set-comp",
+    "title": "Множественное включение",
+    "module": "idioms",
+    "order": 149,
+    "key_idea": "Множественное включение",
+    "introduces": [
+      "set-comprehension"
+    ],
+    "requires": [
+      "map-dict-comp"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-ord",
+    "title": "Код символа",
+    "module": "idioms",
+    "order": 150,
+    "key_idea": "Код символа",
+    "introduces": [
+      "ord"
+    ],
+    "requires": [
+      "map-set-comp"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-chr",
+    "title": "Символ по коду",
+    "module": "idioms",
+    "order": 151,
+    "key_idea": "Символ по коду",
+    "introduces": [
+      "chr"
+    ],
+    "requires": [
+      "map-ord"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-review-032",
+    "title": "Повторение: Словарное включение / Множественное включение / Код символа / Символ по коду",
+    "module": "idioms",
+    "level": 2,
+    "order": 152,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-chr",
+      "map-dict-comp",
+      "map-set-comp",
+      "map-ord"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-base-format",
+    "title": "Представление числа в другой системе",
+    "module": "idioms",
+    "order": 153,
+    "key_idea": "Представление числа в другой системе",
+    "introduces": [
+      "bin",
+      "hex",
+      "format-base"
+    ],
+    "requires": [
+      "map-review-032"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-datetime",
+    "title": "Дата и время",
+    "module": "idioms",
+    "order": 154,
+    "key_idea": "Дата и время",
+    "introduces": [
+      "datetime"
+    ],
+    "requires": [
+      "map-base-format"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-time",
+    "title": "Пауза при локальном запуске",
+    "module": "idioms",
+    "order": 155,
+    "key_idea": "Пауза при локальном запуске",
+    "introduces": [
+      "time.sleep"
+    ],
+    "requires": [
+      "map-datetime"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-review-033",
+    "title": "Повторение: Представление числа в другой системе / Дата и время / Пауза при локальном запуске",
+    "module": "idioms",
+    "level": 2,
+    "order": 156,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-time",
+      "map-base-format",
+      "map-datetime"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-idioms-checkpoint",
+    "title": "Контрольная по модулю: Распаковка последовательности",
+    "module": "idioms",
+    "order": 157,
+    "key_idea": "Контрольная по модулю: Распаковка последовательности",
+    "introduces": [],
+    "requires": [
+      "idiom-unpack",
+      "map-star-unpack",
+      "idiom-mutable",
+      "map-mutability",
+      "map-review-030",
+      "map-identity",
+      "idiom-unicode",
+      "map-bytes",
+      "map-copy",
+      "map-review-031",
+      "map-dict-comp",
+      "map-set-comp",
+      "map-ord",
+      "map-chr",
+      "map-review-032",
+      "map-base-format",
+      "map-datetime",
+      "map-time",
+      "map-review-033"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 2
+  },
+  {
+    "id": "9.1-class",
+    "title": "Объявление класса",
+    "module": "objects",
+    "order": 158,
+    "key_idea": "Объявление класса",
+    "introduces": [
+      "class"
+    ],
+    "requires": [
+      "map-idioms-checkpoint"
+    ],
+    "existing_id": "9.1-class",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-instance",
+    "title": "Создание экземпляра",
+    "module": "objects",
+    "level": 2,
+    "order": 159,
+    "key_idea": "Создание экземпляра",
+    "introduces": [
+      "instance"
+    ],
+    "requires": [
+      "9.1-class"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "map-init",
+    "title": "Инициализация экземпляра",
+    "module": "objects",
+    "order": 160,
+    "key_idea": "Инициализация экземпляра",
+    "introduces": [
+      "__init__"
+    ],
+    "requires": [
+      "map-instance"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "9.1-methods",
+    "title": "Методы экземпляра",
+    "module": "objects",
+    "order": 161,
+    "key_idea": "Методы экземпляра",
+    "introduces": [
+      "Методы экземпляра"
+    ],
+    "requires": [
+      "map-init"
+    ],
+    "existing_id": "9.1-methods",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-review-034",
+    "title": "Повторение: Объявление класса / Создание экземпляра / Инициализация экземпляра / Методы экземпляра",
+    "module": "objects",
+    "level": 2,
+    "order": 162,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "9.1-methods",
+      "9.1-class",
+      "map-instance",
+      "map-init"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "9.1-composition",
+    "title": "Композиция объектов",
+    "module": "objects",
+    "order": 163,
+    "key_idea": "Композиция объектов",
+    "introduces": [
+      "Композиция объектов"
+    ],
+    "requires": [
+      "map-review-034"
+    ],
+    "existing_id": "9.1-composition",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "9.1-inherit",
+    "title": "Наследование",
+    "module": "objects",
+    "order": 164,
+    "key_idea": "Наследование",
+    "introduces": [
+      "Наследование"
+    ],
+    "requires": [
+      "9.1-composition"
+    ],
+    "existing_id": "9.1-inherit",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-super",
+    "title": "Вызов родительского метода",
+    "module": "objects",
+    "order": 165,
+    "key_idea": "Вызов родительского метода",
+    "introduces": [
+      "super"
+    ],
+    "requires": [
+      "9.1-inherit"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "advanced-closures",
+    "title": "Замыкание",
+    "module": "objects",
+    "order": 166,
+    "key_idea": "Замыкание",
+    "introduces": [
+      "closure"
+    ],
+    "requires": [
+      "map-super"
+    ],
+    "existing_id": "advanced-closures",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-review-035",
+    "title": "Повторение: Композиция объектов / Наследование / Вызов родительского метода / Замыкание",
+    "module": "objects",
+    "level": 2,
+    "order": 167,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "advanced-closures",
+      "9.1-composition",
+      "9.1-inherit",
+      "map-super"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-nonlocal",
+    "title": "Изменение имени внешней функции",
+    "module": "objects",
+    "level": 2,
+    "order": 168,
+    "key_idea": "Изменение имени внешней функции",
+    "introduces": [
+      "nonlocal"
+    ],
+    "requires": [
+      "map-review-035"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "10.1-decorator",
+    "title": "Декораторы",
+    "module": "objects",
+    "order": 169,
+    "key_idea": "Декораторы",
+    "introduces": [
+      "Декораторы"
+    ],
+    "requires": [
+      "map-nonlocal"
+    ],
+    "existing_id": "10.1-decorator",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "9.1-property",
+    "title": "Свойства property",
+    "module": "objects",
+    "order": 170,
+    "key_idea": "Свойства property",
+    "introduces": [
+      "Свойства property"
+    ],
+    "requires": [
+      "10.1-decorator"
+    ],
+    "existing_id": "9.1-property",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "9.1-dunder",
+    "title": "Специальные методы",
+    "module": "objects",
+    "order": 171,
+    "key_idea": "Специальные методы",
+    "introduces": [
+      "Специальные методы"
+    ],
+    "requires": [
+      "9.1-property"
+    ],
+    "existing_id": "9.1-dunder",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-review-036",
+    "title": "Повторение: Изменение имени внешней функции / Декораторы / Свойства property / Специальные методы",
+    "module": "objects",
+    "level": 2,
+    "order": 172,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "9.1-dunder",
+      "map-nonlocal",
+      "10.1-decorator",
+      "9.1-property"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "advanced-typing",
+    "title": "Аннотации типов",
+    "module": "objects",
+    "order": 173,
+    "key_idea": "Аннотации типов",
+    "introduces": [
+      "Аннотации типов"
+    ],
+    "requires": [
+      "map-review-036"
+    ],
+    "existing_id": "advanced-typing",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "9.1-dataclass",
+    "title": "Dataclass",
+    "module": "objects",
+    "order": 174,
+    "key_idea": "Dataclass",
+    "introduces": [
+      "Dataclass"
+    ],
+    "requires": [
+      "advanced-typing"
+    ],
+    "existing_id": "9.1-dataclass",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "advanced-protocol",
+    "title": "Протоколы и утиная типизация",
+    "module": "objects",
+    "order": 175,
+    "key_idea": "Протоколы и утиная типизация",
+    "introduces": [
+      "Протоколы и утиная типизация"
+    ],
+    "requires": [
+      "9.1-dataclass"
+    ],
+    "existing_id": "advanced-protocol",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "advanced-match",
+    "title": "Структурное сопоставление match",
+    "module": "objects",
+    "order": 176,
+    "key_idea": "Структурное сопоставление match",
+    "introduces": [
+      "Структурное сопоставление match"
+    ],
+    "requires": [
+      "advanced-protocol"
+    ],
+    "existing_id": "advanced-match",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-review-037",
+    "title": "Повторение: Аннотации типов / Dataclass / Протоколы и утиная типизация / Структурное сопоставление match",
+    "module": "objects",
+    "level": 2,
+    "order": 177,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "advanced-match",
+      "advanced-typing",
+      "9.1-dataclass",
+      "advanced-protocol"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-objects-checkpoint",
+    "title": "Контрольная по модулю: Объявление класса",
+    "module": "objects",
+    "order": 178,
+    "key_idea": "Контрольная по модулю: Объявление класса",
+    "introduces": [],
+    "requires": [
+      "map-review-037",
+      "9.1-class",
+      "map-instance",
+      "map-init",
+      "9.1-methods",
+      "map-review-034",
+      "9.1-composition",
+      "9.1-inherit",
+      "map-super",
+      "advanced-closures",
+      "map-review-035",
+      "map-nonlocal",
+      "10.1-decorator",
+      "9.1-property",
+      "9.1-dunder",
+      "map-review-036",
+      "advanced-typing",
+      "9.1-dataclass",
+      "advanced-protocol",
+      "advanced-match"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 2
+  },
+  {
+    "id": "10.1-iter",
+    "title": "Итераторы",
+    "module": "execution",
+    "order": 179,
+    "key_idea": "Итераторы",
+    "introduces": [
+      "Итераторы"
+    ],
+    "requires": [
+      "map-objects-checkpoint"
+    ],
+    "existing_id": "10.1-iter",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "10.1-generator",
+    "title": "Генератор с yield",
+    "module": "execution",
+    "order": 180,
+    "key_idea": "Генератор с yield",
+    "introduces": [
+      "yield"
+    ],
+    "requires": [
+      "10.1-iter"
+    ],
+    "existing_id": "10.1-generator",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "advanced-async",
+    "title": "Корутина async def",
+    "module": "execution",
+    "order": 181,
+    "key_idea": "Корутина async def",
+    "introduces": [
+      "async-def"
+    ],
+    "requires": [
+      "10.1-generator"
+    ],
+    "existing_id": "advanced-async",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-await",
+    "title": "Ожидание результата",
+    "module": "execution",
+    "level": 2,
+    "order": 182,
+    "key_idea": "Ожидание результата",
+    "introduces": [
+      "await"
+    ],
+    "requires": [
+      "advanced-async"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "map-review-038",
+    "title": "Повторение: Итераторы / Генератор с yield / Корутина async def / Ожидание результата",
+    "module": "execution",
+    "level": 2,
+    "order": 183,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-await",
+      "10.1-iter",
+      "10.1-generator",
+      "advanced-async"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "advanced-concurrency",
+    "title": "Конкурентное выполнение",
+    "module": "execution",
+    "order": 184,
+    "key_idea": "Конкурентное выполнение",
+    "introduces": [
+      "concurrency"
+    ],
+    "requires": [
+      "map-review-038"
+    ],
+    "existing_id": "advanced-concurrency",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-parallel",
+    "title": "Параллельное выполнение",
+    "module": "execution",
+    "level": 2,
+    "order": 185,
+    "key_idea": "Параллельное выполнение",
+    "introduces": [
+      "parallelism"
+    ],
+    "requires": [
+      "advanced-concurrency"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "map-execution-checkpoint",
+    "title": "Контрольная по модулю: Итераторы",
+    "module": "execution",
+    "order": 186,
+    "key_idea": "Контрольная по модулю: Итераторы",
+    "introduces": [],
+    "requires": [
+      "map-parallel",
+      "10.1-iter",
+      "10.1-generator",
+      "advanced-async",
+      "map-await",
+      "map-review-038",
+      "advanced-concurrency"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 2
+  },
+  {
+    "id": "10.1-complexity",
+    "title": "Сложность алгоритмов",
+    "module": "algorithms",
+    "order": 187,
+    "key_idea": "Сложность алгоритмов",
+    "introduces": [
+      "Сложность алгоритмов"
+    ],
+    "requires": [
+      "map-execution-checkpoint"
+    ],
+    "existing_id": "10.1-complexity",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "10.1-stack",
+    "title": "Стек",
+    "module": "algorithms",
+    "order": 188,
+    "key_idea": "Стек",
+    "introduces": [
+      "Стек"
+    ],
+    "requires": [
+      "10.1-complexity"
+    ],
+    "existing_id": "10.1-stack",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "10.1-queue",
+    "title": "Очередь",
+    "module": "algorithms",
+    "order": 189,
+    "key_idea": "Очередь",
+    "introduces": [
+      "Очередь",
+      "collections.deque"
+    ],
+    "requires": [
+      "10.1-stack"
+    ],
+    "existing_id": "10.1-queue",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "4.1-search",
+    "title": "Сложная задача: двоичный поиск",
+    "module": "algorithms",
+    "order": 190,
+    "key_idea": "Сложная задача: двоичный поиск",
+    "introduces": [
+      "Сложная задача: двоичный поиск"
+    ],
+    "requires": [
+      "10.1-queue"
+    ],
+    "existing_id": "4.1-search",
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-review-040",
+    "title": "Повторение: Сложность алгоритмов / Стек / Очередь / Сложная задача: двоичный поиск",
+    "module": "algorithms",
+    "level": 2,
+    "order": 191,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "4.1-search",
+      "10.1-complexity",
+      "10.1-stack",
+      "10.1-queue"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-grid",
+    "title": "Координаты и соседи сетки",
+    "module": "algorithms",
+    "order": 192,
+    "key_idea": "Координаты и соседи сетки",
+    "introduces": [
+      "grid-neighbors"
+    ],
+    "requires": [
+      "map-review-040"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-bfs",
+    "title": "Обход в ширину",
+    "module": "algorithms",
+    "order": 193,
+    "key_idea": "Обход в ширину",
+    "introduces": [
+      "bfs"
+    ],
+    "requires": [
+      "map-grid"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-dfs",
+    "title": "Обход в глубину",
+    "module": "algorithms",
+    "order": 194,
+    "key_idea": "Обход в глубину",
+    "introduces": [
+      "dfs"
+    ],
+    "requires": [
+      "map-bfs"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 2
+  },
+  {
+    "id": "map-review-041",
+    "title": "Повторение: Координаты и соседи сетки / Обход в ширину / Обход в глубину",
+    "module": "algorithms",
+    "level": 2,
+    "order": 195,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-dfs",
+      "map-grid",
+      "map-bfs"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-algorithms-checkpoint",
+    "title": "Контрольная по модулю: Сложность алгоритмов",
+    "module": "algorithms",
+    "order": 196,
+    "key_idea": "Контрольная по модулю: Сложность алгоритмов",
+    "introduces": [],
+    "requires": [
+      "10.1-complexity",
+      "10.1-stack",
+      "10.1-queue",
+      "4.1-search",
+      "map-review-040",
+      "map-grid",
+      "map-bfs",
+      "map-dfs",
+      "map-review-041"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 2
+  },
+  {
+    "id": "map-advanced-project",
+    "title": "Мини-проект: поиск маршрута в сетке",
+    "module": "algorithms",
+    "order": 197,
+    "key_idea": "Мини-проект: поиск маршрута в сетке",
+    "introduces": [],
+    "requires": [
+      "map-algorithms-checkpoint"
+    ],
+    "existing_id": null,
+    "kind": "project",
+    "level": 2
+  },
+  {
+    "id": "7.1-pure",
+    "title": "Чистые функции",
+    "module": "testing",
+    "order": 198,
+    "key_idea": "Чистые функции",
+    "introduces": [
+      "Чистые функции"
+    ],
+    "requires": [
+      "map-advanced-project"
+    ],
+    "existing_id": "7.1-pure",
+    "kind": "lesson",
+    "level": 3
+  },
+  {
+    "id": "8.1-assert",
+    "title": "Проверки assert",
+    "module": "testing",
+    "order": 199,
+    "key_idea": "Проверки assert",
+    "introduces": [
+      "Проверки assert",
+      "assert"
+    ],
+    "requires": [
+      "7.1-pure"
+    ],
+    "existing_id": "8.1-assert",
+    "kind": "lesson",
+    "level": 3
+  },
+  {
+    "id": "workshop-connect",
+    "title": "Четыре в ряд",
+    "module": "testing",
+    "order": 200,
+    "key_idea": "Реализуй winner(board,token) для прямоугольного поля: True, если есть четыре подряд по одному из четырёх направлений.",
+    "introduces": [],
+    "requires": [
+      "map-review-041",
+      "map-grid",
+      "5.1-nested",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "3.1-comprehensions",
+      "map-nested-data"
+    ],
+    "existing_id": "workshop-connect",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-maze",
+    "title": "Поиск выхода из лабиринта",
+    "module": "testing",
+    "order": 201,
+    "key_idea": "Реализуй distance(grid,start,end): число ходов по четырём направлениям или -1, если пути нет; координаты допустимы.",
+    "introduces": [],
+    "requires": [
+      "workshop-connect",
+      "map-bfs",
+      "10.1-queue",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "map-pair-unpack",
+      "map-set-add",
+      "map-grid"
+    ],
+    "existing_id": "workshop-maze",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-life",
+    "title": "Клеточный автомат",
+    "module": "testing",
+    "order": 202,
+    "key_idea": "Реализуй step(live): множество (x,y) на бесконечной сетке, клетка выживает с 2 или 3 соседями, новая рождается с 3.",
+    "introduces": [],
+    "requires": [
+      "workshop-maze",
+      "map-grid",
+      "map-dict-write",
+      "3.1-sets",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "map-import",
+      "3.1-comprehensions",
+      "map-set-comp",
+      "6.1-dictitems"
+    ],
+    "existing_id": "workshop-life",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-flood",
+    "title": "Заливка области",
+    "module": "testing",
+    "order": 203,
+    "key_idea": "Напиши region(grid,start), возвращающую координаты связанной области того же символа; grid прямоугольная, start допустим.",
+    "introduces": [],
+    "requires": [
+      "workshop-life",
+      "map-dfs",
+      "map-grid",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "map-bfs",
+      "10.1-queue",
+      "map-set-add"
+    ],
+    "existing_id": "workshop-flood",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-sudoku",
+    "title": "Проверка Sudoku",
+    "module": "testing",
+    "order": 204,
+    "key_idea": "Реализуй valid(grid) для сетки 9×9 из целых чисел.",
+    "introduces": [],
+    "requires": [
+      "workshop-flood",
+      "map-grid",
+      "3.1-sets",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "3.1-comprehensions",
+      "map-set-comp",
+      "map-star-unpack",
+      "5.1-zip",
+      "map-nested-data"
+    ],
+    "existing_id": "workshop-sudoku",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-hanoi",
+    "title": "Ханойская башня",
+    "module": "testing",
+    "order": 205,
+    "key_idea": "Верни список пар (откуда,куда) для переноса n>=0 дисков с A на C через B.",
+    "introduces": [],
+    "requires": [
+      "workshop-sudoku",
+      "7.1-recursion",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "3.1-tuples"
+    ],
+    "existing_id": "workshop-hanoi",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-shift",
+    "title": "Шифр со сдвигом",
+    "module": "testing",
+    "order": 206,
+    "key_idea": "Напиши shift(text,k): сдвигай только строчные ASCII-буквы a–z, остальные символы не меняй.",
+    "introduces": [],
+    "requires": [
+      "map-review-033",
+      "map-ord",
+      "map-chr",
+      "map-mod",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "map-join",
+      "3.1-comprehensions",
+      "map-else"
+    ],
+    "existing_id": "workshop-shift",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-bases",
+    "title": "Конвертер систем счисления",
+    "module": "testing",
+    "order": 207,
+    "key_idea": "Верни словарь dec, bin, hex со строковыми представлениями неотрицательного числа, hex в нижнем регистре без префиксов.",
+    "introduces": [],
+    "requires": [
+      "workshop-shift",
+      "map-base-format",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "3.1-dict"
+    ],
+    "existing_id": "workshop-bases",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-countdown",
+    "title": "Текстовый таймер",
+    "module": "testing",
+    "order": 208,
+    "key_idea": "Верни список строк MM:SS от seconds до нуля включительно, seconds от 0 до 3599.",
+    "introduces": [],
+    "requires": [
+      "workshop-bases",
+      "map-format-width",
+      "map-floor",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "5.1-range",
+      "3.1-comprehensions",
+      "6.1-slice"
+    ],
+    "existing_id": "workshop-countdown",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-clock",
+    "title": "Цифровые часы",
+    "module": "testing",
+    "order": 209,
+    "key_idea": "Реализуй clock(hour,minute,second), возвращающую HH:MM:SS для допустимых значений.",
+    "introduces": [],
+    "requires": [
+      "workshop-countdown",
+      "map-datetime",
+      "map-format-width",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul"
+    ],
+    "existing_id": "workshop-clock",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-tiles",
+    "title": "Сдвиг плиток",
+    "module": "testing",
+    "order": 210,
+    "key_idea": "Реализуй move_left(row), не меняя исходный список.",
+    "introduces": [],
+    "requires": [
+      "workshop-clock",
+      "map-copy",
+      "map-list-write",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "3.1-comprehensions",
+      "3.1-while",
+      "map-append",
+      "map-list-index",
+      "map-count-loop"
+    ],
+    "existing_id": "workshop-tiles",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-guess",
+    "title": "Угадай число",
+    "module": "testing",
+    "order": 211,
+    "key_idea": "Реализуй play(target,guesses), возвращающую список подсказок 'low', 'high' или 'win'; после победы остановись.",
+    "introduces": [],
+    "requires": [
+      "map-review-029",
+      "map-return",
+      "map-list-loop",
+      "5.1-break",
+      "2.1-functions-intro",
+      "map-parameters",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "map-else",
+      "map-append"
+    ],
+    "existing_id": "workshop-guess",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-clues",
+    "title": "Логическая игра с подсказками",
+    "module": "testing",
+    "order": 212,
+    "key_idea": "Реализуй clues(secret,guess) для строк из трёх различных цифр: верни (точные, присутствующие не на своей позиции).",
+    "introduces": [],
+    "requires": [
+      "workshop-guess",
+      "map-index",
+      "map-in-str",
+      "3.1-tuples",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "5.1-zip",
+      "map-sum-loop",
+      "3.1-comprehensions",
+      "3.1-sets"
+    ],
+    "existing_id": "workshop-clues",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-bitmap",
+    "title": "Пиксельный текст",
+    "module": "testing",
+    "order": 213,
+    "key_idea": "Реализуй draw(mask,text): для каждого непустого символа шаблона используй text[x % len(text)], пробелы сохраняй; text непустой.",
+    "introduces": [],
+    "requires": [
+      "workshop-clues",
+      "map-mod",
+      "map-len",
+      "5.1-nested",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-add",
+      "map-mul",
+      "5.1-enumerate",
+      "map-join",
+      "3.1-comprehensions",
+      "map-else"
+    ],
+    "existing_id": "workshop-bitmap",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-diamond",
+    "title": "Генератор узоров",
+    "module": "testing",
+    "order": 214,
+    "key_idea": "Верни строки ромба высотой 2*n-1 для n>=1, символ '#', без завершающих пробелов.",
+    "introduces": [],
+    "requires": [
+      "workshop-bitmap",
+      "map-repeat",
+      "5.1-range",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "3.1-comprehensions"
+    ],
+    "existing_id": "workshop-diamond",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-table",
+    "title": "Таблица умножения",
+    "module": "testing",
+    "order": 215,
+    "key_idea": "Верни таблицу n×n как список списков для чисел 1..n.",
+    "introduces": [],
+    "requires": [
+      "workshop-diamond",
+      "map-nested-data",
+      "5.1-nested",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "3.1-comprehensions"
+    ],
+    "existing_id": "workshop-table",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-collatz",
+    "title": "Исследователь последовательности",
+    "module": "testing",
+    "order": 216,
+    "key_idea": "Реализуй sequence(n,limit): начни с положительного n, сделай не более limit переходов, остановись на 1, верни список.",
+    "introduces": [],
+    "requires": [
+      "workshop-table",
+      "3.1-while",
+      "map-mod",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "5.1-break",
+      "map-floor",
+      "map-else",
+      "map-append"
+    ],
+    "existing_id": "workshop-collatz",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-factors",
+    "title": "Поиск делителей",
+    "module": "testing",
+    "order": 217,
+    "key_idea": "Верни отсортированные положительные делители n>=1.",
+    "introduces": [],
+    "requires": [
+      "workshop-collatz",
+      "map-mod",
+      "6.1-sort",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "map-import",
+      "map-set-add",
+      "map-floor"
+    ],
+    "existing_id": "workshop-factors",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-fib",
+    "title": "Генератор Фибоначчи",
+    "module": "testing",
+    "order": 218,
+    "key_idea": "Верни первые n чисел Фибоначчи, начиная с 0 и 1.",
+    "introduces": [],
+    "requires": [
+      "workshop-factors",
+      "map-append",
+      "map-sum-loop",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "map-pair-unpack"
+    ],
+    "existing_id": "workshop-fib",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-primes",
+    "title": "Исследователь простых чисел",
+    "module": "testing",
+    "order": 219,
+    "key_idea": "Реализуй is_prime(n).",
+    "introduces": [],
+    "requires": [
+      "workshop-fib",
+      "map-mod",
+      "map-find-loop",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "map-import",
+      "3.1-comprehensions"
+    ],
+    "existing_id": "workshop-primes",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-rps",
+    "title": "Камень, ножницы, бумага",
+    "module": "testing",
+    "order": 220,
+    "key_idea": "Реализуй outcome(a,b) для 'rock','paper','scissors': 1 — первый победил, -1 — проиграл, 0 — ничья.",
+    "introduces": [],
+    "requires": [
+      "workshop-primes",
+      "map-and",
+      "5.1-elif",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "map-dict-get",
+      "map-else"
+    ],
+    "existing_id": "workshop-rps",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-word",
+    "title": "Игра с угадыванием слова",
+    "module": "testing",
+    "order": 221,
+    "key_idea": "Реализуй masked(word,guessed), заменяющую неугаданные буквы символом '_'.",
+    "introduces": [],
+    "requires": [
+      "workshop-rps",
+      "map-in-str",
+      "map-join",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "3.1-comprehensions",
+      "map-else",
+      "3.1-sets"
+    ],
+    "existing_id": "workshop-word",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-progress",
+    "title": "Индикатор выполнения",
+    "module": "testing",
+    "order": 222,
+    "key_idea": "Верни строку ширины width из '#' и '-' для 0<=done<=total, total>0; заполнение округляй вниз.",
+    "introduces": [],
+    "requires": [
+      "workshop-word",
+      "map-floor",
+      "map-repeat",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul"
+    ],
+    "existing_id": "workshop-progress",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-histogram",
+    "title": "Статистика бросков",
+    "module": "testing",
+    "order": 223,
+    "key_idea": "Верни словарь частот результатов сумм двух кубиков из списка пар.",
+    "introduces": [],
+    "requires": [
+      "workshop-progress",
+      "map-dict-write",
+      "map-count-loop",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "map-import",
+      "3.1-comprehensions",
+      "3.1-dict",
+      "map-pair-unpack"
+    ],
+    "existing_id": "workshop-histogram",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-monty",
+    "title": "Симулятор стратегии выбора",
+    "module": "testing",
+    "order": 224,
+    "key_idea": "Реализуй switch_wins(trials), число побед при смене двери; trial — пара (приз,первый выбор).",
+    "introduces": [],
+    "requires": [
+      "workshop-histogram",
+      "map-pair-unpack",
+      "map-probability",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "map-sum-loop",
+      "3.1-comprehensions"
+    ],
+    "existing_id": "workshop-monty",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-birthday",
+    "title": "Симуляция дней рождения",
+    "module": "testing",
+    "order": 225,
+    "key_idea": "Напиши collision_rate(groups), долю групп с повторяющимся днём; для пустого списка верни 0.0.",
+    "introduces": [],
+    "requires": [
+      "workshop-monty",
+      "3.1-sets",
+      "map-probability",
+      "map-random",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "map-sum-loop",
+      "3.1-comprehensions",
+      "map-else"
+    ],
+    "existing_id": "workshop-birthday",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-dice",
+    "title": "Разбор записи броска кубиков",
+    "module": "testing",
+    "order": 226,
+    "key_idea": "Реализуй parse_dice(text) для корректной записи NdM (регистр не важен), верни (N,M).",
+    "introduces": [],
+    "requires": [
+      "workshop-birthday",
+      "6.1-split",
+      "1.1-types",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "3.1-comprehensions",
+      "6.1-methods",
+      "8.1-raise",
+      "3.1-exceptions",
+      "map-pair-unpack"
+    ],
+    "existing_id": "workshop-dice",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-tic",
+    "title": "Крестики-нолики",
+    "module": "testing",
+    "order": 227,
+    "key_idea": "Реализуй winner(board) для списка из 9 символов 'X','O','.'; верни победителя или None; состояние корректное.",
+    "introduces": [],
+    "requires": [
+      "workshop-dice",
+      "map-list-index",
+      "map-none",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "3.1-tuples",
+      "map-pair-unpack",
+      "map-identity"
+    ],
+    "existing_id": "workshop-tic",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-catalog",
+    "title": "CSV-каталог",
+    "module": "testing",
+    "order": 228,
+    "key_idea": "Реализуй find_item(text,name): CSV с полями name,code; верни code первого совпадения без учёта регистра или None.",
+    "introduces": [],
+    "requires": [
+      "map-review-028",
+      "8.1-csv",
+      "map-casefold",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "map-none"
+    ],
+    "existing_id": "workshop-catalog",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "workshop-calendar",
+    "title": "Генератор календаря",
+    "module": "testing",
+    "order": 229,
+    "key_idea": "Реализуй weeks(year,month): верни недели как списки 7 целых чисел, 0 за пределами месяца, неделя с понедельника.",
+    "introduces": [],
+    "requires": [
+      "workshop-catalog",
+      "map-calendar",
+      "2.1-functions-intro",
+      "map-parameters",
+      "map-return",
+      "8.1-assert",
+      "1.1-print",
+      "1.1-variables",
+      "1.1-numbers",
+      "map-compare",
+      "1.1-lists",
+      "5.1-bool",
+      "1.1-conditions",
+      "1.1-loops",
+      "map-range",
+      "map-len",
+      "map-add",
+      "map-mul",
+      "map-sum-loop",
+      "3.1-comprehensions"
+    ],
+    "existing_id": "workshop-calendar",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "8.1-edge",
+    "title": "Граничные случаи",
+    "module": "testing",
+    "order": 230,
+    "key_idea": "Граничные случаи",
+    "introduces": [
+      "Граничные случаи"
+    ],
+    "requires": [
+      "8.1-assert"
+    ],
+    "existing_id": "8.1-edge",
+    "kind": "lesson",
+    "level": 3
+  },
+  {
+    "id": "map-pytest",
+    "title": "Первый тест pytest",
+    "module": "testing",
+    "order": 231,
+    "key_idea": "Первый тест pytest",
+    "introduces": [
+      "pytest"
+    ],
+    "requires": [
+      "8.1-edge"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 3
+  },
+  {
+    "id": "map-review-042",
+    "title": "Повторение: Чистые функции / Проверки assert / Граничные случаи / Первый тест pytest",
+    "module": "testing",
+    "level": 3,
+    "order": 232,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-pytest",
+      "7.1-pure",
+      "8.1-assert",
+      "8.1-edge"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "quality-tdd",
+    "title": "TDD: красный, зелёный, рефакторинг",
+    "module": "testing",
+    "order": 233,
+    "key_idea": "TDD: красный, зелёный, рефакторинг",
+    "introduces": [
+      "TDD: красный, зелёный, рефакторинг"
+    ],
+    "requires": [
+      "map-review-042"
+    ],
+    "existing_id": "quality-tdd",
+    "kind": "lesson",
+    "level": 3
+  },
+  {
+    "id": "quality-refactor",
+    "title": "Рефакторинг и тестируемость",
+    "module": "testing",
+    "order": 234,
+    "key_idea": "Рефакторинг и тестируемость",
+    "introduces": [
+      "Рефакторинг и тестируемость"
+    ],
+    "requires": [
+      "quality-tdd"
+    ],
+    "existing_id": "quality-refactor",
+    "kind": "lesson",
+    "level": 3
+  },
+  {
+    "id": "4.1-budget",
+    "title": "Проект: анализ расходов",
+    "module": "testing",
+    "order": 235,
+    "key_idea": "Проект: анализ расходов",
+    "introduces": [],
+    "requires": [
+      "quality-refactor"
+    ],
+    "existing_id": "4.1-budget",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "map-testing-checkpoint",
+    "title": "Контрольная по модулю: Чистые функции",
+    "module": "testing",
+    "order": 236,
+    "key_idea": "Контрольная по модулю: Чистые функции",
+    "introduces": [],
+    "requires": [
+      "4.1-budget",
+      "7.1-pure",
+      "8.1-assert",
+      "8.1-edge",
+      "map-pytest",
+      "map-review-042",
+      "quality-tdd",
+      "quality-refactor"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 3
+  },
+  {
+    "id": "10.1-project",
+    "title": "Проект: анализ текста",
+    "module": "testing",
+    "order": 237,
+    "key_idea": "Проект: анализ текста",
+    "introduces": [],
+    "requires": [
+      "map-testing-checkpoint"
+    ],
+    "existing_id": "10.1-project",
+    "kind": "project",
+    "level": 3
+  },
+  {
+    "id": "tool-traceback",
+    "title": "Чтение traceback",
+    "module": "tool-environment",
+    "order": 238,
+    "key_idea": "Чтение traceback",
+    "introduces": [
+      "Чтение traceback"
+    ],
+    "requires": [
+      "10.1-project"
+    ],
+    "existing_id": "tool-traceback",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "tool-repro",
+    "title": "Минимальный воспроизводимый пример",
+    "module": "tool-environment",
+    "order": 239,
+    "key_idea": "Минимальный воспроизводимый пример",
+    "introduces": [
+      "Минимальный воспроизводимый пример"
+    ],
+    "requires": [
+      "tool-traceback"
+    ],
+    "existing_id": "tool-repro",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "tool-paths",
+    "title": "Пути и рабочая директория",
+    "module": "tool-environment",
+    "order": 240,
+    "key_idea": "Пути и рабочая директория",
+    "introduces": [
+      "Пути и рабочая директория"
+    ],
+    "requires": [
+      "tool-repro"
+    ],
+    "existing_id": "tool-paths",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "tool-cli",
+    "title": "Аргументы командной строки",
+    "module": "tool-environment",
+    "order": 241,
+    "key_idea": "Аргументы командной строки",
+    "introduces": [
+      "Аргументы командной строки"
+    ],
+    "requires": [
+      "tool-paths"
+    ],
+    "existing_id": "tool-cli",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "map-review-044",
+    "title": "Повторение: Чтение traceback / Минимальный воспроизводимый пример / Пути и рабочая директория / Аргументы командной строки",
+    "module": "tool-environment",
+    "level": 6,
+    "order": 242,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "tool-cli",
+      "tool-traceback",
+      "tool-repro",
+      "tool-paths"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "tool-venv",
+    "title": "Виртуальные окружения",
+    "module": "tool-environment",
+    "order": 243,
+    "key_idea": "Виртуальные окружения",
+    "introduces": [
+      "Виртуальные окружения"
+    ],
+    "requires": [
+      "map-review-044"
+    ],
+    "existing_id": "tool-venv",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "tool-env",
+    "title": "Переменные окружения",
+    "module": "tool-environment",
+    "order": 244,
+    "key_idea": "Переменные окружения",
+    "introduces": [
+      "Переменные окружения"
+    ],
+    "requires": [
+      "tool-venv"
+    ],
+    "existing_id": "tool-env",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "map-tool-environment-checkpoint",
+    "title": "Контрольная по модулю: Чтение traceback",
+    "module": "tool-environment",
+    "order": 245,
+    "key_idea": "Контрольная по модулю: Чтение traceback",
+    "introduces": [],
+    "requires": [
+      "tool-env",
+      "tool-traceback",
+      "tool-repro",
+      "tool-paths",
+      "tool-cli",
+      "map-review-044",
+      "tool-venv"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 6
+  },
+  {
+    "id": "tool-naming",
+    "title": "Осмысленные имена",
+    "module": "tool-quality",
+    "order": 246,
+    "key_idea": "Осмысленные имена",
+    "introduces": [
+      "Осмысленные имена"
+    ],
+    "requires": [
+      "map-tool-environment-checkpoint"
+    ],
+    "existing_id": "tool-naming",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "tool-format",
+    "title": "PEP 8 и Black",
+    "module": "tool-quality",
+    "order": 247,
+    "key_idea": "PEP 8 и Black",
+    "introduces": [
+      "PEP 8 и Black"
+    ],
+    "requires": [
+      "tool-naming"
+    ],
+    "existing_id": "tool-format",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "tool-smells",
+    "title": "Дублирование и магические числа",
+    "module": "tool-quality",
+    "order": 248,
+    "key_idea": "Дублирование и магические числа",
+    "introduces": [
+      "Дублирование и магические числа"
+    ],
+    "requires": [
+      "tool-format"
+    ],
+    "existing_id": "tool-smells",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "tool-logging",
+    "title": "Логирование вместо случайных print",
+    "module": "tool-quality",
+    "order": 249,
+    "key_idea": "Логирование вместо случайных print",
+    "introduces": [
+      "Логирование вместо случайных print"
+    ],
+    "requires": [
+      "tool-smells"
+    ],
+    "existing_id": "tool-logging",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "map-review-046",
+    "title": "Повторение: Осмысленные имена / PEP 8 и Black / Дублирование и магические числа / Логирование вместо случайных print",
+    "module": "tool-quality",
+    "level": 6,
+    "order": 250,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "tool-logging",
+      "tool-naming",
+      "tool-format",
+      "tool-smells"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "tool-pythonic",
+    "title": "Pythonic обход коллекций",
+    "module": "tool-quality",
+    "order": 251,
+    "key_idea": "Pythonic обход коллекций",
+    "introduces": [
+      "Pythonic обход коллекций"
+    ],
+    "requires": [
+      "map-review-046"
+    ],
+    "existing_id": "tool-pythonic",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "tool-gotchas",
+    "title": "Ловушки изменяемых объектов",
+    "module": "tool-quality",
+    "order": 252,
+    "key_idea": "Ловушки изменяемых объектов",
+    "introduces": [
+      "Ловушки изменяемых объектов"
+    ],
+    "requires": [
+      "tool-pythonic"
+    ],
+    "existing_id": "tool-gotchas",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "tool-functions",
+    "title": "Контракт функции",
+    "module": "tool-quality",
+    "order": 253,
+    "key_idea": "Контракт функции",
+    "introduces": [
+      "Контракт функции"
+    ],
+    "requires": [
+      "tool-gotchas"
+    ],
+    "existing_id": "tool-functions",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "tool-docs",
+    "title": "Docstring и аннотации",
+    "module": "tool-quality",
+    "order": 254,
+    "key_idea": "Docstring и аннотации",
+    "introduces": [
+      "Docstring и аннотации"
+    ],
+    "requires": [
+      "tool-functions"
+    ],
+    "existing_id": "tool-docs",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "map-review-047",
+    "title": "Повторение: Pythonic обход коллекций / Ловушки изменяемых объектов / Контракт функции / Docstring и аннотации",
+    "module": "tool-quality",
+    "level": 6,
+    "order": 255,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "tool-docs",
+      "tool-pythonic",
+      "tool-gotchas",
+      "tool-functions"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-tool-quality-checkpoint",
+    "title": "Контрольная по модулю: Осмысленные имена",
+    "module": "tool-quality",
+    "order": 256,
+    "key_idea": "Контрольная по модулю: Осмысленные имена",
+    "introduces": [],
+    "requires": [
+      "map-review-047",
+      "tool-naming",
+      "tool-format",
+      "tool-smells",
+      "tool-logging",
+      "map-review-046",
+      "tool-pythonic",
+      "tool-gotchas",
+      "tool-functions",
+      "tool-docs"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 6
+  },
+  {
+    "id": "tool-git",
+    "title": "Git: рабочее дерево и коммиты",
+    "module": "tool-workflow",
+    "order": 257,
+    "key_idea": "Git: рабочее дерево и коммиты",
+    "introduces": [
+      "Git: рабочее дерево и коммиты"
+    ],
+    "requires": [
+      "map-tool-quality-checkpoint"
+    ],
+    "existing_id": "tool-git",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "tool-branches",
+    "title": "Git: ветки и ревью",
+    "module": "tool-workflow",
+    "order": 258,
+    "key_idea": "Git: ветки и ревью",
+    "introduces": [
+      "Git: ветки и ревью"
+    ],
+    "requires": [
+      "tool-git"
+    ],
+    "existing_id": "tool-branches",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "tool-performance",
+    "title": "Измерение производительности",
+    "module": "tool-workflow",
+    "order": 259,
+    "key_idea": "Измерение производительности",
+    "introduces": [
+      "Измерение производительности"
+    ],
+    "requires": [
+      "tool-branches"
+    ],
+    "existing_id": "tool-performance",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "tool-review",
+    "title": "Ревью и рефакторинг",
+    "module": "tool-workflow",
+    "order": 260,
+    "key_idea": "Ревью и рефакторинг",
+    "introduces": [
+      "Ревью и рефакторинг"
+    ],
+    "requires": [
+      "tool-performance"
+    ],
+    "existing_id": "tool-review",
+    "kind": "lesson",
+    "level": 6
+  },
+  {
+    "id": "map-review-048",
+    "title": "Повторение: Git: рабочее дерево и коммиты / Git: ветки и ревью / Измерение производительности / Ревью и рефакторинг",
+    "module": "tool-workflow",
+    "level": 6,
+    "order": 261,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "tool-review",
+      "tool-git",
+      "tool-branches",
+      "tool-performance"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-tool-workflow-checkpoint",
+    "title": "Контрольная по модулю: Git: рабочее дерево и коммиты",
+    "module": "tool-workflow",
+    "order": 262,
+    "key_idea": "Контрольная по модулю: Git: рабочее дерево и коммиты",
+    "introduces": [],
+    "requires": [
+      "map-review-048",
+      "tool-git",
+      "tool-branches",
+      "tool-performance",
+      "tool-review"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 6
+  },
+  {
+    "id": "map-tools-project",
+    "title": "Мини-проект: оформление и диагностика утилиты",
+    "module": "tool-workflow",
+    "order": 263,
+    "key_idea": "Мини-проект: оформление и диагностика утилиты",
+    "introduces": [],
+    "requires": [
+      "map-tool-workflow-checkpoint"
+    ],
+    "existing_id": null,
+    "kind": "project",
+    "level": 6
+  },
+  {
+    "id": "sql-select",
+    "title": "SELECT и проекция",
+    "module": "sql-read",
+    "order": 264,
+    "key_idea": "SELECT и проекция",
+    "introduces": [
+      "SELECT и проекция"
+    ],
+    "requires": [
+      "map-tools-project"
+    ],
+    "existing_id": "sql-select",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "sql-where",
+    "title": "Фильтрация WHERE",
+    "module": "sql-read",
+    "order": 265,
+    "key_idea": "Фильтрация WHERE",
+    "introduces": [
+      "Фильтрация WHERE"
+    ],
+    "requires": [
+      "sql-select"
+    ],
+    "existing_id": "sql-where",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "sql-order",
+    "title": "Порядок строк ORDER BY",
+    "module": "sql-read",
+    "order": 266,
+    "key_idea": "Порядок строк ORDER BY",
+    "introduces": [
+      "sql.order"
+    ],
+    "requires": [
+      "sql-where"
+    ],
+    "existing_id": "sql-order",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "map-sql-limit",
+    "title": "Ограничение числа строк",
+    "module": "sql-read",
+    "order": 267,
+    "key_idea": "Ограничение числа строк",
+    "introduces": [
+      "sql.limit"
+    ],
+    "requires": [
+      "sql-order"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "map-review-049",
+    "title": "Повторение: SELECT и проекция / Фильтрация WHERE / Порядок строк ORDER BY / Ограничение числа строк",
+    "module": "sql-read",
+    "level": 7,
+    "order": 268,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-sql-limit",
+      "sql-select",
+      "sql-where",
+      "sql-order"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "sql-like",
+    "title": "Поиск LIKE",
+    "module": "sql-read",
+    "order": 269,
+    "key_idea": "Поиск LIKE",
+    "introduces": [
+      "Поиск LIKE"
+    ],
+    "requires": [
+      "map-review-049"
+    ],
+    "existing_id": "sql-like",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "sql-distinct",
+    "title": "DISTINCT",
+    "module": "sql-read",
+    "order": 270,
+    "key_idea": "DISTINCT",
+    "introduces": [
+      "DISTINCT"
+    ],
+    "requires": [
+      "sql-like"
+    ],
+    "existing_id": "sql-distinct",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "sql-count",
+    "title": "Подсчёт строк COUNT",
+    "module": "sql-read",
+    "order": 271,
+    "key_idea": "Подсчёт строк COUNT",
+    "introduces": [
+      "sql.count"
+    ],
+    "requires": [
+      "sql-distinct"
+    ],
+    "existing_id": "sql-count",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "map-sql-sum",
+    "title": "Сумма значений",
+    "module": "sql-read",
+    "order": 272,
+    "key_idea": "Сумма значений",
+    "introduces": [
+      "sql.sum"
+    ],
+    "requires": [
+      "sql-count"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "map-review-050",
+    "title": "Повторение: Поиск LIKE / DISTINCT / Подсчёт строк COUNT / Сумма значений",
+    "module": "sql-read",
+    "level": 7,
+    "order": 273,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-sql-sum",
+      "sql-like",
+      "sql-distinct",
+      "sql-count"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "sql-group",
+    "title": "GROUP BY",
+    "module": "sql-read",
+    "order": 274,
+    "key_idea": "GROUP BY",
+    "introduces": [
+      "GROUP BY"
+    ],
+    "requires": [
+      "map-review-050"
+    ],
+    "existing_id": "sql-group",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "sql-having",
+    "title": "HAVING и фильтрация групп",
+    "module": "sql-read",
+    "order": 275,
+    "key_idea": "HAVING и фильтрация групп",
+    "introduces": [
+      "HAVING и фильтрация групп"
+    ],
+    "requires": [
+      "sql-group"
+    ],
+    "existing_id": "sql-having",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "map-sql-read-checkpoint",
+    "title": "Контрольная по модулю: SELECT и проекция",
+    "module": "sql-read",
+    "order": 276,
+    "key_idea": "Контрольная по модулю: SELECT и проекция",
+    "introduces": [],
+    "requires": [
+      "sql-having",
+      "sql-select",
+      "sql-where",
+      "sql-order",
+      "map-sql-limit",
+      "map-review-049",
+      "sql-like",
+      "sql-distinct",
+      "sql-count",
+      "map-sql-sum",
+      "map-review-050",
+      "sql-group"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 7
+  },
+  {
+    "id": "sql-null",
+    "title": "NULL и IS NULL",
+    "module": "sql-relations",
+    "order": 277,
+    "key_idea": "NULL и IS NULL",
+    "introduces": [
+      "NULL и IS NULL"
+    ],
+    "requires": [
+      "map-sql-read-checkpoint"
+    ],
+    "existing_id": "sql-null",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "sql-join",
+    "title": "INNER JOIN",
+    "module": "sql-relations",
+    "order": 278,
+    "key_idea": "INNER JOIN",
+    "introduces": [
+      "INNER JOIN"
+    ],
+    "requires": [
+      "sql-null"
+    ],
+    "existing_id": "sql-join",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "sql-left-join",
+    "title": "LEFT JOIN и отсутствующие связи",
+    "module": "sql-relations",
+    "order": 279,
+    "key_idea": "LEFT JOIN и отсутствующие связи",
+    "introduces": [
+      "LEFT JOIN и отсутствующие связи"
+    ],
+    "requires": [
+      "sql-join"
+    ],
+    "existing_id": "sql-left-join",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "sql-subquery",
+    "title": "Подзапросы",
+    "module": "sql-relations",
+    "order": 280,
+    "key_idea": "Подзапросы",
+    "introduces": [
+      "Подзапросы"
+    ],
+    "requires": [
+      "sql-left-join"
+    ],
+    "existing_id": "sql-subquery",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "map-review-052",
+    "title": "Повторение: NULL и IS NULL / INNER JOIN / LEFT JOIN и отсутствующие связи / Подзапросы",
+    "module": "sql-relations",
+    "level": 7,
+    "order": 281,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "sql-subquery",
+      "sql-null",
+      "sql-join",
+      "sql-left-join"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "sql-params",
+    "title": "Параметризованные запросы",
+    "module": "sql-relations",
+    "order": 282,
+    "key_idea": "Параметризованные запросы",
+    "introduces": [
+      "Параметризованные запросы"
+    ],
+    "requires": [
+      "map-review-052"
+    ],
+    "existing_id": "sql-params",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "map-sql-relations-checkpoint",
+    "title": "Контрольная по модулю: NULL и IS NULL",
+    "module": "sql-relations",
+    "order": 283,
+    "key_idea": "Контрольная по модулю: NULL и IS NULL",
+    "introduces": [],
+    "requires": [
+      "sql-params",
+      "sql-null",
+      "sql-join",
+      "sql-left-join",
+      "sql-subquery",
+      "map-review-052"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 7
+  },
+  {
+    "id": "sql-constraints",
+    "title": "Первичный ключ",
+    "module": "sql-write",
+    "order": 284,
+    "key_idea": "Первичный ключ",
+    "introduces": [
+      "sql.primary-key"
+    ],
+    "requires": [
+      "map-sql-relations-checkpoint"
+    ],
+    "existing_id": "sql-constraints",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "map-sql-check",
+    "title": "Ограничение CHECK",
+    "module": "sql-write",
+    "level": 7,
+    "order": 285,
+    "key_idea": "Ограничение CHECK",
+    "introduces": [
+      "sql.check"
+    ],
+    "requires": [
+      "sql-constraints"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "sql-insert",
+    "title": "INSERT и идентификаторы",
+    "module": "sql-write",
+    "order": 286,
+    "key_idea": "INSERT и идентификаторы",
+    "introduces": [
+      "INSERT и идентификаторы"
+    ],
+    "requires": [
+      "map-sql-check"
+    ],
+    "existing_id": "sql-insert",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "sql-update",
+    "title": "Изменение строк UPDATE",
+    "module": "sql-write",
+    "order": 287,
+    "key_idea": "Изменение строк UPDATE",
+    "introduces": [
+      "sql.update"
+    ],
+    "requires": [
+      "sql-insert"
+    ],
+    "existing_id": "sql-update",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "map-review-054",
+    "title": "Повторение: Первичный ключ / Ограничение CHECK / INSERT и идентификаторы / Изменение строк UPDATE",
+    "module": "sql-write",
+    "level": 7,
+    "order": 288,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "sql-update",
+      "sql-constraints",
+      "map-sql-check",
+      "sql-insert"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-sql-delete",
+    "title": "Удаление строк",
+    "module": "sql-write",
+    "order": 289,
+    "key_idea": "Удаление строк",
+    "introduces": [
+      "sql.delete"
+    ],
+    "requires": [
+      "map-review-054"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "sql-transactions",
+    "title": "Транзакции и rollback",
+    "module": "sql-write",
+    "order": 290,
+    "key_idea": "Транзакции и rollback",
+    "introduces": [
+      "Транзакции и rollback"
+    ],
+    "requires": [
+      "map-sql-delete"
+    ],
+    "existing_id": "sql-transactions",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "sql-indexes",
+    "title": "Индексы и план запроса",
+    "module": "sql-write",
+    "order": 291,
+    "key_idea": "Индексы и план запроса",
+    "introduces": [
+      "Индексы и план запроса"
+    ],
+    "requires": [
+      "sql-transactions"
+    ],
+    "existing_id": "sql-indexes",
+    "kind": "lesson",
+    "level": 7
+  },
+  {
+    "id": "map-review-055",
+    "title": "Повторение: Удаление строк / Транзакции и rollback / Индексы и план запроса",
+    "module": "sql-write",
+    "level": 7,
+    "order": 292,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "sql-indexes",
+      "map-sql-delete",
+      "sql-transactions"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-sql-write-checkpoint",
+    "title": "Контрольная по модулю: Первичный ключ",
+    "module": "sql-write",
+    "order": 293,
+    "key_idea": "Контрольная по модулю: Первичный ключ",
+    "introduces": [],
+    "requires": [
+      "map-review-055",
+      "sql-constraints",
+      "map-sql-check",
+      "sql-insert",
+      "sql-update",
+      "map-review-054",
+      "map-sql-delete",
+      "sql-transactions",
+      "sql-indexes"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 7
+  },
+  {
+    "id": "map-sql-project",
+    "title": "Мини-проект: каталог книг в базе данных",
+    "module": "sql-write",
+    "order": 294,
+    "key_idea": "Мини-проект: каталог книг в базе данных",
+    "introduces": [],
+    "requires": [
+      "map-sql-write-checkpoint"
+    ],
+    "existing_id": null,
+    "kind": "project",
+    "level": 7
+  },
+  {
+    "id": "api-http",
+    "title": "Запрос HTTP",
+    "module": "api-foundation",
+    "order": 295,
+    "key_idea": "Запрос HTTP",
+    "introduces": [
+      "http.request"
+    ],
+    "requires": [
+      "map-sql-project"
+    ],
+    "existing_id": "api-http",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "map-http-response",
+    "title": "Ответ HTTP",
+    "module": "api-foundation",
+    "level": 8,
+    "order": 296,
+    "key_idea": "Ответ HTTP",
+    "introduces": [
+      "http.response"
+    ],
+    "requires": [
+      "api-http"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "api-status",
+    "title": "Статусы HTTP",
+    "module": "api-foundation",
+    "order": 297,
+    "key_idea": "Статусы HTTP",
+    "introduces": [
+      "Статусы HTTP"
+    ],
+    "requires": [
+      "map-http-response"
+    ],
+    "existing_id": "api-status",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-rest",
+    "title": "Ресурс REST",
+    "module": "api-foundation",
+    "order": 298,
+    "key_idea": "Ресурс REST",
+    "introduces": [
+      "rest-resource"
+    ],
+    "requires": [
+      "api-status"
+    ],
+    "existing_id": "api-rest",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "map-review-056",
+    "title": "Повторение: Запрос HTTP / Ответ HTTP / Статусы HTTP / Ресурс REST",
+    "module": "api-foundation",
+    "level": 8,
+    "order": 299,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "api-rest",
+      "api-http",
+      "map-http-response",
+      "api-status"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-crud",
+    "title": "Операции CRUD",
+    "module": "api-foundation",
+    "level": 8,
+    "order": 300,
+    "key_idea": "Операции CRUD",
+    "introduces": [
+      "crud"
+    ],
+    "requires": [
+      "map-review-056"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "api-setup",
+    "title": "Запуск FastAPI",
+    "module": "api-foundation",
+    "order": 301,
+    "key_idea": "Запуск FastAPI",
+    "introduces": [
+      "fastapi-app"
+    ],
+    "requires": [
+      "map-crud"
+    ],
+    "existing_id": "api-setup",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "map-uvicorn",
+    "title": "Сервер Uvicorn",
+    "module": "api-foundation",
+    "level": 8,
+    "order": 302,
+    "key_idea": "Сервер Uvicorn",
+    "introduces": [
+      "uvicorn"
+    ],
+    "requires": [
+      "api-setup"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "api-route",
+    "title": "Первый маршрут GET",
+    "module": "api-foundation",
+    "order": 303,
+    "key_idea": "Первый маршрут GET",
+    "introduces": [
+      "Первый маршрут GET"
+    ],
+    "requires": [
+      "map-uvicorn"
+    ],
+    "existing_id": "api-route",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "map-review-057",
+    "title": "Повторение: Операции CRUD / Запуск FastAPI / Сервер Uvicorn / Первый маршрут GET",
+    "module": "api-foundation",
+    "level": 8,
+    "order": 304,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "api-route",
+      "map-crud",
+      "api-setup",
+      "map-uvicorn"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "api-path",
+    "title": "Параметры пути",
+    "module": "api-foundation",
+    "order": 305,
+    "key_idea": "Параметры пути",
+    "introduces": [
+      "Параметры пути"
+    ],
+    "requires": [
+      "map-review-057"
+    ],
+    "existing_id": "api-path",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-query",
+    "title": "Query-параметры",
+    "module": "api-foundation",
+    "order": 306,
+    "key_idea": "Query-параметры",
+    "introduces": [
+      "Query-параметры"
+    ],
+    "requires": [
+      "api-path"
+    ],
+    "existing_id": "api-query",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-models",
+    "title": "Pydantic и модели данных",
+    "module": "api-foundation",
+    "order": 307,
+    "key_idea": "Pydantic и модели данных",
+    "introduces": [
+      "Pydantic и модели данных"
+    ],
+    "requires": [
+      "api-query"
+    ],
+    "existing_id": "api-models",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-body",
+    "title": "JSON и тело POST",
+    "module": "api-foundation",
+    "order": 308,
+    "key_idea": "JSON и тело POST",
+    "introduces": [
+      "JSON и тело POST"
+    ],
+    "requires": [
+      "api-models"
+    ],
+    "existing_id": "api-body",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "map-review-058",
+    "title": "Повторение: Параметры пути / Query-параметры / Pydantic и модели данных / JSON и тело POST",
+    "module": "api-foundation",
+    "level": 8,
+    "order": 309,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "api-body",
+      "api-path",
+      "api-query",
+      "api-models"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "api-response",
+    "title": "Модель ответа и фильтрация полей",
+    "module": "api-foundation",
+    "order": 310,
+    "key_idea": "Модель ответа и фильтрация полей",
+    "introduces": [
+      "Модель ответа и фильтрация полей"
+    ],
+    "requires": [
+      "map-review-058"
+    ],
+    "existing_id": "api-response",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-openapi",
+    "title": "OpenAPI и Swagger UI",
+    "module": "api-foundation",
+    "order": 311,
+    "key_idea": "OpenAPI и Swagger UI",
+    "introduces": [
+      "OpenAPI и Swagger UI"
+    ],
+    "requires": [
+      "api-response"
+    ],
+    "existing_id": "api-openapi",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "map-api-foundation-checkpoint",
+    "title": "Контрольная по модулю: Запрос HTTP",
+    "module": "api-foundation",
+    "order": 312,
+    "key_idea": "Контрольная по модулю: Запрос HTTP",
+    "introduces": [],
+    "requires": [
+      "api-openapi",
+      "api-http",
+      "map-http-response",
+      "api-status",
+      "api-rest",
+      "map-review-056",
+      "map-crud",
+      "api-setup",
+      "map-uvicorn",
+      "api-route",
+      "map-review-057",
+      "api-path",
+      "api-query",
+      "api-models",
+      "api-body",
+      "map-review-058",
+      "api-response"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 8
+  },
+  {
+    "id": "api-validation",
+    "title": "Ограничения полей",
+    "module": "api-structure",
+    "order": 313,
+    "key_idea": "Ограничения полей",
+    "introduces": [
+      "Ограничения полей"
+    ],
+    "requires": [
+      "map-api-foundation-checkpoint"
+    ],
+    "existing_id": "api-validation",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-dependency",
+    "title": "Depends и внедрение зависимостей",
+    "module": "api-structure",
+    "order": 314,
+    "key_idea": "Depends и внедрение зависимостей",
+    "introduces": [
+      "Depends и внедрение зависимостей"
+    ],
+    "requires": [
+      "api-validation"
+    ],
+    "existing_id": "api-dependency",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-routers",
+    "title": "APIRouter и организация маршрутов",
+    "module": "api-structure",
+    "order": 315,
+    "key_idea": "APIRouter и организация маршрутов",
+    "introduces": [
+      "APIRouter и организация маршрутов"
+    ],
+    "requires": [
+      "api-dependency"
+    ],
+    "existing_id": "api-routers",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-pagination",
+    "title": "Пагинация и лимиты",
+    "module": "api-structure",
+    "order": 316,
+    "key_idea": "Пагинация и лимиты",
+    "introduces": [
+      "Пагинация и лимиты"
+    ],
+    "requires": [
+      "api-routers"
+    ],
+    "existing_id": "api-pagination",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "map-review-060",
+    "title": "Повторение: Ограничения полей / Depends и внедрение зависимостей / APIRouter и организация маршрутов / Пагинация и лимиты",
+    "module": "api-structure",
+    "level": 8,
+    "order": 317,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "api-pagination",
+      "api-validation",
+      "api-dependency",
+      "api-routers"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "api-sorting",
+    "title": "Фильтрация и сортировка API",
+    "module": "api-structure",
+    "order": 318,
+    "key_idea": "Фильтрация и сортировка API",
+    "introduces": [
+      "Фильтрация и сортировка API"
+    ],
+    "requires": [
+      "map-review-060"
+    ],
+    "existing_id": "api-sorting",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-service",
+    "title": "Сервисный слой",
+    "module": "api-structure",
+    "order": 319,
+    "key_idea": "Сервисный слой",
+    "introduces": [
+      "Сервисный слой"
+    ],
+    "requires": [
+      "api-sorting"
+    ],
+    "existing_id": "api-service",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-repository",
+    "title": "Слой данных и Repository",
+    "module": "api-structure",
+    "order": 320,
+    "key_idea": "Слой данных и Repository",
+    "introduces": [
+      "Слой данных и Repository"
+    ],
+    "requires": [
+      "api-service"
+    ],
+    "existing_id": "api-repository",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-errors",
+    "title": "HTTPException и доменные ошибки",
+    "module": "api-structure",
+    "order": 321,
+    "key_idea": "HTTPException и доменные ошибки",
+    "introduces": [
+      "HTTPException и доменные ошибки"
+    ],
+    "requires": [
+      "api-repository"
+    ],
+    "existing_id": "api-errors",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "map-review-061",
+    "title": "Повторение: Фильтрация и сортировка API / Сервисный слой / Слой данных и Repository / HTTPException и доменные ошибки",
+    "module": "api-structure",
+    "level": 8,
+    "order": 322,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "api-errors",
+      "api-sorting",
+      "api-service",
+      "api-repository"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-api-structure-checkpoint",
+    "title": "Контрольная по модулю: Ограничения полей",
+    "module": "api-structure",
+    "order": 323,
+    "key_idea": "Контрольная по модулю: Ограничения полей",
+    "introduces": [],
+    "requires": [
+      "map-review-061",
+      "api-validation",
+      "api-dependency",
+      "api-routers",
+      "api-pagination",
+      "map-review-060",
+      "api-sorting",
+      "api-service",
+      "api-repository",
+      "api-errors"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 8
+  },
+  {
+    "id": "api-async",
+    "title": "async/await в маршрутах",
+    "module": "api-production",
+    "order": 324,
+    "key_idea": "async/await в маршрутах",
+    "introduces": [
+      "async/await в маршрутах"
+    ],
+    "requires": [
+      "map-api-structure-checkpoint"
+    ],
+    "existing_id": "api-async",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-authn",
+    "title": "Аутентификация: кто пользователь",
+    "module": "api-production",
+    "order": 325,
+    "key_idea": "Аутентификация: кто пользователь",
+    "introduces": [
+      "Аутентификация: кто пользователь"
+    ],
+    "requires": [
+      "api-async"
+    ],
+    "existing_id": "api-authn",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-authz",
+    "title": "Авторизация и права доступа",
+    "module": "api-production",
+    "order": 326,
+    "key_idea": "Авторизация и права доступа",
+    "introduces": [
+      "Авторизация и права доступа"
+    ],
+    "requires": [
+      "api-authn"
+    ],
+    "existing_id": "api-authz",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-cors",
+    "title": "Политика CORS",
+    "module": "api-production",
+    "order": 327,
+    "key_idea": "Политика CORS",
+    "introduces": [
+      "cors"
+    ],
+    "requires": [
+      "api-authz"
+    ],
+    "existing_id": "api-cors",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "map-review-062",
+    "title": "Повторение: async/await в маршрутах / Аутентификация: кто пользователь / Авторизация и права доступа / Политика CORS",
+    "module": "api-production",
+    "level": 8,
+    "order": 328,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "api-cors",
+      "api-async",
+      "api-authn",
+      "api-authz"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-middleware",
+    "title": "Промежуточный обработчик",
+    "module": "api-production",
+    "level": 8,
+    "order": 329,
+    "key_idea": "Промежуточный обработчик",
+    "introduces": [
+      "middleware"
+    ],
+    "requires": [
+      "map-review-062"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "api-pytest",
+    "title": "Тестирование API через TestClient",
+    "module": "api-production",
+    "order": 330,
+    "key_idea": "Тестирование API через TestClient",
+    "introduces": [
+      "Тестирование API через TestClient"
+    ],
+    "requires": [
+      "map-middleware"
+    ],
+    "existing_id": "api-pytest",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-overrides",
+    "title": "Тестовые зависимости и подмены",
+    "module": "api-production",
+    "order": 331,
+    "key_idea": "Тестовые зависимости и подмены",
+    "introduces": [
+      "Тестовые зависимости и подмены"
+    ],
+    "requires": [
+      "api-pytest"
+    ],
+    "existing_id": "api-overrides",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-logging",
+    "title": "Журналы и наблюдаемость",
+    "module": "api-production",
+    "order": 332,
+    "key_idea": "Журналы и наблюдаемость",
+    "introduces": [
+      "Журналы и наблюдаемость"
+    ],
+    "requires": [
+      "api-overrides"
+    ],
+    "existing_id": "api-logging",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "map-review-063",
+    "title": "Повторение: Промежуточный обработчик / Тестирование API через TestClient / Тестовые зависимости и подмены / Журналы и наблюдаемость",
+    "module": "api-production",
+    "level": 8,
+    "order": 333,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "api-logging",
+      "map-middleware",
+      "api-pytest",
+      "api-overrides"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "api-uploads",
+    "title": "Файлы и ограничения загрузки",
+    "module": "api-production",
+    "order": 334,
+    "key_idea": "Файлы и ограничения загрузки",
+    "introduces": [
+      "Файлы и ограничения загрузки"
+    ],
+    "requires": [
+      "map-review-063"
+    ],
+    "existing_id": "api-uploads",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "api-forms",
+    "title": "Данные формы",
+    "module": "api-production",
+    "order": 335,
+    "key_idea": "Данные формы",
+    "introduces": [
+      "http-form"
+    ],
+    "requires": [
+      "api-uploads"
+    ],
+    "existing_id": "api-forms",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "map-templates",
+    "title": "Шаблон HTML",
+    "module": "api-production",
+    "level": 8,
+    "order": 336,
+    "key_idea": "Шаблон HTML",
+    "introduces": [
+      "html-template"
+    ],
+    "requires": [
+      "api-forms"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "api-deployment",
+    "title": "Развёртывание и production",
+    "module": "api-production",
+    "order": 337,
+    "key_idea": "Развёртывание и production",
+    "introduces": [
+      "Развёртывание и production"
+    ],
+    "requires": [
+      "map-templates"
+    ],
+    "existing_id": "api-deployment",
+    "kind": "lesson",
+    "level": 8
+  },
+  {
+    "id": "map-review-064",
+    "title": "Повторение: Файлы и ограничения загрузки / Данные формы / Шаблон HTML / Развёртывание и production",
+    "module": "api-production",
+    "level": 8,
+    "order": 338,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "api-deployment",
+      "api-uploads",
+      "api-forms",
+      "map-templates"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-api-production-checkpoint",
+    "title": "Контрольная по модулю: async/await в маршрутах",
+    "module": "api-production",
+    "order": 339,
+    "key_idea": "Контрольная по модулю: async/await в маршрутах",
+    "introduces": [],
+    "requires": [
+      "map-review-064",
+      "api-async",
+      "api-authn",
+      "api-authz",
+      "api-cors",
+      "map-review-062",
+      "map-middleware",
+      "api-pytest",
+      "api-overrides",
+      "api-logging",
+      "map-review-063",
+      "api-uploads",
+      "api-forms",
+      "map-templates",
+      "api-deployment"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 8
+  },
+  {
+    "id": "api-capstone",
+    "title": "Backend-проект: Book API",
+    "module": "api-production",
+    "order": 340,
+    "key_idea": "Backend-проект: Book API",
+    "introduces": [],
+    "requires": [
+      "map-api-production-checkpoint"
+    ],
+    "existing_id": "api-capstone",
+    "kind": "project",
+    "level": 8
+  },
+  {
+    "id": "arch-domain",
+    "title": "Модель предметной области",
+    "module": "domain",
+    "order": 341,
+    "key_idea": "Модель предметной области",
+    "introduces": [
+      "Модель предметной области"
+    ],
+    "requires": [
+      "api-capstone"
+    ],
+    "existing_id": "arch-domain",
+    "kind": "lesson",
+    "level": 4
+  },
+  {
+    "id": "arch-value",
+    "title": "Сущность",
+    "module": "domain",
+    "order": 342,
+    "key_idea": "Сущность",
+    "introduces": [
+      "entity"
+    ],
+    "requires": [
+      "arch-domain"
+    ],
+    "existing_id": "arch-value",
+    "kind": "lesson",
+    "level": 4
+  },
+  {
+    "id": "map-value-object",
+    "title": "Объект-значение",
+    "module": "domain",
+    "level": 4,
+    "order": 343,
+    "key_idea": "Объект-значение",
+    "introduces": [
+      "value-object"
+    ],
+    "requires": [
+      "arch-value"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "arch-repository",
+    "title": "Repository: порт к хранилищу",
+    "module": "domain",
+    "order": 344,
+    "key_idea": "Repository: порт к хранилищу",
+    "introduces": [
+      "Repository: порт к хранилищу"
+    ],
+    "requires": [
+      "map-value-object"
+    ],
+    "existing_id": "arch-repository",
+    "kind": "lesson",
+    "level": 4
+  },
+  {
+    "id": "map-review-065",
+    "title": "Повторение: Модель предметной области / Сущность / Объект-значение / Repository: порт к хранилищу",
+    "module": "domain",
+    "level": 4,
+    "order": 345,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "arch-repository",
+      "arch-domain",
+      "arch-value",
+      "map-value-object"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "arch-service",
+    "title": "Сервисный слой и сценарии",
+    "module": "domain",
+    "order": 346,
+    "key_idea": "Сервисный слой и сценарии",
+    "introduces": [
+      "Сервисный слой и сценарии"
+    ],
+    "requires": [
+      "map-review-065"
+    ],
+    "existing_id": "arch-service",
+    "kind": "lesson",
+    "level": 4
+  },
+  {
+    "id": "arch-uow",
+    "title": "Unit of Work и транзакции",
+    "module": "domain",
+    "order": 347,
+    "key_idea": "Unit of Work и транзакции",
+    "introduces": [
+      "Unit of Work и транзакции"
+    ],
+    "requires": [
+      "arch-service"
+    ],
+    "existing_id": "arch-uow",
+    "kind": "lesson",
+    "level": 4
+  },
+  {
+    "id": "arch-aggregate",
+    "title": "Агрегаты и согласованность",
+    "module": "domain",
+    "order": 348,
+    "key_idea": "Агрегаты и согласованность",
+    "introduces": [
+      "Агрегаты и согласованность"
+    ],
+    "requires": [
+      "arch-uow"
+    ],
+    "existing_id": "arch-aggregate",
+    "kind": "lesson",
+    "level": 4
+  },
+  {
+    "id": "map-review-066",
+    "title": "Повторение: Сервисный слой и сценарии / Unit of Work и транзакции / Агрегаты и согласованность",
+    "module": "domain",
+    "level": 4,
+    "order": 349,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "arch-aggregate",
+      "arch-service",
+      "arch-uow"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-domain-checkpoint",
+    "title": "Контрольная по модулю: Модель предметной области",
+    "module": "domain",
+    "order": 350,
+    "key_idea": "Контрольная по модулю: Модель предметной области",
+    "introduces": [],
+    "requires": [
+      "map-review-066",
+      "arch-domain",
+      "arch-value",
+      "map-value-object",
+      "arch-repository",
+      "map-review-065",
+      "arch-service",
+      "arch-uow",
+      "arch-aggregate"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 4
+  },
+  {
+    "id": "arch-events",
+    "title": "Событие предметной области",
+    "module": "events",
+    "order": 351,
+    "key_idea": "Событие предметной области",
+    "introduces": [
+      "domain-event"
+    ],
+    "requires": [
+      "map-domain-checkpoint"
+    ],
+    "existing_id": "arch-events",
+    "kind": "lesson",
+    "level": 4
+  },
+  {
+    "id": "map-command",
+    "title": "Команда",
+    "module": "events",
+    "level": 4,
+    "order": 352,
+    "key_idea": "Команда",
+    "introduces": [
+      "domain-command"
+    ],
+    "requires": [
+      "arch-events"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "map-handler",
+    "title": "Обработчик события",
+    "module": "events",
+    "level": 4,
+    "order": 353,
+    "key_idea": "Обработчик события",
+    "introduces": [
+      "event-handler"
+    ],
+    "requires": [
+      "map-command"
+    ],
+    "existing_id": null,
+    "kind": "lesson"
+  },
+  {
+    "id": "arch-cqrs",
+    "title": "CQRS и модели чтения",
+    "module": "events",
+    "order": 354,
+    "key_idea": "CQRS и модели чтения",
+    "introduces": [
+      "CQRS и модели чтения"
+    ],
+    "requires": [
+      "map-handler"
+    ],
+    "existing_id": "arch-cqrs",
+    "kind": "lesson",
+    "level": 4
+  },
+  {
+    "id": "map-review-067",
+    "title": "Повторение: Событие предметной области / Команда / Обработчик события / CQRS и модели чтения",
+    "module": "events",
+    "level": 4,
+    "order": 355,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "arch-cqrs",
+      "arch-events",
+      "map-command",
+      "map-handler"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "arch-di",
+    "title": "Внедрение зависимостей",
+    "module": "events",
+    "order": 356,
+    "key_idea": "Внедрение зависимостей",
+    "introduces": [
+      "Внедрение зависимостей"
+    ],
+    "requires": [
+      "map-review-067"
+    ],
+    "existing_id": "arch-di",
+    "kind": "lesson",
+    "level": 4
+  },
+  {
+    "id": "map-events-checkpoint",
+    "title": "Контрольная по модулю: Событие предметной области",
+    "module": "events",
+    "order": 357,
+    "key_idea": "Контрольная по модулю: Событие предметной области",
+    "introduces": [],
+    "requires": [
+      "arch-di",
+      "arch-events",
+      "map-command",
+      "map-handler",
+      "arch-cqrs",
+      "map-review-067"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 4
+  },
+  {
+    "id": "map-architecture-project",
+    "title": "Мини-проект: модель выдачи книг",
+    "module": "events",
+    "order": 358,
+    "key_idea": "Мини-проект: модель выдачи книг",
+    "introduces": [],
+    "requires": [
+      "map-events-checkpoint"
+    ],
+    "existing_id": null,
+    "kind": "project",
+    "level": 4
+  },
+  {
+    "id": "map-project-plan",
+    "title": "Планирование небольшого проекта",
+    "module": "integration",
+    "order": 359,
+    "key_idea": "Планирование небольшого проекта",
+    "introduces": [
+      "project-plan"
+    ],
+    "requires": [
+      "map-architecture-project"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 9
+  },
+  {
+    "id": "map-project-contract",
+    "title": "Критерии готовности проекта",
+    "module": "integration",
+    "order": 360,
+    "key_idea": "Критерии готовности проекта",
+    "introduces": [
+      "project-acceptance"
+    ],
+    "requires": [
+      "map-project-plan"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 9
+  },
+  {
+    "id": "map-project-demo",
+    "title": "Демонстрация результата",
+    "module": "integration",
+    "order": 361,
+    "key_idea": "Демонстрация результата",
+    "introduces": [
+      "project-demo"
+    ],
+    "requires": [
+      "map-project-contract"
+    ],
+    "existing_id": null,
+    "kind": "lesson",
+    "level": 9
+  },
+  {
+    "id": "map-review-069",
+    "title": "Повторение: Планирование небольшого проекта / Критерии готовности проекта / Демонстрация результата",
+    "module": "integration",
+    "level": 9,
+    "order": 362,
+    "key_idea": "Применить изученные идеи вместе",
+    "introduces": [],
+    "requires": [
+      "map-project-demo",
+      "map-project-plan",
+      "map-project-contract"
+    ],
+    "existing_id": null,
+    "kind": "review"
+  },
+  {
+    "id": "map-integration-checkpoint",
+    "title": "Контрольная по модулю: Планирование небольшого проекта",
+    "module": "integration",
+    "order": 363,
+    "key_idea": "Контрольная по модулю: Планирование небольшого проекта",
+    "introduces": [],
+    "requires": [
+      "map-review-069",
+      "map-project-plan",
+      "map-project-contract",
+      "map-project-demo"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 9
+  },
+  {
+    "id": "map-workshop-project",
+    "title": "Мини-проект: самостоятельная консольная игра",
+    "module": "integration",
+    "order": 364,
+    "key_idea": "Мини-проект: самостоятельная консольная игра",
+    "introduces": [],
+    "requires": [
+      "map-integration-checkpoint"
+    ],
+    "existing_id": null,
+    "kind": "project",
+    "level": 9
+  },
+  {
+    "id": "project-domain",
+    "title": "BookFlow · бизнес-правила выдачи",
+    "module": "bookflow",
+    "order": 365,
+    "key_idea": "BookFlow · бизнес-правила выдачи",
+    "introduces": [],
+    "requires": [
+      "map-workshop-project"
+    ],
+    "existing_id": "project-domain",
+    "kind": "project",
+    "level": 5
+  },
+  {
+    "id": "project-service",
+    "title": "BookFlow · сценарий и транзакция",
+    "module": "bookflow",
+    "order": 366,
+    "key_idea": "BookFlow · сценарий и транзакция",
+    "introduces": [],
+    "requires": [
+      "project-domain"
+    ],
+    "existing_id": "project-service",
+    "kind": "project",
+    "level": 5
+  },
+  {
+    "id": "project-events",
+    "title": "BookFlow · события и отчёт",
+    "module": "bookflow",
+    "order": 367,
+    "key_idea": "BookFlow · события и отчёт",
+    "introduces": [],
+    "requires": [
+      "project-service"
+    ],
+    "existing_id": "project-events",
+    "kind": "project",
+    "level": 5
+  },
+  {
+    "id": "map-bookflow-checkpoint",
+    "title": "Контрольная по модулю: bookflow",
+    "module": "bookflow",
+    "order": 368,
+    "key_idea": "Контрольная по модулю: bookflow",
+    "introduces": [],
+    "requires": [
+      "project-events",
+      "project-domain",
+      "project-service"
+    ],
+    "existing_id": null,
+    "kind": "checkpoint",
+    "level": 5
+  },
+  {
+    "id": "project-final",
+    "title": "BookFlow · итоговая проверка",
+    "module": "bookflow",
+    "order": 369,
+    "key_idea": "BookFlow · итоговая проверка",
+    "introduces": [],
+    "requires": [
+      "map-bookflow-checkpoint"
+    ],
+    "existing_id": "project-final",
+    "kind": "project",
+    "level": 5
+  }
+]
