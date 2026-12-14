@@ -1,6 +1,7 @@
+import {lessonReward} from '../services/progress.js';
 export default function Result({lesson,results,onNext}){
  const correct=results.filter(x=>x.status==='correct').length;
  const errors=results.filter(x=>x.status==='incorrect').length;
  const skipped=results.filter(x=>x.status==='skipped').length;
- return <section className="page"><h1>{skipped?'Практика завершена частично':'Урок завершён!'}</h1><p>{lesson.title}</p><div className="panel result-grid"><div>Правильно<strong>{correct}</strong></div><div>Ошибки<strong>{errors}</strong></div><div>Пропущено<strong>{skipped}</strong></div></div><p>⚡ 0 XP — начисление опыта появится на шаге 4.</p><button className="primary" onClick={onNext}>Дальше</button></section>;
+ return <section className="page"><h1>{skipped?'Практика завершена частично':'Урок завершён!'}</h1><p>{lesson.title}</p><div className="panel result-grid"><div>Правильно<strong>{correct}</strong></div><div>Ошибки<strong>{errors}</strong></div><div>Пропущено<strong>{skipped}</strong></div></div><p>⚡ +{lessonReward(results)} XP</p><button className="primary" onClick={onNext}>Дальше</button></section>;
 }
