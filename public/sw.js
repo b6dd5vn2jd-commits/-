@@ -1,7 +1,7 @@
-const CACHE='pylearn-v2';
+const CACHE='pylearn-v3';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
- await cache.addAll(['/','/index.html','/manifest.webmanifest','/icons/icon.svg','/content/index.json']);
+ await cache.addAll(['/','/index.html','/manifest.webmanifest','/icons/icon.svg','/content/index.json',...['pyodide.mjs','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'].map(x=>'/pyodide/'+x)]);
  const html=await (await cache.match('/index.html')).text();
  await cache.addAll([...html.matchAll(/(?:src|href)=["'](\/assets\/[^"']+)["']/g)].map(m=>m[1]));
  const index=await (await cache.match('/content/index.json')).json();

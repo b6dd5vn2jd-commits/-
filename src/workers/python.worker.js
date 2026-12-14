@@ -1,0 +1,19 @@
+let runtime;
+self.onmessage=async ({data})=>{
+ if(data.type==='init'){
+  try{const {loadPyodide}=await import(/* @vite-ignore */ '/pyodide/pyodide.mjs');runtime=await loadPyodide({indexURL:'/pyodide/'});self.postMessage({type:'ready'});}
+  catch(e){self.postMessage({type:'error',message:String(e)});}
+  return;
+ }
+ if(data.type!=='run'||!runtime)return;
+ let output=[],globals;
+ try{
+  runtime.setStdout({batched:s=>{if(output.length<100)output.push(s.slice(0,2000));}});
+  runtime.setStderr({batched:s=>{if(output.length<100)output.push(s.slice(0,2000));}});
+  globals=runtime.toPy({});
+  await runtime.runPythonAsync(data.code,{globals});
+  for(const test of data.tests)await runtime.runPythonAsync(test,{globals});
+  self.postMessage({type:'result',ok:true,output:output.join('\n')});
+ }catch(e){self.postMessage({type:'result',ok:false,message:String(e).slice(0,4000),output:output.join('\n')});}
+ finally{globals?.destroy();}
+};
