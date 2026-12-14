@@ -1,0 +1,37 @@
+{
+  "id": "1.1-lists",
+  "module": "1.1",
+  "title": "Списки",
+  "theory": "Список — изменяемая упорядоченная коллекция. append добавляет элемент в конец, len возвращает длину, индексы начинаются с нуля. Пустой список записывается [].",
+  "example": "items = [2, 4]\nitems.append(6)\nprint(items)",
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Как добавить элемент в конец?",
+      "options": [
+        "append",
+        "len",
+        "print"
+      ],
+      "answer": 0,
+      "explain": "Правильный ответ: append. Список — изменяемая упорядоченная коллекция. append добавляет элемент в конец, len возвращает длину, индексы начинаются с нуля. Пустой список записывается []."
+    },
+    {
+      "type": "predict",
+      "code": "a = [1,2]\na.append(3)\nprint(len(a))",
+      "answer": "3",
+      "explain": "Результат выполнения:\n3"
+    },
+    {
+      "type": "code",
+      "prompt": "Верни новый список с удвоенными числами.",
+      "starter": "def double_all(items):\n    pass",
+      "tests": [
+        "assert double_all([1,-2,0])==[2,-4,0]",
+        "assert double_all([])==[]",
+        "a=[3]; assert double_all(a)==[6] and a==[3]"
+      ],
+      "hint": "Создай новый список и добавляй x*2."
+    }
+  ]
+}

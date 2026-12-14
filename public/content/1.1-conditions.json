@@ -1,0 +1,37 @@
+{
+  "id": "1.1-conditions",
+  "module": "1.1",
+  "title": "Условия и сравнения",
+  "theory": "if выполняет блок, если условие истинно. else выполняется иначе. Двоеточие и отступы обязательны. == сравнивает значения, = присваивает.",
+  "example": "x = 7\nif x > 5:\n    print('да')\nelse:\n    print('нет')",
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Как проверить равенство?",
+      "options": [
+        "=",
+        "==",
+        "!="
+      ],
+      "answer": 1,
+      "explain": "Правильный ответ: ==. if выполняет блок, если условие истинно. else выполняется иначе. Двоеточие и отступы обязательны. == сравнивает значения, = присваивает."
+    },
+    {
+      "type": "predict",
+      "code": "if 3 > 5:\n    print('A')\nelse:\n    print('B')",
+      "answer": "B",
+      "explain": "Результат выполнения:\nB"
+    },
+    {
+      "type": "code",
+      "prompt": "Верни True, если возраст не меньше 18.",
+      "starter": "def is_adult(age):\n    pass",
+      "tests": [
+        "assert is_adult(18) is True",
+        "assert is_adult(17) is False",
+        "assert is_adult(80) is True"
+      ],
+      "hint": "Сравни age >= 18."
+    }
+  ]
+}

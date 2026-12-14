@@ -1,6 +1,58 @@
 {
   "levels": [
     {
+      "id": "1",
+      "title": "Уровень 1 · Основы Python",
+      "modules": [
+        {
+          "id": "1.1",
+          "title": "Первые программы",
+          "lessons": [
+            {
+              "id": "1.1-print",
+              "title": "Вывод на экран",
+              "file": "1.1-print.json"
+            },
+            {
+              "id": "1.1-variables",
+              "title": "Переменные",
+              "file": "1.1-variables.json"
+            },
+            {
+              "id": "1.1-numbers",
+              "title": "Числа и операции",
+              "file": "1.1-numbers.json"
+            },
+            {
+              "id": "1.1-strings",
+              "title": "Строки",
+              "file": "1.1-strings.json"
+            },
+            {
+              "id": "1.1-types",
+              "title": "Преобразование типов",
+              "file": "1.1-types.json"
+            },
+            {
+              "id": "1.1-conditions",
+              "title": "Условия и сравнения",
+              "file": "1.1-conditions.json"
+            },
+            {
+              "id": "1.1-loops",
+              "title": "Цикл for",
+              "file": "1.1-loops.json"
+            },
+            {
+              "id": "1.1-lists",
+              "title": "Списки",
+              "file": "1.1-lists.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "2",
       "title": "Уровень 2",
       "modules": [
