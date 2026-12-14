@@ -277,21 +277,43 @@
           ]
         },
         {
+          "id": "pilot-logic",
+          "title": "C. Логика и условия",
+          "lessons": [
+            {
+              "id": "5.1-bool",
+              "title": "Истина и ложь",
+              "file": "5.1-bool.json",
+              "minutes": 9,
+              "revision": 3
+            },
+            {
+              "id": "map-compare",
+              "title": "Сравнение значений",
+              "file": "map-compare.json",
+              "minutes": 9,
+              "revision": 3
+            },
+            {
+              "id": "1.1-conditions",
+              "title": "Условие if",
+              "file": "1.1-conditions.json",
+              "minutes": 9,
+              "revision": 3
+            },
+            {
+              "id": "map-else",
+              "title": "Альтернативная ветка",
+              "file": "map-else.json",
+              "minutes": 9,
+              "revision": 3
+            }
+          ]
+        },
+        {
           "id": "basics",
           "title": "Первые программы",
           "lessons": [
-            {
-              "id": "1.1-conditions",
-              "title": "Условия и сравнения",
-              "file": "1.1-conditions.json",
-              "minutes": 71
-            },
-            {
-              "id": "5.1-bool",
-              "title": "Логические значения",
-              "file": "5.1-bool.json",
-              "minutes": 71
-            },
             {
               "id": "5.1-elif",
               "title": "Множественное ветвление",
@@ -642,7 +664,7 @@
           ]
         }
       ],
-      "plannedHours": 35.0
+      "plannedHours": 35
     },
     {
       "id": "3",
@@ -742,7 +764,7 @@
           ]
         }
       ],
-      "plannedHours": 20.0
+      "plannedHours": 20
     },
     {
       "id": "6",
@@ -912,7 +934,7 @@
           ]
         }
       ],
-      "plannedHours": 25.0
+      "plannedHours": 25
     },
     {
       "id": "7",
@@ -1082,7 +1104,7 @@
           ]
         }
       ],
-      "plannedHours": 30.0
+      "plannedHours": 30
     },
     {
       "id": "8",
@@ -1378,7 +1400,7 @@
           ]
         }
       ],
-      "plannedHours": 45.0
+      "plannedHours": 45
     },
     {
       "id": "4",
@@ -1461,7 +1483,7 @@
           ]
         }
       ],
-      "plannedHours": 20.0
+      "plannedHours": 20
     },
     {
       "id": "9",
@@ -1757,7 +1779,7 @@
           ]
         }
       ],
-      "plannedHours": 60.0
+      "plannedHours": 60
     },
     {
       "id": "5",
@@ -1799,7 +1821,7 @@
           ]
         }
       ],
-      "plannedHours": 20.0
+      "plannedHours": 20
     }
   ],
   "version": 2

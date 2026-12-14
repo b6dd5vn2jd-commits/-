@@ -1,34 +1,102 @@
 {
   "id": "5.1-bool",
-  "module": "5.1",
-  "title": "Логические значения",
-  "theory": "Пустые коллекции, ноль и None ложны в логическом контексте. and и or возвращают один из операндов, а not всегда bool.",
-  "example": "print(bool([]), bool('0'))",
+  "module": "logic",
+  "title": "Истина и ложь",
+  "revision": 3,
+  "recap": "Вспомни переменные, числа и вывод print.",
+  "goal": "Истина и ложь",
+  "theory": "Логические значения True и False обозначают истину и ложь. Это значения, а не строки.",
+  "example": "print(True)",
+  "exampleOutput": "True\n",
+  "exampleStdin": [],
   "lecture": [
     {
-      "title": "Разбор примера",
-      "text": "Пустые коллекции, ноль и None ложны в логическом контексте. and и or возвращают один из операндов, а not всегда bool.\n\nСначала прочитай программу сверху вниз. Предскажи результат, затем сравни его с фактическим выводом. При решении практики учитывай контракт функции и граничные случаи.",
-      "code": "print(bool([]), bool('0'))",
-      "note": "Ожидаемый вывод:\nFalse True"
-    }
-  ],
-  "tasks": [
-    {
-      "type": "predict",
-      "code": "print(bool([]), bool('0'))",
-      "answer": "False True",
-      "explain": "Вывод программы:\nFalse True"
+      "title": "Разбор",
+      "text": "Логические значения True и False обозначают истину и ложь. Это значения, а не строки."
     },
     {
-      "type": "code",
-      "prompt": "Верни количество истинных в логическом контексте элементов.",
-      "starter": "def truth_count(items):\n    pass",
-      "tests": [
-        "assert truth_count([0,1,'', 'x',None])==2",
-        "assert truth_count([])==0"
+      "title": "Типичная ошибка",
+      "text": "Сравни синтаксис исправленного кода с примером."
+    }
+  ],
+  "summary": "Логические значения True и False обозначают истину и ложь. Это значения, а не строки.",
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что выводит пример?",
+      "options": [
+        "True",
+        "Ошибка",
+        "Ничего"
       ],
-      "hint": "Проверь обычный случай и границы входных данных.",
-      "solution": "def truth_count(items):\n    return sum(bool(x) for x in items)"
+      "answer": 0,
+      "explain": "Логические значения True и False обозначают истину и ложь. Это значения, а не строки."
+    },
+    {
+      "type": "predict",
+      "prompt": "Предскажи вывод.",
+      "code": "print(True)",
+      "answer": "True\n",
+      "explain": "Логические значения True и False обозначают истину и ложь. Это значения, а не строки."
+    },
+    {
+      "type": "fill",
+      "prompt": "Заполни пропуск. Вывод: False",
+      "code": "print(___)",
+      "answers": [
+        "False"
+      ],
+      "expectedOutput": "False\n",
+      "explain": "Логические значения True и False обозначают истину и ложь. Это значения, а не строки."
+    },
+    {
+      "type": "find-error",
+      "prompt": "Исправь код. Вывод: False",
+      "broken_code": "print('False')",
+      "solution": "print(False)",
+      "expected_output": "False\n",
+      "tests": [
+        {
+          "stdout": "False\n"
+        }
+      ],
+      "hints": [
+        "Сравни код с примером.",
+        "Проверь конструкцию False.",
+        "Используй False в нужном месте."
+      ]
+    },
+    {
+      "type": "predict",
+      "prompt": "Предскажи вывод.",
+      "code": "print(False)",
+      "answer": "False\n",
+      "explain": "Логические значения True и False обозначают истину и ложь. Это значения, а не строки."
+    },
+    {
+      "type": "script",
+      "prompt": "Измени пример. Получи вывод: False",
+      "starter": "print(True)",
+      "solution": "print(False)",
+      "transfer": true,
+      "requires_construct": [
+        "node:Constant"
+      ],
+      "tests": [
+        {
+          "stdout": "False\n"
+        },
+        {
+          "ast": [
+            "node:Constant"
+          ]
+        },
+        {
+          "ast": [
+            "call:print"
+          ]
+        }
+      ]
     }
   ]
 }
