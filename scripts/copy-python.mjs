@@ -15,5 +15,6 @@ async function includePackage(name){
  if(!bytes||digest(bytes)!==p.sha256){try{bytes=await readFile(new URL(file,src))}catch{const res=await fetch('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'+file,{signal:AbortSignal.timeout(60000)});if(!res.ok)throw Error('Download failed: '+file+' '+res.status);bytes=Buffer.from(await res.arrayBuffer())}}
  if(digest(bytes)!==p.sha256)throw Error('Integrity mismatch: '+file);
  await writeFile(target,bytes);
+ await writeFile(new URL(file,src),bytes);
 }
 await includePackage('sqlite3');

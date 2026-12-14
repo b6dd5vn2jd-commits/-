@@ -37,3 +37,5 @@ test('academy scope and estimated hours',()=>{
  assert.equal(lessons.reduce((n,l)=>n+l.minutes,0),18000);
  assert.equal(index.levels.reduce((n,l)=>n+l.plannedHours,0),300);
 });
+
+console.log('ACADEMY_TASK_COUNT='+ (lessons.reduce((n,item)=>n+read(item.file).tasks.length,0)+60));
