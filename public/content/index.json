@@ -6,39 +6,280 @@
       "description": "Синтаксис, коллекции и выразительные решения.",
       "modules": [
         {
-          "id": "basics",
-          "title": "Первые программы",
+          "id": "pilot-start",
+          "title": "A. Первые программы",
           "lessons": [
             {
               "id": "1.1-print",
-              "title": "Вывод на экран",
+              "title": "Первая программа: запуск и вывод текста",
               "file": "1.1-print.json",
-              "minutes": 72
+              "minutes": 8,
+              "revision": 1
             },
             {
+              "id": "map-comments",
+              "title": "Комментарии",
+              "file": "map-comments.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-error",
+              "title": "Первое знакомство с ошибкой",
+              "file": "map-error.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-traceback",
+              "title": "Последняя строка сообщения об ошибке",
+              "file": "map-traceback.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "7.1-keywords",
+              "title": "Именованный аргумент: print(..., sep=...)",
+              "file": "7.1-keywords.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-review-002",
+              "title": "Повторение: Комментарии / Первое знакомство с ошибкой / Последняя строка сообщения об ошибке / Именованные аргументы при вызове",
+              "file": "map-review-002.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-end",
+              "title": "Окончание вывода",
+              "file": "map-end.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-escape",
+              "title": "Перенос строки и экранирование",
+              "file": "map-escape.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-multiline",
+              "title": "Многострочный текст",
+              "file": "map-multiline.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-review-003",
+              "title": "Повторение: Разделитель при выводе / Окончание вывода / Перенос строки и экранирование / Многострочный текст",
+              "file": "map-review-003.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-start-checkpoint",
+              "title": "Контрольная по модулю: Программа и последовательность команд",
+              "file": "map-start-checkpoint.json",
+              "minutes": 12,
+              "revision": 1
+            }
+          ]
+        },
+        {
+          "id": "pilot-data",
+          "title": "B. Переменные и данные",
+          "lessons": [
+            {
               "id": "1.1-variables",
-              "title": "Переменные",
+              "title": "Переменная и присваивание",
               "file": "1.1-variables.json",
-              "minutes": 72
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-names",
+              "title": "Правила имён",
+              "file": "map-names.json",
+              "minutes": 8,
+              "revision": 1
             },
             {
               "id": "1.1-numbers",
-              "title": "Числа и операции",
+              "title": "Целые числа",
               "file": "1.1-numbers.json",
-              "minutes": 71
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-float",
+              "title": "Дробные числа",
+              "file": "map-float.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-review-004",
+              "title": "Повторение: Переменная и присваивание / Правила имён / Целые числа / Дробные числа",
+              "file": "map-review-004.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-add",
+              "title": "Сложение и вычитание",
+              "file": "map-add.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-mul",
+              "title": "Умножение и деление",
+              "file": "map-mul.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-precedence",
+              "title": "Приоритет операций",
+              "file": "map-precedence.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-floor",
+              "title": "Целочисленное деление",
+              "file": "map-floor.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-review-005",
+              "title": "Повторение: Сложение и вычитание / Умножение и деление / Приоритет операций / Целочисленное деление",
+              "file": "map-review-005.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-mod",
+              "title": "Остаток от деления",
+              "file": "map-mod.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-power",
+              "title": "Степень",
+              "file": "map-power.json",
+              "minutes": 8,
+              "revision": 1
             },
             {
               "id": "1.1-strings",
-              "title": "Строки",
+              "title": "Склейка строк",
               "file": "1.1-strings.json",
-              "minutes": 71
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-repeat",
+              "title": "Повтор строки",
+              "file": "map-repeat.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-review-006",
+              "title": "Повторение: Остаток от деления / Степень / Склейка строк / Повтор строки",
+              "file": "map-review-006.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-len",
+              "title": "Длина строки",
+              "file": "map-len.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-index",
+              "title": "Индекс символа",
+              "file": "map-index.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "6.1-format",
+              "title": "Подстановка в f-строке",
+              "file": "6.1-format.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-input",
+              "title": "Ввод текста",
+              "file": "map-input.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-review-007",
+              "title": "Повторение: Длина строки / Индекс символа / Подстановка в f-строке / Ввод текста",
+              "file": "map-review-007.json",
+              "minutes": 8,
+              "revision": 1
             },
             {
               "id": "1.1-types",
-              "title": "Преобразование типов",
+              "title": "Преобразование в целое число",
               "file": "1.1-types.json",
-              "minutes": 71
+              "minutes": 8,
+              "revision": 1
             },
+            {
+              "id": "map-to-float",
+              "title": "Преобразование в дробное число",
+              "file": "map-to-float.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-to-str",
+              "title": "Преобразование в текст",
+              "file": "map-to-str.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-type-error",
+              "title": "Несовместимые типы",
+              "file": "map-type-error.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-review-008",
+              "title": "Повторение: Преобразование в целое число / Преобразование в дробное число / Преобразование в текст / Несовместимые типы",
+              "file": "map-review-008.json",
+              "minutes": 8,
+              "revision": 1
+            },
+            {
+              "id": "map-data-checkpoint",
+              "title": "Контрольная по модулю: Переменная и присваивание",
+              "file": "map-data-checkpoint.json",
+              "minutes": 12,
+              "revision": 1
+            }
+          ]
+        },
+        {
+          "id": "basics",
+          "title": "Первые программы",
+          "lessons": [
             {
               "id": "1.1-conditions",
               "title": "Условия и сравнения",
@@ -142,12 +383,6 @@
               "minutes": 71
             },
             {
-              "id": "6.1-format",
-              "title": "Форматирование строк",
-              "file": "6.1-format.json",
-              "minutes": 71
-            },
-            {
               "id": "6.1-methods",
               "title": "Методы строк",
               "file": "6.1-methods.json",
@@ -223,12 +458,6 @@
               "minutes": 71
             },
             {
-              "id": "7.1-keywords",
-              "title": "Именованные аргументы",
-              "file": "7.1-keywords.json",
-              "minutes": 71
-            },
-            {
               "id": "7.1-args",
               "title": "Переменное число аргументов",
               "file": "7.1-args.json",
@@ -261,7 +490,7 @@
           ]
         }
       ],
-      "plannedHours": 45
+      "plannedHours": 41.75
     },
     {
       "id": "2",
@@ -413,7 +642,7 @@
           ]
         }
       ],
-      "plannedHours": 35
+      "plannedHours": 35.0
     },
     {
       "id": "3",
@@ -513,7 +742,7 @@
           ]
         }
       ],
-      "plannedHours": 20
+      "plannedHours": 20.0
     },
     {
       "id": "6",
@@ -683,7 +912,7 @@
           ]
         }
       ],
-      "plannedHours": 25
+      "plannedHours": 25.0
     },
     {
       "id": "7",
@@ -853,7 +1082,7 @@
           ]
         }
       ],
-      "plannedHours": 30
+      "plannedHours": 30.0
     },
     {
       "id": "8",
@@ -1149,7 +1378,7 @@
           ]
         }
       ],
-      "plannedHours": 45
+      "plannedHours": 45.0
     },
     {
       "id": "4",
@@ -1232,7 +1461,7 @@
           ]
         }
       ],
-      "plannedHours": 20
+      "plannedHours": 20.0
     },
     {
       "id": "9",
@@ -1528,7 +1757,7 @@
           ]
         }
       ],
-      "plannedHours": 60
+      "plannedHours": 60.0
     },
     {
       "id": "5",
@@ -1570,7 +1799,7 @@
           ]
         }
       ],
-      "plannedHours": 20
+      "plannedHours": 20.0
     }
   ],
   "version": 2

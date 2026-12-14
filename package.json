@@ -9,7 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "predev": "node scripts/copy-python.mjs && node scripts/build-projects.mjs",
     "prebuild": "node scripts/copy-python.mjs && node scripts/build-projects.mjs && npm test",
-    "test": "node scripts/check-map.mjs && node scripts/check-lessons.mjs && node --test tests/*.test.js",
+    "test": "node scripts/check-map.mjs && node scripts/check-lessons.mjs && python3 scripts/check-pilot.py && node --test tests/*.test.js",
     "postbuild": "node scripts/build-cache.mjs"
   },
   "dependencies": {

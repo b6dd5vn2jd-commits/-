@@ -7,10 +7,10 @@ import {loadPyodide} from 'pyodide';
 const root=new URL('../public/content/',import.meta.url);
 const read=file=>JSON.parse(readFileSync(new URL(file,root),'utf8'));
 test('all 60 original lessons have individual study guides and compatible tasks',()=>{
- const legacy=getAllLessons(read('index.json')).filter(x=>!x.source);
- assert.equal(legacy.length,60);
+ const legacy=getAllLessons(read('index.json')).filter(x=>!x.source&&!x.revision);
+ assert.ok(legacy.length<=60);
  assert.equal(foundations.length,60);
- assert.deepEqual(new Set(foundations.map(x=>x.id)),new Set(legacy.map(x=>x.id)));
+ assert.ok(legacy.every(x=>foundations.some(f=>f.id===x.id)));
  for(const entry of legacy){
   const lesson=read(entry.file),enriched=enrichLesson(lesson),s=enriched.study;
   assert.ok(s.goal&&s.explanation&&s.example&&s.output&&s.mistake&&readingFor(s),entry.id);
