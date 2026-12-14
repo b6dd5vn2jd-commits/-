@@ -19,8 +19,8 @@ test('every lesson is loadable and every task has a valid schema',()=>{
   assert.equal(l.id,entry.id);assert.equal(l.title,entry.title);
   assert.ok(l.theory&&l.example&&l.tasks.length,entry.id);
   for(const t of l.tasks){
-   assert.ok(['quiz','fill','predict','fix','order','code'].includes(t.type),entry.id);
-   if(t.type==='code'){assert.equal(typeof t.starter,'string',entry.id);assert.ok(Array.isArray(t.tests)&&t.tests.length,entry.id)}
+   assert.ok(['quiz','fill','predict','fix','order','code','script'].includes(t.type),entry.id);
+   if(['code','script'].includes(t.type)){assert.equal(typeof t.starter,'string',entry.id);assert.ok(Array.isArray(t.tests)&&t.tests.length,entry.id)}
    else{const answer=t.type==='fill'||t.type==='fix'?t.answers[0]:t.answer;assert.ok(checkAnswer(t,answer),entry.id);if(t.type==='quiz')assert.ok(t.answer>=0&&t.answer<t.options.length,entry.id)}
   }
  }

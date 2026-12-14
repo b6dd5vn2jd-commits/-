@@ -1,3 +1,4 @@
+import {executeScript} from '../services/script-runtime.js';
 let runtime;
 self.onmessage=async ({data})=>{
  if(data.type==='init'){
@@ -6,6 +7,7 @@ self.onmessage=async ({data})=>{
   return;
  }
  if(data.type!=='run'||!runtime)return;
+ if(data.script){try{self.postMessage({type:"result",...await executeScript(runtime,data.code,data.tests)});}catch(e){self.postMessage({type:"result",ok:false,message:"Ошибка проверки скрипта"});}return;}
  let output=[],globals;
  try{
   runtime.setStdout({batched:s=>{if(output.length<100)output.push(s.slice(0,2000));}});

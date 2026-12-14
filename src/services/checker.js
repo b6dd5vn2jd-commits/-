@@ -15,3 +15,4 @@ export function correctAnswer(task){
  if(task.type==='order')return task.answer.map(i=>task.blocks[i]).join('\n');
  return task.answers?.[0]??task.answer;
 }
+export {validateScript, compareOutput} from './script-runtime.js';
