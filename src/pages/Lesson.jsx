@@ -1,1 +1,14 @@
-export default function Lesson({lesson,onBack,onFinish}){return <section className="page"><header className="home-header"><button onClick={onBack} aria-label="Закрыть урок">×</button><progress value={0} max={100}/><small>Теория</small></header><small>МОДУЛЬ {lesson.module}</small><h1>{lesson.title}</h1><article className="panel"><h2>Теория</h2><p>{lesson.theory}</p></article><article className="panel"><h2>Пример</h2><pre>{lesson.example}</pre></article><article className="panel"><h2>Практика</h2><p>Заданий: {lesson.tasks.length}</p><small>Движок заданий появится на следующем этапе.</small></article><button className="primary" onClick={onFinish}>Завершить просмотр теории</button></section>}
+import {useState} from 'react';
+import TaskRenderer from '../tasks/TaskRenderer.jsx';
+export default function Lesson({lesson,onBack,onFinish}){
+ const [index,setIndex]=useState(-1),[results,setResults]=useState([]);
+ const total=lesson.tasks.length;
+ function advance(status){
+ const next=[...results,{taskIndex:index,status}];
+ setResults(next);
+ if(index+1>=total)onFinish(next);else setIndex(index+1);
+ }
+ return <section className="page"><header className="home-header"><button onClick={onBack} aria-label="Закрыть урок">×</button><progress aria-label="Прогресс урока" value={results.length} max={total||1}/><small>{index<0?'Теория':(index+1)+'/'+total}</small></header>
+ {index<0?<><small>МОДУЛЬ {lesson.module}</small><h1>{lesson.title}</h1><article className="panel"><h2>Теория</h2><p>{lesson.theory}</p></article><article className="panel"><h2>Пример</h2><pre>{lesson.example}</pre></article><button className="primary" onClick={()=>total?setIndex(0):onFinish([])}>Начать практику</button></>:<TaskRenderer key={index} task={lesson.tasks[index]} onNext={advance}/>}
+ </section>;
+}

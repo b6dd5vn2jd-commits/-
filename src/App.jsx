@@ -8,6 +8,7 @@ import Settings from './pages/Settings.jsx';
 import {loadContentIndex,loadLesson} from './services/content.js';
 export default function App(){
  const [page,setPage]=useState('home'),[content,setContent]=useState(null),[lesson,setLesson]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[online,setOnline]=useState(navigator.onLine);
+ const [results,setResults]=useState([]);
  const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('pylearn-theme')||'light'}catch{return 'light'}});
  function init(){setError('');loadContentIndex().then(setContent).catch(e=>setError(e.message));}
  useEffect(init,[]);
@@ -16,5 +17,5 @@ export default function App(){
  function navigate(p){setPage(p);setError('');window.scrollTo(0,0)}
  async function open(item){if(busy)return;setBusy(true);setError('');try{setLesson(await loadLesson(item.file));navigate('lesson')}catch(e){setError(e.message)}finally{setBusy(false)}}
  const nav=['home','review','settings'].includes(page);
- return <div className="app">{!online&&<aside>Офлайн-режим</aside>}<main className={nav?'with-nav':''}>{error&&<p role="alert">{error}</p>}{busy&&<p>Загрузка урока…</p>}{!content?(error?<button onClick={init}>Повторить</button>:<p>Загрузка…</p>):<>{page==='home'&&<Home content={content} onOpenLesson={open}/>}{page==='lesson'&&<Lesson lesson={lesson} onBack={()=>navigate('home')} onFinish={()=>navigate('result')}/>}{page==='result'&&<Result lesson={lesson} onNext={()=>navigate('home')}/>}{page==='review'&&<Review/>}{page==='settings'&&<Settings theme={theme} onThemeChange={setTheme}/>}</>}</main>{nav&&<BottomNav currentPage={page} onNavigate={navigate}/>}</div>
+ return <div className="app">{!online&&<aside>Офлайн-режим</aside>}<main className={nav?'with-nav':''}>{error&&<p role="alert">{error}</p>}{busy&&<p>Загрузка урока…</p>}{!content?(error?<button onClick={init}>Повторить</button>:<p>Загрузка…</p>):<>{page==='home'&&<Home content={content} onOpenLesson={open}/>}{page==='lesson'&&<Lesson lesson={lesson} onBack={()=>navigate('home')} onFinish={items=>{setResults(items);navigate('result')}}/>}{page==='result'&&<Result results={results} lesson={lesson} onNext={()=>navigate('home')}/>}{page==='review'&&<Review/>}{page==='settings'&&<Settings theme={theme} onThemeChange={setTheme}/>}</>}</main>{nav&&<BottomNav currentPage={page} onNavigate={navigate}/>}</div>
 }

@@ -1,4 +1,4 @@
-const CACHE='pylearn-v1';
+const CACHE='pylearn-v2';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(['/','/index.html','/manifest.webmanifest','/icons/icon.svg','/content/index.json']);
