@@ -1,3 +1,4 @@
+import Playground from './pages/Playground.jsx';
 import {useEffect,useState,useRef} from 'react';
 import BottomNav from './components/BottomNav.jsx';
 import Home from './pages/Home.jsx';
@@ -20,6 +21,6 @@ export default function App(){
  async function open(item){if(busy)return;setBusy(true);setError('');try{setLesson(await loadLesson(item.file));navigate('lesson');}catch(e){setError(e.message);}finally{setBusy(false);}}
  async function complete(items){if(await save(s=>finishLesson(s,lesson,items))){setResults(items);navigate('result');}}
  function next(){const all=getAllLessons(content);const item=all[all.findIndex(x=>x.id===lesson.id)+1];if(item)open(item);else navigate('home');}
- const nav=['home','review','settings'].includes(page);
- return <div className="app">{!online&&<aside>Офлайн-режим</aside>}<main className={nav?'with-nav':''}>{error&&<p role="alert">{error}</p>}{busy&&<p>Загрузка урока…</p>}{!content||!progress?(error?<button onClick={init}>Повторить</button>:<p>Загрузка…</p>):<>{page==='home'&&<Home content={content} progress={progress} onOpenLesson={open}/>}{page==='lesson'&&<Lesson key={lesson.id} lesson={lesson} onBack={()=>navigate('home')} onFinish={complete}/>}{page==='result'&&<Result results={results} lesson={lesson} onNext={next}/>}{page==='review'&&<Review progress={progress} onReview={(key,status)=>save(s=>finishReview(s,key,status))}/>}{page==='settings'&&<Settings theme={progress.theme} onThemeChange={theme=>save(s=>({...s,theme}))} onReset={()=>save(s=>({...emptyProgress(),theme:s.theme}))}/>}</>}</main>{nav&&<BottomNav currentPage={page} onNavigate={navigate}/>}</div>;
+ const nav=['home','review','lab','settings'].includes(page);
+ return <div className="app">{!online&&<aside>Офлайн-режим</aside>}<main className={nav?'with-nav':''}>{error&&<div className="toast" role="alert">{error}<button aria-label="Закрыть уведомление" onClick={()=>setError('')}>×</button></div>}{busy&&<p>Загрузка урока…</p>}{!content||!progress?(error?<button onClick={init}>Повторить</button>:<p>Загрузка…</p>):<>{page==='home'&&<Home content={content} progress={progress} onOpenLesson={open}/>}{page==='lesson'&&<Lesson key={lesson.id} lesson={lesson} onBack={()=>navigate('home')} onFinish={complete}/>}{page==='result'&&<Result results={results} lesson={lesson} onNext={next}/>}{page==='review'&&<Review progress={progress} onReview={(key,status)=>save(s=>finishReview(s,key,status))}/>}{page==='lab'&&<Playground/>}{page==='settings'&&<Settings theme={progress.theme} onThemeChange={theme=>save(s=>({...s,theme}))} onReset={()=>save(s=>({...emptyProgress(),theme:s.theme}))}/>}</>}</main>{nav&&<BottomNav currentPage={page} onNavigate={navigate}/>}</div>;
 }

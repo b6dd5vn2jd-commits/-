@@ -1,0 +1,33 @@
+{
+  "id": "4.1-checkpoint",
+  "title": "Контрольная: основы",
+  "theory": "Проверь умение сочетать условия, циклы, функции и коллекции. Решай без подсказок.",
+  "example": "def count_positive(items):\n    return sum(1 for x in items if x > 0)",
+  "tasks": [
+    {
+      "type": "predict",
+      "code": "a=[1,2]\nb=a\nb.append(3)\nprint(len(a))",
+      "answer": "3",
+      "explain": "Оба имени ссылаются на один список."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни сумму положительных чисел списка.",
+      "starter": "def positive_sum(items):\n    pass",
+      "tests": [
+        "assert positive_sum([-2,3,0,4])==7",
+        "assert positive_sum([])==0"
+      ]
+    },
+    {
+      "type": "code",
+      "prompt": "Верни словарь частот символов строки.",
+      "starter": "def count_chars(s):\n    pass",
+      "tests": [
+        "assert count_chars('aba')=={'a':2,'b':1}",
+        "assert count_chars('')=={}"
+      ]
+    }
+  ],
+  "module": "4.1"
+}
