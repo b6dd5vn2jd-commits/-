@@ -4,6 +4,7 @@ export const foundations=[...a,...b];
 const byId=new Map(foundations.map(x=>[x.id,x]));
 export const foundationFor=id=>byId.get(id);
 export function enrichLesson(lesson){
+ if(lesson.revision)return lesson;
  const study=foundationFor(lesson.id);
  if(!study)return lesson;
  return {...lesson,study,tasks:[...lesson.tasks,study.practice]};

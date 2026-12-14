@@ -31,6 +31,7 @@ const sqlScenarios={
  'indexes':['Какой недостаток может иметь дополнительный индекс?','Место на диске и накладные расходы при изменении данных','Запрет всех SELECT','Автоматическое удаление таблицы','Индекс требует обслуживания при записи.']
 };
 export function enrichAcademyLesson(lesson){
+ if(lesson.revision)return lesson;
  const tasks=extra.get(lesson.id);if(!tasks)return lesson;
  const original=lesson.tasks.slice();
  if(lesson.id.startsWith('sql-')){
