@@ -2,7 +2,7 @@
   "id": "map-to-float",
   "module": "data",
   "title": "Преобразование в дробное число",
-  "revision": 1,
+  "revision": 2,
   "recap": "Вспомни: Преобразование в целое число.",
   "goal": "Преобразование в дробное число",
   "theory": "float преобразует текст с дробной точкой в дробное число. После преобразования можно выполнять арифметику.",
@@ -65,8 +65,8 @@
     },
     {
       "type": "script",
-      "prompt": "Прочитай дробное число и выведи его половину.",
-      "starter": "",
+      "prompt": "Измени пример из теории. Прочитай дробное число и выведи его половину.",
+      "starter": "price = float(input())\nprint(price * 2)",
       "solution": "n = float(input())\nprint(n / 2)",
       "hint": "float преобразует текст с дробной точкой в дробное число. После преобразования можно выполнять арифметику.",
       "tests": [
@@ -74,23 +74,59 @@
           "stdin": [
             "5.5"
           ],
-          "stdout": "2.75\n"
+          "stdout": "2.75\n",
+          "ast": [
+            "call:float"
+          ]
         },
         {
           "stdin": [
             "0"
           ],
           "stdout": "0.0\n",
-          "hidden": true
+          "hidden": true,
+          "ast": [
+            "call:float"
+          ]
         },
         {
           "stdin": [
             "-4.0"
           ],
           "stdout": "-2.0\n",
-          "hidden": true
+          "hidden": true,
+          "ast": [
+            "call:float"
+          ]
         }
-      ]
+      ],
+      "transfer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "Заполни пропуск, чтобы получить вывод '2.75\\n'. Ввод: '5.5'.",
+      "code": "n = ___(input())\nprint(n / 2)",
+      "answers": [
+        "float"
+      ],
+      "explain": "В пропуске нужна запись 'float'.",
+      "stdin": [
+        "5.5"
+      ],
+      "expectedOutput": "2.75\n"
+    },
+    {
+      "type": "fix",
+      "prompt": "Найди и исправь ошибку. Ожидаемый вывод: '2.75\\n'. Ввод: '5.5'.",
+      "code": "n = int(input())\nprint(n / 2)",
+      "answers": [
+        "n = float(input())\nprint(n / 2)"
+      ],
+      "explain": "Исправь 'int' на 'float'.",
+      "stdin": [
+        "5.5"
+      ],
+      "expectedOutput": "2.75\n"
     }
   ]
 }

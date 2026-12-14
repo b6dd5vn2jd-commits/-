@@ -2,7 +2,7 @@
   "id": "1.1-types",
   "module": "data",
   "title": "Преобразование в целое число",
-  "revision": 1,
+  "revision": 2,
   "recap": "Вспомни: Применить изученные идеи вместе.",
   "goal": "Преобразование в целое число",
   "theory": "int преобразует текст с записью целого числа в число. Это нужно перед арифметикой с введёнными данными.",
@@ -65,8 +65,8 @@
     },
     {
       "type": "script",
-      "prompt": "Прочитай целое число и выведи удвоенное значение.",
-      "starter": "",
+      "prompt": "Измени пример из теории. Прочитай целое число и выведи удвоенное значение.",
+      "starter": "n = int(input())\nprint(n + 1)",
       "solution": "n = int(input())\nprint(n * 2)",
       "hint": "int преобразует текст с записью целого числа в число. Это нужно перед арифметикой с введёнными данными.",
       "tests": [
@@ -74,23 +74,59 @@
           "stdin": [
             "7"
           ],
-          "stdout": "14\n"
+          "stdout": "14\n",
+          "ast": [
+            "call:int"
+          ]
         },
         {
           "stdin": [
             "-3"
           ],
           "stdout": "-6\n",
-          "hidden": true
+          "hidden": true,
+          "ast": [
+            "call:int"
+          ]
         },
         {
           "stdin": [
             "0"
           ],
           "stdout": "0\n",
-          "hidden": true
+          "hidden": true,
+          "ast": [
+            "call:int"
+          ]
         }
-      ]
+      ],
+      "transfer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "Заполни пропуск, чтобы получить вывод '14\\n'. Ввод: '7'.",
+      "code": "n = ___(input())\nprint(n * 2)",
+      "answers": [
+        "int"
+      ],
+      "explain": "В пропуске нужна запись 'int'.",
+      "stdin": [
+        "7"
+      ],
+      "expectedOutput": "14\n"
+    },
+    {
+      "type": "fix",
+      "prompt": "Найди и исправь ошибку. Ожидаемый вывод: '14\\n'. Ввод: '7'.",
+      "code": "n = str(input())\nprint(n * 2)",
+      "answers": [
+        "n = int(input())\nprint(n * 2)"
+      ],
+      "explain": "Исправь 'str' на 'int'.",
+      "stdin": [
+        "7"
+      ],
+      "expectedOutput": "14\n"
     }
   ]
 }

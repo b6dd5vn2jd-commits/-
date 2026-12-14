@@ -2,7 +2,7 @@
   "id": "map-review-008",
   "module": "data",
   "title": "Повторение: Преобразование в целое число / Преобразование в дробное число / Преобразование в текст / Несовместимые типы",
-  "revision": 1,
+  "revision": 2,
   "recap": "Вспомни: Несовместимые типы.",
   "goal": "Применить изученные идеи вместе",
   "theory": "Повтори преобразования. Для арифметики выбирай int или float, для склейки — str. Ввод сам по себе даёт текст.",
@@ -65,8 +65,8 @@
     },
     {
       "type": "script",
-      "prompt": "Прочитай целое число и выведи его сумму с 10.",
-      "starter": "",
+      "prompt": "Измени пример из теории. Прочитай целое число и выведи его сумму с 10.",
+      "starter": "n = int(input())\nprint(n + 3)",
       "solution": "n = int(input())\nprint(n + 10)",
       "hint": "Повтори преобразования. Для арифметики выбирай int или float, для склейки — str. Ввод сам по себе даёт текст.",
       "tests": [
@@ -74,23 +74,59 @@
           "stdin": [
             "5"
           ],
-          "stdout": "15\n"
+          "stdout": "15\n",
+          "ast": [
+            "call:int"
+          ]
         },
         {
           "stdin": [
             "-10"
           ],
           "stdout": "0\n",
-          "hidden": true
+          "hidden": true,
+          "ast": [
+            "call:int"
+          ]
         },
         {
           "stdin": [
             "0"
           ],
           "stdout": "10\n",
-          "hidden": true
+          "hidden": true,
+          "ast": [
+            "call:int"
+          ]
         }
-      ]
+      ],
+      "transfer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "Заполни пропуск, чтобы получить вывод '15\\n'. Ввод: '5'.",
+      "code": "n = ___(input())\nprint(n + 10)",
+      "answers": [
+        "int"
+      ],
+      "explain": "В пропуске нужна запись 'int'.",
+      "stdin": [
+        "5"
+      ],
+      "expectedOutput": "15\n"
+    },
+    {
+      "type": "fix",
+      "prompt": "Найди и исправь ошибку. Ожидаемый вывод: '15\\n'. Ввод: '5'.",
+      "code": "n = str(input())\nprint(n + 10)",
+      "answers": [
+        "n = int(input())\nprint(n + 10)"
+      ],
+      "explain": "Исправь 'str' на 'int'.",
+      "stdin": [
+        "5"
+      ],
+      "expectedOutput": "15\n"
     }
   ]
 }

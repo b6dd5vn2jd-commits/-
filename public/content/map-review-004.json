@@ -2,7 +2,7 @@
   "id": "map-review-004",
   "module": "data",
   "title": "Повторение: Переменная и присваивание / Правила имён / Целые числа / Дробные числа",
-  "revision": 1,
+  "revision": 2,
   "recap": "Вспомни: Дробные числа.",
   "goal": "Применить изученные идеи вместе",
   "theory": "Повтори имена, присваивание и запись чисел. Различай имя и текст, целое и дробное число.",
@@ -61,8 +61,8 @@
     },
     {
       "type": "script",
-      "prompt": "Сохрани 7 в count и выведи count.",
-      "starter": "",
+      "prompt": "Измени пример из теории. Сохрани 7 в count и выведи count.",
+      "starter": "count = 4\nprice = 2.5\nprint(count, price)",
       "solution": "count = 7\nprint(count)",
       "hint": "Повтори имена, присваивание и запись чисел. Различай имя и текст, целое и дробное число.",
       "tests": [
@@ -72,8 +72,41 @@
           "variables": {
             "count": 7
           }
+        },
+        {
+          "ast": [
+            "call:print"
+          ]
+        },
+        {
+          "ast": [
+            "assign:count"
+          ]
         }
-      ]
+      ],
+      "transfer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "Заполни пропуск, чтобы получить вывод '7\\n'.",
+      "code": "___ = 7\nprint(count)",
+      "answers": [
+        "count"
+      ],
+      "explain": "В пропуске нужна запись 'count'.",
+      "stdin": [],
+      "expectedOutput": "7\n"
+    },
+    {
+      "type": "fix",
+      "prompt": "Найди и исправь ошибку. Ожидаемый вывод: '7\\n'.",
+      "code": "counts = 7\nprint(count)",
+      "answers": [
+        "count = 7\nprint(count)"
+      ],
+      "explain": "Исправь 'counts' на 'count'.",
+      "stdin": [],
+      "expectedOutput": "7\n"
     }
   ]
 }

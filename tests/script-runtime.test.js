@@ -11,6 +11,9 @@ test('script runtime and all executable solutions',{timeout:240000},async()=>{
  const result=await executeScript(runtime,'x=int(input("Number: "))\nprint(x, end=" \\n")',[{stdin:['2'],stdout:'2\n',variables:{x:2}},{stdin:['3'],stdout:'3\n',hidden:true}]);assert.equal(result.ok,true);assert.ok(result.cases[0].warning);assert.deepEqual(result.cases[1],{ok:true,hidden:true});
  assert.equal((await executeScript(runtime,'x=True',[{variables:{x:1}}])).ok,false);
  assert.equal((await executeScript(runtime,'input()',[{stdout:''}])).ok,false);
+ assert.equal((await executeScript(runtime,'print(13)',[{stdout:'13\n',ast:['op:Sub']}])).ok,false);
+ assert.equal((await executeScript(runtime,'print(19-6)',[{stdout:'13\n',ast:['op:Sub']}])).ok,true);
+ assert.equal((await executeScript(runtime,'print(1)',[{ast:['comment']}])).ok,false);
  const read=f=>JSON.parse(readFileSync(new URL('../public/content/'+f,import.meta.url),'utf8'));
  const failures=[];
  for(const e of getAllLessons(read('index.json'))){const l=enrichAcademyLesson(enrichLesson(read(e.file)));for(const [i,t] of l.tasks.entries()){

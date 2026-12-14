@@ -2,7 +2,7 @@
   "id": "map-review-007",
   "module": "data",
   "title": "Повторение: Длина строки / Индекс символа / Подстановка в f-строке / Ввод текста",
-  "revision": 1,
+  "revision": 2,
   "recap": "Вспомни: Ввод текста.",
   "goal": "Применить изученные идеи вместе",
   "theory": "Повтори длину, индекс, подстановку и ввод. Сначала получи текст, затем используй его в выводе.",
@@ -67,32 +67,68 @@
     },
     {
       "type": "script",
-      "prompt": "Прочитай слово и выведи его длину.",
-      "starter": "",
-      "solution": "word = input()\nprint(len(word))",
+      "prompt": "Измени пример из теории. Прочитай слово и выведи его длину плюс один.",
+      "starter": "word = input()\nprint(len(word))",
+      "solution": "word = input()\nprint(len(word) + 1)",
       "hint": "Повтори длину, индекс, подстановку и ввод. Сначала получи текст, затем используй его в выводе.",
       "tests": [
         {
           "stdin": [
             "кот"
           ],
-          "stdout": "3\n"
+          "stdout": "4\n",
+          "ast": [
+            "call:len"
+          ]
         },
         {
           "stdin": [
             "море"
           ],
-          "stdout": "4\n",
-          "hidden": true
+          "stdout": "5\n",
+          "hidden": true,
+          "ast": [
+            "call:len"
+          ]
         },
         {
           "stdin": [
             ""
           ],
-          "stdout": "0\n",
-          "hidden": true
+          "stdout": "1\n",
+          "hidden": true,
+          "ast": [
+            "call:len"
+          ]
         }
-      ]
+      ],
+      "transfer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "Заполни пропуск, чтобы получить вывод '5\\n'. Ввод: 'кот'.",
+      "code": "word = input()\nprint(___(word) + 2)",
+      "answers": [
+        "len"
+      ],
+      "explain": "В пропуске нужна запись 'len'.",
+      "stdin": [
+        "кот"
+      ],
+      "expectedOutput": "5\n"
+    },
+    {
+      "type": "fix",
+      "prompt": "Найди и исправь ошибку. Ожидаемый вывод: '5\\n'. Ввод: 'кот'.",
+      "code": "word = input()\nprint(length(word) + 2)",
+      "answers": [
+        "word = input()\nprint(len(word) + 2)"
+      ],
+      "explain": "Исправь 'length' на 'len'.",
+      "stdin": [
+        "кот"
+      ],
+      "expectedOutput": "5\n"
     }
   ]
 }

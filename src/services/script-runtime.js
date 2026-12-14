@@ -6,15 +6,47 @@ export function validateScript(task){
   if('stdin' in t&&(!Array.isArray(t.stdin)||t.stdin.some(x=>typeof x!=='string'||/[\r\n]/.test(x))))throw Error('Invalid stdin');
   if('stdout' in t&&typeof t.stdout!=='string')throw Error('Invalid stdout');
   if('variables' in t&&(!t.variables||typeof t.variables!=='object'||Array.isArray(t.variables)||Object.keys(t.variables).some(k=>!/^[_\p{L}][_\p{L}\p{N}]*$/u.test(k))))throw Error('Invalid variables');
-  if(!('stdout' in t)&&!Object.keys(t.variables??{}).length)throw Error('Missing assertion');
+  if('ast' in t&&(!Array.isArray(t.ast)||!t.ast.length||t.ast.some(r=>typeof r!=='string'||! /^(call|keyword|assign|op|node):[A-Za-z_][A-Za-z_0-9]*$|^(comment|triple-string|newline-string|string-literal|int-literal|float-literal|nested-add-mult)$/.test(r))))throw Error('Invalid AST rules');
+  if(!('stdout' in t)&&!Object.keys(t.variables??{}).length&&!t.ast?.length)throw Error('Missing assertion');
   if('hidden' in t&&typeof t.hidden!=='boolean')throw Error('Invalid hidden');
  }
 }
 const lf=s=>s.replace(/\r\n/g,'\n');
 const trim=s=>lf(s).replace(/[ \t]+(?=\n|$)/g,'');
 export function compareOutput(expected,actual){return {ok:trim(expected)===trim(actual),warning:trim(expected)===trim(actual)&&lf(expected)!==lf(actual)?'Пробелы или табуляция в конце строк проигнорированы.':''};}
+export const astRules=String.raw`
+import ast, tokenize
+
+def missing_rules(code, rules):
+    tree = ast.parse(code)
+    nodes = list(ast.walk(tree))
+    tokens = list(tokenize.generate_tokens(io.StringIO(code).readline))
+    found = set()
+    for n in nodes:
+        found.add('node:' + type(n).__name__)
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
+            found.add('call:' + n.func.id)
+            if n.func.id == 'print':
+                found.update('keyword:' + k.arg for k in n.keywords if k.arg)
+        if isinstance(n, ast.Assign):
+            found.update('assign:' + x.id for x in n.targets if isinstance(x, ast.Name))
+        if isinstance(n, ast.BinOp):
+            found.add('op:' + type(n.op).__name__)
+            if isinstance(n.op, ast.Mult) and isinstance(n.left, ast.BinOp) and isinstance(n.left.op, ast.Add): found.add('nested-add-mult')
+        if isinstance(n, ast.Constant):
+            if type(n.value) is int: found.add('int-literal')
+            if type(n.value) is float: found.add('float-literal')
+            if type(n.value) is str:
+                found.add('string-literal')
+                if '\n' in n.value: found.add('newline-string')
+    if any(t.type == tokenize.COMMENT for t in tokens): found.add('comment')
+    if any(t.type == tokenize.STRING and t.string.startswith(("'''", '"""')) for t in tokens): found.add('triple-string')
+    return [r for r in rules if r not in found]
+`;
 const harness=`
 import json, io, contextlib, builtins
+
+${astRules}
 
 def run_case(code, spec):
     out, err = io.StringIO(), io.StringIO()
@@ -32,6 +64,9 @@ def run_case(code, spec):
     try:
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err): exec(compile(code,'<student>','exec'),env)
     except BaseException as e: error = type(e).__name__ + ': ' + str(e)
+    if not error:
+        missing = missing_rules(code, spec.get('ast', []))
+        if missing: error = 'Не использована требуемая конструкция: ' + ', '.join(missing)
     checks = []
     for k,v in spec.get('variables',{}).items():
         present = k in env
