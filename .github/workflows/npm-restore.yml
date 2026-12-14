@@ -1,0 +1,34 @@
+name: Restore npm dependencies and verify pilot
+on:
+  push:
+    branches: [curriculum-rework]
+  workflow_dispatch:
+
+jobs:
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Restore dependencies from committed lockfile
+        run: npm ci --no-audit --no-fund
+      - name: Check Pyodide and Vite installation
+        run: |
+          test -f node_modules/pyodide/pyodide.mjs
+          test -f node_modules/.bin/vite
+          npm ls pyodide vite --depth=0
+      - name: Run existing tests
+        id: tests
+        continue-on-error: true
+        run: npm test
+      - name: Run existing production build
+        id: build
+        if: always() && steps.tests.outcome != 'skipped'
+        continue-on-error: true
+        run: npm run build
+      - name: Preserve failure status
+        if: always() && (steps.tests.outcome == 'failure' || steps.build.outcome == 'failure')
+        run: exit 1
