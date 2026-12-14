@@ -24,3 +24,16 @@ test('pre-supplied input works with Pyodide', {timeout:120000}, async()=>{
  runtime.setStdin({stdin:()=>lines.length?lines.shift():null});
  assert.equal(await runtime.runPythonAsync('input()'),'Глеб');
 });
+
+import {practiceRecords} from '../src/content/academy-practice.js';
+test('all 96 predicted outputs match real Python and SQLite', {timeout:180000}, async()=>{
+ const runtime=await loadPyodide();
+ await runtime.loadPackage('sqlite3');
+ for(const [id,code,expected] of practiceRecords){
+  let output=[];runtime.setStdout({batched:v=>output.push(v)});
+  const globals=runtime.toPy({});
+  try{await runtime.runPythonAsync(code,{globals});assert.equal(output.join('\n'),expected,id)}
+  catch(e){assert.fail(id+': '+e)}
+  finally{globals.destroy()}
+ }
+});

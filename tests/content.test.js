@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {getAllLessons} from '../src/services/content.js';
 import {checkAnswer} from '../src/services/checker.js';
+import {practiceRecords,enrichAcademyLesson} from '../src/content/academy-practice.js';
 const root=new URL('../public/content/',import.meta.url),read=f=>JSON.parse(readFileSync(new URL(f,root),'utf8'));
 const index=read('index.json'),lessons=getAllLessons(index);
 test('nine coherent stages and unique lesson identifiers',()=>{
@@ -38,4 +39,16 @@ test('academy scope and estimated hours',()=>{
  assert.equal(index.levels.reduce((n,l)=>n+l.plannedHours,0),300);
 });
 
-console.log('ACADEMY_TASK_COUNT='+ (lessons.reduce((n,item)=>n+read(item.file).tasks.length,0)+60));
+console.log('ACADEMY_TASK_COUNT='+ (lessons.reduce((n,item)=>n+enrichAcademyLesson(read(item.file)).tasks.length,0)+60));
+
+test('all new lessons contain two independent reinforcement exercises',()=>{
+ const newIds=lessons.filter(l=>l.academy).map(l=>l.id);
+ assert.equal(practiceRecords.length,96);
+ assert.deepEqual(new Set(practiceRecords.map(r=>r[0])),new Set(newIds));
+ for(const entry of lessons.filter(l=>l.academy)){
+  const original=read(entry.file),l=enrichAcademyLesson(original);
+  assert.equal(l.tasks.length,original.tasks.length+2,entry.id);
+  for(const t of l.tasks.filter(t=>t.type==='quiz'||t.type==='predict'))assert.ok(checkAnswer(t,t.answer),entry.id);
+ }
+ assert.equal(lessons.reduce((n,item)=>n+enrichAcademyLesson(read(item.file)).tasks.length,0)+60,616);
+});
