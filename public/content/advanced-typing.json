@@ -1,0 +1,41 @@
+{
+  "id": "advanced-typing",
+  "module": "advanced",
+  "title": "Аннотации типов",
+  "source": "Fluent Python, 2-е изд., гл. 8, 15",
+  "theory": "Аннотации документируют контракт функций и позволяют статическим анализаторам находить несовместимости. Python обычно не проверяет их при вызове автоматически. Используй типы встроенных коллекций и объединения через |.",
+  "example": "def find_name(names: list[str], index: int) -> str | None:\n    return names[index] if 0 <= index < len(names) else None",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Выбирай конкретный тип, когда он действительно нужен. Если функция только перебирает элементы, Iterable может быть гибче list. Проверки входных данных по-прежнему нужны на границах системы.",
+      "note": "Аннотация int не превращает автоматически строку в число и не заменяет валидацию."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что делает аннотация x: int сама по себе?",
+      "options": [
+        "Преобразует x",
+        "Запрещает str в runtime",
+        "Описывает ожидаемый тип"
+      ],
+      "answer": 2,
+      "explain": "Аннотация int не превращает автоматически строку в число и не заменяет валидацию."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши total(prices: list[int]) -> int, суммирующую цены.",
+      "starter": "def total(prices: list[int]) -> int:\n    pass",
+      "tests": [
+        "assert total([2, 5]) == 7",
+        "assert total([]) == 0",
+        "assert total.__annotations__[\"return\"] is int"
+      ],
+      "hint": "Встроенная sum.",
+      "solution": "def total(prices: list[int]) -> int:\n    return sum(prices)",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

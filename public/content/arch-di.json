@@ -1,0 +1,40 @@
+{
+  "id": "arch-di",
+  "module": "arch",
+  "title": "Внедрение зависимостей",
+  "source": "Паттерны разработки на Python, гл. 13",
+  "theory": "Зависимости передаются в функцию или конструктор извне. Точка сборки приложения выбирает реальные адаптеры, а тесты используют простые подмены. Это делает зависимости явными.",
+  "example": "def notify(message, sender):\n    sender(message)\n\nlog = []\nnotify(\"Готово\", log.append)\nprint(log)",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Собирай граф зависимостей на границе приложения. Для простых случаев достаточно аргументов и функций; контейнер внедрения зависимостей не обязателен.",
+      "note": "Не прячь создание внешних ресурсов и сетевые вызовы внутри доменной функции."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что упрощает тестирование?",
+      "options": [
+        "Глобальный реальный SMTP клиент",
+        "Переданный sender",
+        "Жёсткий путь к файлу"
+      ],
+      "answer": 1,
+      "explain": "Не прячь создание внешних ресурсов и сетевые вызовы внутри доменной функции."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши register(name, save, send): вызови save(name), затем send(\"registered:\" + name), верни результат save.",
+      "starter": "def register(name, save, send):\n    pass",
+      "tests": [
+        "log=[]; result=register(\"Ada\",lambda x: x.upper(),log.append); assert result==\"ADA\" and log==[\"registered:Ada\"]",
+        "calls=[]; register(\"x\",lambda n:calls.append(\"save\"),lambda m:calls.append(\"send\")); assert calls==[\"save\",\"send\"]"
+      ],
+      "hint": "Зависимости уже переданы аргументами.",
+      "solution": "def register(name, save, send):\n    result = save(name)\n    send(\"registered:\" + name)\n    return result",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

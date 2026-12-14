@@ -1,0 +1,41 @@
+{
+  "id": "project-domain",
+  "module": "project",
+  "title": "BookFlow · бизнес-правила выдачи",
+  "source": "Паттерны разработки на Python, гл. 1, 7",
+  "theory": "Итоговый проект — учебная система библиотеки BookFlow. Читатель может взять доступную книгу и вернуть её. На первом шаге моделируем правила и проверяем их тестами, без базы данных.",
+  "example": "class Library:\n    def __init__(self):\n        self.stock = {}\n        self.loans = set()",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Проект развивается по шагам. Здесь один reader не может взять одну книгу дважды. Запись (reader, book) в множестве позволяет проверять это быстро. На следующем шаге выделим хранилище.",
+      "note": "Любая отклонённая операция должна оставить состояние неизменным."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Как хранить уникальные пары читатель-книга?",
+      "options": [
+        "set",
+        "float",
+        "str без разделителей"
+      ],
+      "answer": 0,
+      "explain": "Любая отклонённая операция должна оставить состояние неизменным."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй Library.borrow(reader, book): проверяй stock, запрети повторную выдачу, уменьши stock и добавь пару. При недоступности или дубле — ValueError.",
+      "starter": "class Library:\n    def __init__(self, stock):\n        self.stock = stock.copy()\n        self.loans = set()\n    def borrow(self, reader, book):\n        pass",
+      "tests": [
+        "lib=Library({\"p\":2}); lib.borrow(\"a\",\"p\"); assert lib.stock[\"p\"]==1 and (\"a\",\"p\") in lib.loans",
+        "lib=Library({\"p\":1}); lib.borrow(\"a\",\"p\")\ntry:\n    lib.borrow(\"b\",\"p\")\nexcept ValueError:\n    assert lib.stock[\"p\"]==0\nelse:\n    raise AssertionError(\"Нет экземпляров\")",
+        "lib=Library({\"p\":2}); lib.borrow(\"a\",\"p\")\ntry:\n    lib.borrow(\"a\",\"p\")\nexcept ValueError:\n    assert lib.stock[\"p\"]==1\nelse:\n    raise AssertionError(\"Дубликат\")"
+      ],
+      "hint": "Проверки до обновления обоих полей.",
+      "solution": "class Library:\n    def __init__(self, stock):\n        self.stock = stock.copy()\n        self.loans = set()\n    def borrow(self, reader, book):\n        loan = (reader, book)\n        if self.stock.get(book, 0) <= 0 or loan in self.loans:\n            raise ValueError(\"Нельзя выдать\")\n        self.stock[book] -= 1\n        self.loans.add(loan)",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

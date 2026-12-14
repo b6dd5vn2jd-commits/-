@@ -1,0 +1,41 @@
+{
+  "id": "project-final",
+  "module": "project",
+  "title": "BookFlow · итоговая проверка",
+  "source": "Fluent Python, 2-е изд., гл. 6; Паттерны разработки на Python, гл. 1–13",
+  "theory": "Финальный шаг соединяет выдачу, возврат, ограничение числа экземпляров и события. После него перенеси собственное решение в локальный Python-проект: domain, application, adapters, tests. Добавь README и интеграционные тесты файлового или SQL-адаптера.",
+  "example": "library.borrow(\"reader\", \"python\")\nlibrary.return_book(\"reader\", \"python\")\nprint(library.events)",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Контрольный чек-лист: модель независима от интерфейса; выдача и возврат проверяют инварианты; тесты покрывают ошибки; адаптеры можно заменить. Расширение за пределами браузера: pytest, SQLite и CLI.",
+      "note": "Браузерная проверка подтверждает только заданные сценарии; полный многомодульный проект с БД проверяется отдельно в локальной среде."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что проверяем перед добавлением инфраструктуры?",
+      "options": [
+        "Только цвет интерфейса",
+        "Бизнес-правила и граничные случаи",
+        "Количество файлов"
+      ],
+      "answer": 1,
+      "explain": "Браузерная проверка подтверждает только заданные сценарии; полный многомодульный проект с БД проверяется отдельно в локальной среде."
+    },
+    {
+      "type": "code",
+      "prompt": "Создай BookFlow(stock) с borrow и return_book, полями stock, loans (set), events (list). Успешная операция добавляет (\"borrowed\",reader,book) или (\"returned\",reader,book). Недоступность, дубль или несуществующий возврат — ValueError, без изменений.",
+      "starter": "class BookFlow:\n    def __init__(self, stock):\n        self.stock = stock.copy()\n        self.loans = set()\n        self.events = []\n    def borrow(self, reader, book):\n        pass\n    def return_book(self, reader, book):\n        pass",
+      "tests": [
+        "b=BookFlow({\"p\":1}); b.borrow(\"r\",\"p\"); assert b.stock[\"p\"]==0 and (\"r\",\"p\") in b.loans; b.return_book(\"r\",\"p\"); assert b.stock[\"p\"]==1 and not b.loans; assert b.events==[(\"borrowed\",\"r\",\"p\"),(\"returned\",\"r\",\"p\")]",
+        "b=BookFlow({\"p\":2}); b.borrow(\"r\",\"p\")\ntry:\n    b.borrow(\"r\",\"p\")\nexcept ValueError:\n    assert b.stock[\"p\"]==1 and len(b.events)==1\nelse:\n    raise AssertionError(\"Дубликат\")",
+        "b=BookFlow({\"p\":1})\ntry:\n    b.return_book(\"r\",\"p\")\nexcept ValueError:\n    assert b.stock[\"p\"]==1 and not b.events\nelse:\n    raise AssertionError(\"Некорректный возврат\")"
+      ],
+      "hint": "Выдели проверку пары и изменяй состояние только после неё.",
+      "solution": "class BookFlow:\n    def __init__(self, stock):\n        self.stock = stock.copy()\n        self.loans = set()\n        self.events = []\n    def borrow(self, reader, book):\n        loan = (reader, book)\n        if self.stock.get(book, 0) <= 0 or loan in self.loans:\n            raise ValueError(\"Нельзя выдать\")\n        self.stock[book] -= 1\n        self.loans.add(loan)\n        self.events.append((\"borrowed\", reader, book))\n    def return_book(self, reader, book):\n        loan = (reader, book)\n        if loan not in self.loans:\n            raise ValueError(\"Нет выдачи\")\n        self.loans.remove(loan)\n        self.stock[book] += 1\n        self.events.append((\"returned\", reader, book))",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

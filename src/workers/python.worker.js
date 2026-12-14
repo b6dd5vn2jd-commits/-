@@ -10,6 +10,8 @@ self.onmessage=async ({data})=>{
  try{
   runtime.setStdout({batched:s=>{if(output.length<100)output.push(s.slice(0,2000));}});
   runtime.setStderr({batched:s=>{if(output.length<100)output.push(s.slice(0,2000));}});
+  const inputs=String(data.input??"").split(/\r?\n/);
+  runtime.setStdin({stdin:()=>inputs.length?inputs.shift():null});
   globals=runtime.toPy({});
   await runtime.runPythonAsync(data.code,{globals});
   for(const test of data.tests)await runtime.runPythonAsync(test,{globals});

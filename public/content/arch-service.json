@@ -1,0 +1,40 @@
+{
+  "id": "arch-service",
+  "module": "arch",
+  "title": "Сервисный слой и сценарии",
+  "source": "Паттерны разработки на Python, гл. 4",
+  "theory": "Сервисный слой оркестрирует вариант использования: загружает сущность, вызывает её доменный метод и сохраняет результат. Веб-обработчик или CLI передаёт в сервис входные данные.",
+  "example": "def borrow(book_id, repo):\n    book = repo.get(book_id)\n    if book is None:\n        raise LookupError(book_id)\n    book.borrow()",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Делай сервисный контракт небольшим. Доменные объекты хранят правила, сервис связывает их с репозиториями, а адаптер интерфейса переводит ошибки в удобный формат.",
+      "note": "Сервис не должен дублировать правила, уже реализованные в модели."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что делает сервисный слой?",
+      "options": [
+        "Рисует кнопки",
+        "Координирует сценарий",
+        "Заменяет всю бизнес-логику"
+      ],
+      "answer": 1,
+      "explain": "Сервис не должен дублировать правила, уже реализованные в модели."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй checkout(repo, book_id): получи книгу через get, вызови borrow, при отсутствии выброси LookupError.",
+      "starter": "def checkout(repo, book_id):\n    pass",
+      "tests": [
+        "class Book:\n    count=0\n    def borrow(self): self.count+=1\nb=Book(); checkout({\"abc\":b},\"abc\"); assert b.count==1",
+        "try:\n    checkout({}, \"x\")\nexcept LookupError:\n    pass\nelse:\n    raise AssertionError(\"Нет ошибки\")"
+      ],
+      "hint": "Используй repo.get(book_id).",
+      "solution": "def checkout(repo, book_id):\n    book = repo.get(book_id)\n    if book is None:\n        raise LookupError(book_id)\n    book.borrow()",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

@@ -1,16 +1,20 @@
+import {useState,useEffect,useRef} from 'react';
 import TraceDemo from '../components/TraceDemo.jsx';
-import {useState} from 'react';
 import TaskRenderer from '../tasks/TaskRenderer.jsx';
+import {readDraft,writeDraft} from '../services/drafts.js';
 export default function Lesson({lesson,onBack,onFinish}){
- const [index,setIndex]=useState(-1),[results,setResults]=useState([]);
- const total=lesson.tasks.length; const [exit,setExit]=useState(false);
- function advance(status){
- const next=[...results,{taskIndex:index,status}];
- setResults(next);
- if(index+1>=total)onFinish(next);else setIndex(index+1);
- }
- return <section className="page"><header className="home-header"><button onClick={()=>setExit(true)} aria-label="Закрыть урок">×</button><progress aria-label="Прогресс урока" value={results.length} max={total||1}/><small>{index<0?'Теория':(index+1)+'/'+total}</small></header>
- {index<0?<><small>МОДУЛЬ {lesson.module}</small><h1>{lesson.title}</h1><article className="panel"><h2>Теория</h2><p>{lesson.theory}</p></article><article className="panel"><h2>Пример</h2><pre>{lesson.example}</pre></article>{lesson.lecture?.map((part,i)=><article className="panel lecture" key={i}><small className="eyebrow">Лекция · {i+1}</small><h2>{part.title}</h2><p>{part.text}</p>{part.code&&<pre>{part.code}</pre>}{part.note&&<aside className="lecture-note">{part.note}</aside>}</article>)}{lesson.id==='1.1-loops'&&<TraceDemo/>}<button className="primary" onClick={()=>total?setIndex(0):onFinish([])}>Начать практику</button></>:<TaskRenderer key={index} task={lesson.tasks[index]} onNext={advance}/>}
- {exit&&<div className="modal-backdrop" onClick={()=>setExit(false)}><div className="modal-sheet" role="dialog" aria-modal="true" aria-label="Выйти из урока" onClick={e=>e.stopPropagation()}><h2>Выйти из урока?</h2><p>Ответы текущего урока не сохранятся.</p><button className="primary" autoFocus onClick={()=>setExit(false)}>Продолжить урок</button><button onClick={onBack}>Выйти</button></div></div>}
- </section>;
+ const total=lesson.tasks.length;
+ const [draft]=useState(()=>{const d=readDraft(lesson.id);return d&&d.index>=-1&&d.index<total&&Array.isArray(d.results)&&d.results.length===Math.max(0,d.index)?d:null});
+ const [index,setIndex]=useState(draft?.index??-1),[results,setResults]=useState(draft?.results??[]),[exit,setExit]=useState(false),[saving,setSaving]=useState(false);
+ const taskDraft=useRef(draft?.task??null),active=useRef(false);
+ useEffect(()=>{writeDraft(lesson.id,{index,results,task:taskDraft.current})},[index,results,lesson.id]);
+ async function finish(items){if(active.current)return;active.current=true;setSaving(true);try{await onFinish(items)}finally{active.current=false;setSaving(false)}}
+ async function advance(status){if(active.current)return;const next=[...results,{taskIndex:index,status}];if(index+1>=total){await finish(next)}else{taskDraft.current=null;setResults(next);setIndex(index+1);window.scrollTo(0,0)}}
+ function persistTask(value){taskDraft.current=value;writeDraft(lesson.id,{index,results,task:value})}
+ return <section className="page lesson-page">
+  <header className="lesson-top"><button className="quiet" onClick={()=>setExit(true)} aria-label="Закрыть урок">← К курсу</button><progress aria-label="Прогресс урока" value={results.length} max={total||1}/><small>{index<0?'Теория':(index+1)+'/'+total}</small></header>
+  <div className="lesson-banner"><span className="kicker">{index<0?'Урок':'Практика'}</span><h1>{lesson.title}</h1>{lesson.source&&<small>{lesson.source}</small>}</div>
+  {index<0?<><article className="panel theory"><h2>Теория</h2><p>{lesson.theory}</p><h3>Пример</h3><pre>{lesson.example}</pre></article>{lesson.lecture?.map((part,i)=><article className="panel lecture" key={i}><h2>{part.title}</h2><p>{part.text}</p>{part.code&&<pre>{part.code}</pre>}{part.note&&<aside className="lecture-note">{part.note}</aside>}</article>)}{lesson.id==='1.1-loops'&&<TraceDemo/>}{lesson.id.startsWith('project-')&&<article className="panel"><h2>Полный проект BookFlow</h2><p>Скачай пример с разделением на модули, адаптерами SQLite и памяти, CLI и тестами. Его можно запустить локально на Python 3.11+ и продолжить самостоятельно.</p><a className="download-link" href="/projects/bookflow.zip" download>Скачать исходники и тесты ↓</a></article>}<button className="primary" disabled={saving} onClick={()=>total?setIndex(0):finish([])}>Начать практику · {total} заданий →</button></>:<TaskRenderer key={index} task={lesson.tasks[index]} onNext={advance} initialDraft={taskDraft.current} onDraft={persistTask} busy={saving}/>}
+  {exit&&<div className="modal-backdrop" onClick={()=>setExit(false)}><div className="modal-sheet" role="dialog" aria-modal="true" aria-label="Выйти из урока" onClick={e=>e.stopPropagation()}><h2>Вернуться к курсу?</h2><p>Текущий шаг и ответ будут сохранены на этом устройстве.</p><button className="primary" autoFocus onClick={()=>setExit(false)}>Продолжить урок</button><button onClick={onBack}>К программе</button></div></div>}
+ </section>
 }

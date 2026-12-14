@@ -1,0 +1,40 @@
+{
+  "id": "arch-aggregate",
+  "module": "arch",
+  "title": "Агрегаты и согласованность",
+  "source": "Паттерны разработки на Python, гл. 7",
+  "theory": "Агрегат задаёт границу согласованности связанных объектов. Корень агрегата контролирует изменения внутри границы. В библиотеке состояние книги и число выдач должно изменяться согласованно.",
+  "example": "class Shelf:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.books = []\n    def add(self, book):\n        if len(self.books) >= self.capacity:\n            raise ValueError(\"Полка полна\")\n        self.books.append(book)",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Выбирай границу вокруг правил, которые должны выполняться атомарно, а не вокруг всех связанных таблиц. Ссылки на другие агрегаты часто удобнее хранить как идентификаторы.",
+      "note": "Слишком большой агрегат повышает конкуренцию за изменения; слишком маленький усложняет поддержание инвариантов."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Кто контролирует инварианты агрегата?",
+      "options": [
+        "Корень агрегата",
+        "Любая кнопка UI",
+        "Каждый HTTP клиент"
+      ],
+      "answer": 0,
+      "explain": "Слишком большой агрегат повышает конкуренцию за изменения; слишком маленький усложняет поддержание инвариантов."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши Shelf.add(book) с ограничением capacity. При переполнении — ValueError без изменения списка.",
+      "starter": "class Shelf:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.books = []\n    def add(self, book):\n        pass",
+      "tests": [
+        "s=Shelf(1); s.add(\"a\"); assert s.books==[\"a\"]",
+        "s=Shelf(0)\ntry:\n    s.add(\"b\")\nexcept ValueError:\n    assert s.books==[]\nelse:\n    raise AssertionError(\"Переполнение\")"
+      ],
+      "hint": "Проверь длину до append.",
+      "solution": "class Shelf:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.books = []\n    def add(self, book):\n        if len(self.books) >= self.capacity:\n            raise ValueError(\"Полка полна\")\n        self.books.append(book)",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

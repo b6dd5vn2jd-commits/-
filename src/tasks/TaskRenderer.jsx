@@ -2,12 +2,13 @@ import {useState,useEffect,useRef} from 'react';
 import {checkAnswer,correctAnswer} from '../services/checker.js';
 import CodeEditor from '../components/CodeEditor.jsx';
 import {runPython} from '../services/python.js';
-export default function TaskRenderer({task,onNext}){
- const [answer,setAnswer]=useState(()=>task.type==='quiz'?null:task.type==='order'?[]:task.type==='fix'?task.code:task.type==='code'?task.starter:'');
- const [feedback,setFeedback]=useState(null),[hint,setHint]=useState(false);
+export default function TaskRenderer({task,onNext,initialDraft,onDraft,busy=false}){
+ const [answer,setAnswer]=useState(()=>initialDraft?.answer??(task.type==='quiz'?null:task.type==='order'?[]:task.type==='fix'?task.code:task.type==='code'?task.starter:''));
+ const [feedback,setFeedback]=useState(initialDraft?.feedback??null),[hint,setHint]=useState(false);
  const [running,setRunning]=useState(false),[status,setStatus]=useState(''),[execution,setExecution]=useState(null);
  const controller=useRef(null);
  useEffect(()=>()=>controller.current?.abort(),[]);
+ useEffect(()=>{onDraft?.({answer,feedback})},[answer,feedback]);
  const locked=feedback!==null;
  const pending=task.type==='code';
  const ready=task.type==='quiz'?answer!==null:task.type==='order'?answer.length===task.blocks.length:task.type==='predict'?true:typeof answer==='string'&&answer.trim().length>0;
@@ -20,7 +21,7 @@ export default function TaskRenderer({task,onNext}){
  catch(e){if(!c.signal.aborted)setExecution({message:e.message});}
  finally{if(!c.signal.aborted){setRunning(false);setStatus('');}}
  }
- return <div className="page">
+ return <div className="task-card panel">
  <h2>{task.question??task.prompt??prompts[task.type]}</h2>
  {['fill','predict'].includes(task.type)&&<pre>{task.code}</pre>}
  {task.type==='quiz'&&<div className="task-options">{task.options.map((x,i)=><button key={i} disabled={locked} aria-pressed={answer===i} className={answer===i?'selected':''} onClick={()=>setAnswer(i)}>{x}</button>)}</div>}
@@ -31,6 +32,6 @@ export default function TaskRenderer({task,onNext}){
  {task.hint&&<><button onClick={()=>setHint(x=>!x)}>{hint?'Скрыть подсказку':'Подсказка'}</button>{hint&&<p>{task.hint}</p>}</>}
  {status&&<p role="status">{status}</p>}
  {execution&&<div className="panel" role="status">{execution.message&&<pre className="python-output">{execution.message}</pre>}{execution.output&&<pre className="python-output">{execution.output}</pre>}</div>}
- {locked?<><div className={'feedback '+(feedback?'correct':'incorrect')} role="status"><strong>{feedback?'Правильно!':'Неверно'}</strong>{!feedback&&!pending&&<pre>{correctAnswer(task)}</pre>}<p>{task.explain??(pending?(feedback?'Все автотесты пройдены.':'Код не прошёл проверку.'):'')}</p></div><button className="primary" onClick={()=>onNext(feedback?'correct':'incorrect')}>Дальше</button></>:<button className="primary" disabled={!ready||running} onClick={check}>{running?'Выполняется…':'Проверить'}</button>}
+ {locked?<><div className={'feedback '+(feedback?'correct':'incorrect')} role="status"><strong>{feedback?'Правильно!':'Неверно'}</strong>{!feedback&&!pending&&<pre>{correctAnswer(task)}</pre>}{!feedback&&pending&&task.solution&&<details className="solution"><summary>Разобрать решение</summary><pre>{task.solution}</pre></details>}<p>{task.explain??(pending?(feedback?'Все автотесты пройдены.':'Код не прошёл проверку.'):'')}</p></div>{!feedback&&<button onClick={()=>{setFeedback(null);setExecution(null)}}>Попробовать снова</button>}<button className="primary" disabled={busy} onClick={()=>onNext(feedback?'correct':'incorrect')}>{busy?'Сохраняем…':'Дальше →'}</button></>:<button className="primary" disabled={!ready||running} onClick={check}>{running?'Выполняется…':'Проверить'}</button>}
  </div>;
 }

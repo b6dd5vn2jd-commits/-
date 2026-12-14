@@ -16,5 +16,9 @@ export default function CodeEditor({value,onChange,disabled=false}){
   return()=>{observer.disconnect();v.destroy();view.current=null;};
  },[]);
  useEffect(()=>{view.current?.dispatch({effects:lock.current.reconfigure([EditorState.readOnly.of(disabled),EditorView.editable.of(!disabled)])});},[disabled]);
+ useEffect(()=>{
+  const v=view.current;
+  if(v&&v.state.doc.toString()!==value)v.dispatch({changes:{from:0,to:v.state.doc.length,insert:value??''}});
+ },[value]);
  return <div className="code-editor" ref={host}/>;
 }

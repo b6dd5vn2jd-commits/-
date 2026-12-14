@@ -1,0 +1,40 @@
+{
+  "id": "project-service",
+  "module": "project",
+  "title": "BookFlow · сценарий и транзакция",
+  "source": "Паттерны разработки на Python, гл. 4, 6",
+  "theory": "На втором шаге объединяем выдачу с границей транзакции. Сервис получает UoW, загружает модель, делает выдачу и фиксирует изменения. Имитация UoW позволяет проверить порядок вызовов без базы.",
+  "example": "def checkout(uow, reader, book):\n    with uow:\n        uow.library.borrow(reader, book)\n        uow.commit()",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "В следующем шаге добавим реакцию на факт выдачи. Пока важнее доказать, что commit происходит только после успешного выполнения доменной операции.",
+      "note": "При ошибке домена вызов commit не должен происходить."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Когда выполняется commit?",
+      "options": [
+        "До borrow",
+        "После успешного borrow",
+        "В любом случае"
+      ],
+      "answer": 1,
+      "explain": "При ошибке домена вызов commit не должен происходить."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй checkout(uow, reader, book): используй with, вызови uow.library.borrow, затем uow.commit.",
+      "starter": "def checkout(uow, reader, book):\n    pass",
+      "tests": [
+        "class Fake:\n    def __init__(self): self.library=self; self.log=[]\n    def __enter__(self): self.log.append(\"enter\"); return self\n    def __exit__(self,*args): self.log.append(\"exit\")\n    def borrow(self,r,b): self.log.append((r,b))\n    def commit(self): self.log.append(\"commit\")\nf=Fake(); checkout(f,\"r\",\"b\"); assert f.log==[\"enter\",(\"r\",\"b\"),\"commit\",\"exit\"]",
+        "class Failed:\n    library=None\n    def __enter__(self): self.library=self; return self\n    def __exit__(self,*a): pass\n    def borrow(self,*a): raise ValueError()\n    def commit(self): raise AssertionError(\"commit при ошибке\")\ntry:\n    checkout(Failed(),\"r\",\"b\")\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"Нет ошибки\")"
+      ],
+      "hint": "Контекстный менеджер гарантирует выход из блока.",
+      "solution": "def checkout(uow, reader, book):\n    with uow:\n        uow.library.borrow(reader, book)\n        uow.commit()",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

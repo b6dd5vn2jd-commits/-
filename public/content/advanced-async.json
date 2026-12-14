@@ -1,0 +1,40 @@
+{
+  "id": "advanced-async",
+  "module": "advanced",
+  "title": "Корутины и async/await",
+  "source": "Fluent Python, 2-е изд., гл. 19, 21",
+  "theory": "Вызов async def создаёт корутину. await позволяет приостановить её на операции ожидания и дать циклу событий выполнить другие задачи. Это особенно полезно для I/O, а не для ускорения тяжёлых вычислений.",
+  "example": "import asyncio\n\nasync def task(n):\n    await asyncio.sleep(0)\n    return n * 2\n\nasync def main():\n    print(await asyncio.gather(task(2), task(3)))\n\nawait main()",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "asyncio.gather собирает результаты нескольких ожидаемых операций. В браузерной лаборатории уже есть цикл событий, поэтому используй await на верхнем уровне; в обычном CLI обычно asyncio.run(main()).",
+      "note": "Блокирующие операции внутри async def всё равно блокируют цикл событий."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что возвращает вызов async def до await?",
+      "options": [
+        "Готовый результат",
+        "Корутина",
+        "Новый процесс"
+      ],
+      "answer": 1,
+      "explain": "Блокирующие операции внутри async def всё равно блокируют цикл событий."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши async double(value), которая возвращает удвоенное число.",
+      "starter": "async def double(value):\n    pass",
+      "tests": [
+        "assert await double(7) == 14",
+        "assert await double(0) == 0"
+      ],
+      "hint": "async def возвращает результат через return.",
+      "solution": "async def double(value):\n    return value * 2",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

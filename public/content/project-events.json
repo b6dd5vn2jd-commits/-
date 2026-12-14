@@ -1,0 +1,40 @@
+{
+  "id": "project-events",
+  "module": "project",
+  "title": "BookFlow · события и отчёт",
+  "source": "Паттерны разработки на Python, гл. 8–12",
+  "theory": "После успешной выдачи публикуем BookBorrowed. Обработчики могут вести журнал и строить модель чтения. Для учебного отчёта агрегируем факты выдачи по книге.",
+  "example": "events = [{\"kind\":\"borrowed\",\"book\":\"p\"}, {\"kind\":\"borrowed\",\"book\":\"p\"}]\nfrom collections import Counter\nprint(Counter(e[\"book\"] for e in events))",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Отчёт является производным представлением, а не источником истины для решения о выдаче. В реальной распределённой системе потребуется обработка повторных сообщений и надёжная доставка.",
+      "note": "События следует публиковать только после успешной фиксации операции."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какой модуль удобен для подсчётов?",
+      "options": [
+        "collections.Counter",
+        "random",
+        "math"
+      ],
+      "answer": 0,
+      "explain": "События следует публиковать только после успешной фиксации операции."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй report(events): верни словарь количества событий borrowed для каждого book, игнорируя остальные события.",
+      "starter": "def report(events):\n    pass",
+      "tests": [
+        "assert report([{\"kind\":\"borrowed\",\"book\":\"p\"},{\"kind\":\"returned\",\"book\":\"p\"},{\"kind\":\"borrowed\",\"book\":\"p\"}])=={\"p\":2}",
+        "assert report([])=={}"
+      ],
+      "hint": "Используй Counter или dict.get.",
+      "solution": "def report(events):\n    from collections import Counter\n    return dict(Counter(e[\"book\"] for e in events if e[\"kind\"]==\"borrowed\"))",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

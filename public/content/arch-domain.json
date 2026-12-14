@@ -1,0 +1,40 @@
+{
+  "id": "arch-domain",
+  "module": "arch",
+  "title": "Модель предметной области",
+  "source": "Паттерны разработки на Python, гл. 1",
+  "theory": "Доменная модель выражает бизнес-правила независимо от HTTP, SQL и интерфейса. Для сервиса выдачи книг важны доступные экземпляры и запрет выдачи, когда их нет.",
+  "example": "class Book:\n    def __init__(self, copies):\n        self.copies = copies\n    def borrow(self):\n        if self.copies <= 0:\n            raise ValueError(\"Нет экземпляров\")\n        self.copies -= 1",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Начни с языка предметной области и конкретного правила. Сначала проверь объект обычными юнит-тестами, затем подключай инфраструктуру. Домену не нужно знать, где хранится состояние.",
+      "note": "Инвариант — правило, которое должно оставаться истинным после каждой допустимой операции."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Где проверять наличие экземпляров?",
+      "options": [
+        "Только в UI",
+        "В доменной модели",
+        "Только в SQL запросе"
+      ],
+      "answer": 1,
+      "explain": "Инвариант — правило, которое должно оставаться истинным после каждой допустимой операции."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй Book.borrow(): уменьши copies на 1, если copies > 0, иначе ValueError.",
+      "starter": "class Book:\n    def __init__(self, copies):\n        self.copies = copies\n    def borrow(self):\n        pass",
+      "tests": [
+        "b=Book(2); b.borrow(); assert b.copies==1",
+        "b=Book(0)\ntry:\n    b.borrow()\nexcept ValueError:\n    assert b.copies==0\nelse:\n    raise AssertionError(\"Нет ошибки\")"
+      ],
+      "hint": "Проверка должна быть до изменения.",
+      "solution": "class Book:\n    def __init__(self, copies):\n        self.copies = copies\n    def borrow(self):\n        if self.copies <= 0:\n            raise ValueError(\"Нет экземпляров\")\n        self.copies -= 1",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

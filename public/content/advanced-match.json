@@ -1,0 +1,41 @@
+{
+  "id": "advanced-match",
+  "module": "advanced",
+  "title": "Структурное сопоставление match",
+  "source": "Fluent Python, 2-е изд., гл. 2, 3, 5",
+  "theory": "match/case сопоставляет форму данных, извлекает значения и может проверять дополнительные условия. Удобен для разнородных сообщений, когда ветви различаются структурой.",
+  "example": "def describe(command):\n    match command:\n        case {\"kind\": \"open\", \"id\": item}:\n            return f\"Открыть {item}\"\n        case _:\n            return \"Неизвестно\"",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Помещай специфические шаблоны раньше общего case _. Охранное условие if позволяет проверять ограничения извлечённых полей.",
+      "note": "Простое имя в шаблоне обычно захватывает значение, а не сравнивает с одноимённой переменной."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какой шаблон сработает для любого значения?",
+      "options": [
+        "case None",
+        "case _",
+        "case []"
+      ],
+      "answer": 1,
+      "explain": "Простое имя в шаблоне обычно захватывает значение, а не сравнивает с одноимённой переменной."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши action(event): для {\"kind\":\"done\",\"id\": идентификатор} верни id, иначе None.",
+      "starter": "def action(event):\n    pass",
+      "tests": [
+        "assert action({\"kind\":\"done\",\"id\":7}) == 7",
+        "assert action({\"kind\":\"start\",\"id\":7}) is None",
+        "assert action({}) is None"
+      ],
+      "hint": "Используй шаблон словаря.",
+      "solution": "def action(event):\n    match event:\n        case {\"kind\": \"done\", \"id\": item}:\n            return item\n        case _:\n            return None",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

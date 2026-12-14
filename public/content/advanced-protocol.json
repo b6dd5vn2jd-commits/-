@@ -1,0 +1,40 @@
+{
+  "id": "advanced-protocol",
+  "module": "advanced",
+  "title": "Протоколы и утиная типизация",
+  "source": "Fluent Python, 2-е изд., гл. 13",
+  "theory": "Объект подходит функции, если поддерживает нужное поведение, даже без общего предка. typing.Protocol выражает структурный контракт для статического анализа. Это облегчает замену реализаций и тестирование.",
+  "example": "from typing import Protocol\n\nclass Named(Protocol):\n    def name(self) -> str: ...\n\ndef label(obj: Named) -> str:\n    return obj.name()",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Проектируй протокол вокруг потребителя: например, сервису требуется только get, а не весь интерфейс базы данных. Тестовый объект может реализовать тот же метод без наследования.",
+      "note": "Protocol по умолчанию предназначен для статических проверок, а не для isinstance."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что важнее для структурного контракта?",
+      "options": [
+        "Имя класса",
+        "Поддерживаемые методы",
+        "Общий базовый класс"
+      ],
+      "answer": 1,
+      "explain": "Protocol по умолчанию предназначен для статических проверок, а не для isinstance."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй read_all(reader), вызывающую reader.read() и возвращающую его результат. Не проверяй класс reader.",
+      "starter": "def read_all(reader):\n    pass",
+      "tests": [
+        "import io; assert read_all(io.StringIO(\"abc\")) == \"abc\"",
+        "import io; assert read_all(io.StringIO(\"\")) == \"\""
+      ],
+      "hint": "Вызови нужный метод.",
+      "solution": "def read_all(reader):\n    return reader.read()",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

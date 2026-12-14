@@ -1,0 +1,40 @@
+{
+  "id": "arch-events",
+  "module": "arch",
+  "title": "События, команды и обработчики",
+  "source": "Паттерны разработки на Python, гл. 8–10",
+  "theory": "Команда выражает намерение изменить систему, а событие сообщает о факте, который уже произошёл. Событие BookBorrowed может инициировать уведомление или обновление статистики без связи домена с этими деталями.",
+  "example": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass BookBorrowed:\n    book_id: str\n\nevent = BookBorrowed(\"b1\")",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Разделяй типы сообщений и их обработчики. Команда обычно имеет один ответственный обработчик, событие — ноль или несколько подписчиков. Внешние побочные эффекты выполняй после успешной фиксации.",
+      "note": "Не называй событием запрос на действие: оно должно описывать уже произошедший факт."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какое имя похоже на доменное событие?",
+      "options": [
+        "BorrowBook",
+        "BookBorrowed",
+        "GetBook"
+      ],
+      "answer": 1,
+      "explain": "Не называй событием запрос на действие: оно должно описывать уже произошедший факт."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй publish(event, handlers): передай событие каждому обработчику и верни список их результатов.",
+      "starter": "def publish(event, handlers):\n    pass",
+      "tests": [
+        "assert publish(3,[lambda x:x+1,lambda x:x*2])==[4,6]",
+        "assert publish(\"x\",[])==[]"
+      ],
+      "hint": "Пройди по списку обработчиков.",
+      "solution": "def publish(event, handlers):\n    return [handler(event) for handler in handlers]",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

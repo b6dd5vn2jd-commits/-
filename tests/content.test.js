@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+import {getAllLessons} from '../src/services/content.js';
+import {checkAnswer} from '../src/services/checker.js';
+const root=new URL('../public/content/',import.meta.url),read=f=>JSON.parse(readFileSync(new URL(f,root),'utf8'));
+const index=read('index.json'),lessons=getAllLessons(index);
+test('five coherent stages and unique lesson identifiers',()=>{
+ assert.equal(index.levels.length,5);
+ assert.equal(lessons.length,84);
+ assert.equal(new Set(lessons.map(l=>l.id)).size,lessons.length);
+ assert.equal(new Set(lessons.map(l=>l.file)).size,lessons.length);
+ assert.deepEqual(new Set(lessons.map(l=>l.file)),new Set(readdirSync(root).filter(f=>f.endsWith('.json')&&f!=='index.json')));
+});
+test('every lesson is loadable and every task has a valid schema',()=>{
+ for(const entry of lessons){
+  const l=read(entry.file);
+  assert.equal(l.id,entry.id);assert.equal(l.title,entry.title);
+  assert.ok(l.theory&&l.example&&l.tasks.length,entry.id);
+  for(const t of l.tasks){
+   assert.ok(['quiz','fill','predict','fix','order','code'].includes(t.type),entry.id);
+   if(t.type==='code'){assert.equal(typeof t.starter,'string',entry.id);assert.ok(Array.isArray(t.tests)&&t.tests.length,entry.id)}
+   else{const answer=t.type==='fill'||t.type==='fix'?t.answers[0]:t.answer;assert.ok(checkAnswer(t,answer),entry.id);if(t.type==='quiz')assert.ok(t.answer>=0&&t.answer<t.options.length,entry.id)}
+  }
+ }
+});
+test('new source-backed lessons have runnable solutions and multiple checks',()=>{
+ const newLessons=lessons.filter(x=>x.source);
+ assert.equal(newLessons.length,24);
+ for(const item of newLessons){const l=read(item.file);assert.equal(l.source,item.source);const code=l.tasks.find(t=>t.type==='code');assert.ok(code.solution&&code.tests.length>=2,item.id)}
+});

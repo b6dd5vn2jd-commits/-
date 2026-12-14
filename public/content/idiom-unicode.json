@@ -1,0 +1,41 @@
+{
+  "id": "idiom-unicode",
+  "module": "idiom",
+  "title": "Unicode, str и bytes",
+  "source": "Fluent Python, 2-е изд., гл. 4",
+  "theory": "str содержит текст, bytes — последовательность байтов. Кодировка задаёт преобразование между ними. UTF-8 хранит символы переменным числом байтов; длина строки и длина её байтового представления могут различаться.",
+  "example": "s = \"Привет\"\nraw = s.encode(\"utf-8\")\nprint(len(s), len(raw))\nprint(raw.decode(\"utf-8\"))",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "На границе программы — при чтении файлов, сети и API — явно указывай кодировку. Внутри бизнес-логики удобнее держать текст как str.",
+      "note": "Декодирование неверной кодировкой может дать ошибку или испорченный текст."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что возвращает \"кот\".encode(\"utf-8\")?",
+      "options": [
+        "str",
+        "bytes",
+        "int"
+      ],
+      "answer": 1,
+      "explain": "Декодирование неверной кодировкой может дать ошибку или испорченный текст."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши byte_count(text), возвращающую длину UTF-8 представления строки.",
+      "starter": "def byte_count(text):\n    pass",
+      "tests": [
+        "assert byte_count(\"abc\") == 3",
+        "assert byte_count(\"кот\") == 6",
+        "assert byte_count(\"\") == 0"
+      ],
+      "hint": "Сначала encode, затем len.",
+      "solution": "def byte_count(text):\n    return len(text.encode(\"utf-8\"))",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

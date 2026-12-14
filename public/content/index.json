@@ -2,10 +2,11 @@
   "levels": [
     {
       "id": "1",
-      "title": "Уровень 1 · Основы Python",
+      "title": "Основы и идиомы",
+      "description": "Синтаксис, коллекции и выразительные решения.",
       "modules": [
         {
-          "id": "1.1",
+          "id": "basics",
           "title": "Первые программы",
           "lessons": [
             {
@@ -39,48 +40,61 @@
               "file": "1.1-conditions.json"
             },
             {
+              "id": "5.1-bool",
+              "title": "Логические значения",
+              "file": "5.1-bool.json"
+            },
+            {
+              "id": "5.1-elif",
+              "title": "Множественное ветвление",
+              "file": "5.1-elif.json"
+            }
+          ]
+        },
+        {
+          "id": "flow",
+          "title": "Управление потоком",
+          "lessons": [
+            {
               "id": "1.1-loops",
               "title": "Цикл for",
               "file": "1.1-loops.json"
             },
             {
-              "id": "1.1-lists",
-              "title": "Списки",
-              "file": "1.1-lists.json"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "2",
-      "title": "Уровень 2",
-      "modules": [
-        {
-          "id": "2.1",
-          "title": "Функции",
-          "lessons": [
-            {
-              "id": "2.1-functions-intro",
-              "title": "Функции: первые шаги",
-              "file": "2.1-functions-intro.json"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "3",
-      "title": "Уровень 3 · Практика Python",
-      "modules": [
-        {
-          "id": "3.1",
-          "title": "Управление данными и ошибки",
-          "lessons": [
+              "id": "5.1-range",
+              "title": "Диапазоны и шаг",
+              "file": "5.1-range.json"
+            },
             {
               "id": "3.1-while",
               "title": "Цикл while",
               "file": "3.1-while.json"
+            },
+            {
+              "id": "5.1-break",
+              "title": "break и continue",
+              "file": "5.1-break.json"
+            },
+            {
+              "id": "5.1-nested",
+              "title": "Вложенные циклы",
+              "file": "5.1-nested.json"
+            }
+          ]
+        },
+        {
+          "id": "collections",
+          "title": "Коллекции и строки",
+          "lessons": [
+            {
+              "id": "1.1-lists",
+              "title": "Списки",
+              "file": "1.1-lists.json"
+            },
+            {
+              "id": "3.1-tuples",
+              "title": "Кортежи",
+              "file": "3.1-tuples.json"
             },
             {
               "id": "3.1-dict",
@@ -93,85 +107,6 @@
               "file": "3.1-sets.json"
             },
             {
-              "id": "3.1-tuples",
-              "title": "Кортежи",
-              "file": "3.1-tuples.json"
-            },
-            {
-              "id": "3.1-exceptions",
-              "title": "Исключения",
-              "file": "3.1-exceptions.json"
-            },
-            {
-              "id": "3.1-comprehensions",
-              "title": "Списковые включения",
-              "file": "3.1-comprehensions.json"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "4",
-      "title": "Уровень 4 · Самостоятельная работа",
-      "modules": [
-        {
-          "id": "4.1",
-          "title": "Контрольные и проекты",
-          "lessons": [
-            {
-              "id": "4.1-checkpoint",
-              "title": "Контрольная: основы",
-              "file": "4.1-checkpoint.json"
-            },
-            {
-              "id": "4.1-budget",
-              "title": "Проект: анализ расходов",
-              "file": "4.1-budget.json"
-            },
-            {
-              "id": "4.1-search",
-              "title": "Сложная задача: двоичный поиск",
-              "file": "4.1-search.json"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "5",
-      "title": "Уровень 5 · Основы и управление потоком",
-      "modules": [
-        {
-          "id": "5.1",
-          "title": "Основы и управление потоком",
-          "lessons": [
-            {
-              "id": "5.1-bool",
-              "title": "Логические значения",
-              "file": "5.1-bool.json"
-            },
-            {
-              "id": "5.1-elif",
-              "title": "Множественное ветвление",
-              "file": "5.1-elif.json"
-            },
-            {
-              "id": "5.1-range",
-              "title": "Диапазоны и шаг",
-              "file": "5.1-range.json"
-            },
-            {
-              "id": "5.1-break",
-              "title": "break и continue",
-              "file": "5.1-break.json"
-            },
-            {
-              "id": "5.1-nested",
-              "title": "Вложенные циклы",
-              "file": "5.1-nested.json"
-            },
-            {
               "id": "5.1-enumerate",
               "title": "Индексы и enumerate",
               "file": "5.1-enumerate.json"
@@ -180,19 +115,7 @@
               "id": "5.1-zip",
               "title": "Параллельный обход zip",
               "file": "5.1-zip.json"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "6",
-      "title": "Уровень 6 · Строки и коллекции",
-      "modules": [
-        {
-          "id": "6.1",
-          "title": "Строки и коллекции",
-          "lessons": [
+            },
             {
               "id": "6.1-split",
               "title": "Разбиение и соединение строк",
@@ -227,19 +150,41 @@
               "id": "6.1-dedup",
               "title": "Уникальность с сохранением порядка",
               "file": "6.1-dedup.json"
+            },
+            {
+              "id": "3.1-comprehensions",
+              "title": "Списковые включения",
+              "file": "3.1-comprehensions.json"
+            },
+            {
+              "id": "idiom-unpack",
+              "title": "Распаковка и выразительный код",
+              "file": "idiom-unpack.json",
+              "source": "Fluent Python, 2-е изд., гл. 2"
+            },
+            {
+              "id": "idiom-mutable",
+              "title": "Ссылки, равенство и мутабельность",
+              "file": "idiom-mutable.json",
+              "source": "Fluent Python, 2-е изд., гл. 6"
+            },
+            {
+              "id": "idiom-unicode",
+              "title": "Unicode, str и bytes",
+              "file": "idiom-unicode.json",
+              "source": "Fluent Python, 2-е изд., гл. 4"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "7",
-      "title": "Уровень 7 · Функции и архитектура",
-      "modules": [
+        },
         {
-          "id": "7.1",
-          "title": "Функции и архитектура",
+          "id": "functions",
+          "title": "Функции и практика",
           "lessons": [
+            {
+              "id": "2.1-functions-intro",
+              "title": "Функции: первые шаги",
+              "file": "2.1-functions-intro.json"
+            },
             {
               "id": "7.1-defaults",
               "title": "Аргументы по умолчанию",
@@ -271,68 +216,22 @@
               "file": "7.1-recursion.json"
             },
             {
-              "id": "7.1-pure",
-              "title": "Чистые функции",
-              "file": "7.1-pure.json"
+              "id": "4.1-checkpoint",
+              "title": "Контрольная: основы",
+              "file": "4.1-checkpoint.json"
             }
           ]
         }
       ]
     },
     {
-      "id": "8",
-      "title": "Уровень 8 · Файлы, ошибки и тестирование",
+      "id": "2",
+      "title": "Продвинутый Python",
+      "description": "Объектная модель, типизация и управление выполнением.",
       "modules": [
         {
-          "id": "8.1",
-          "title": "Файлы, ошибки и тестирование",
-          "lessons": [
-            {
-              "id": "8.1-finally",
-              "title": "finally и очистка ресурсов",
-              "file": "8.1-finally.json"
-            },
-            {
-              "id": "8.1-raise",
-              "title": "Собственные исключения",
-              "file": "8.1-raise.json"
-            },
-            {
-              "id": "8.1-json",
-              "title": "JSON и сериализация",
-              "file": "8.1-json.json"
-            },
-            {
-              "id": "8.1-csv",
-              "title": "Табличные данные CSV",
-              "file": "8.1-csv.json"
-            },
-            {
-              "id": "8.1-files",
-              "title": "Файлы и контекстный менеджер",
-              "file": "8.1-files.json"
-            },
-            {
-              "id": "8.1-assert",
-              "title": "Проверки assert",
-              "file": "8.1-assert.json"
-            },
-            {
-              "id": "8.1-edge",
-              "title": "Граничные случаи",
-              "file": "8.1-edge.json"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "9",
-      "title": "Уровень 9 · Объектная модель Python",
-      "modules": [
-        {
-          "id": "9.1",
-          "title": "Объектная модель Python",
+          "id": "objects",
+          "title": "Классы и протоколы",
           "lessons": [
             {
               "id": "9.1-class",
@@ -368,18 +267,30 @@
               "id": "9.1-composition",
               "title": "Композиция объектов",
               "file": "9.1-composition.json"
+            },
+            {
+              "id": "advanced-typing",
+              "title": "Аннотации типов",
+              "file": "advanced-typing.json",
+              "source": "Fluent Python, 2-е изд., гл. 8, 15"
+            },
+            {
+              "id": "advanced-protocol",
+              "title": "Протоколы и утиная типизация",
+              "file": "advanced-protocol.json",
+              "source": "Fluent Python, 2-е изд., гл. 13"
+            },
+            {
+              "id": "advanced-match",
+              "title": "Структурное сопоставление match",
+              "file": "advanced-match.json",
+              "source": "Fluent Python, 2-е изд., гл. 2, 3, 5"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "10",
-      "title": "Уровень 10 · Алгоритмы и продвинутые инструменты",
-      "modules": [
+        },
         {
-          "id": "10.1",
-          "title": "Алгоритмы и продвинутые инструменты",
+          "id": "execution",
+          "title": "Итерации и конкурентность",
           "lessons": [
             {
               "id": "10.1-iter",
@@ -392,10 +303,34 @@
               "file": "10.1-generator.json"
             },
             {
+              "id": "advanced-closures",
+              "title": "Замыкания и nonlocal",
+              "file": "advanced-closures.json",
+              "source": "Fluent Python, 2-е изд., гл. 9"
+            },
+            {
               "id": "10.1-decorator",
               "title": "Декораторы",
               "file": "10.1-decorator.json"
             },
+            {
+              "id": "advanced-async",
+              "title": "Корутины и async/await",
+              "file": "advanced-async.json",
+              "source": "Fluent Python, 2-е изд., гл. 19, 21"
+            },
+            {
+              "id": "advanced-concurrency",
+              "title": "Конкурентность и параллелизм",
+              "file": "advanced-concurrency.json",
+              "source": "Fluent Python, 2-е изд., гл. 19–21"
+            }
+          ]
+        },
+        {
+          "id": "algorithms",
+          "title": "Алгоритмы",
+          "lessons": [
             {
               "id": "10.1-complexity",
               "title": "Сложность алгоритмов",
@@ -412,6 +347,92 @@
               "file": "10.1-queue.json"
             },
             {
+              "id": "4.1-search",
+              "title": "Сложная задача: двоичный поиск",
+              "file": "4.1-search.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Качество кода",
+      "description": "Ошибки, файлы, тестирование и рефакторинг.",
+      "modules": [
+        {
+          "id": "errors",
+          "title": "Надёжность и данные",
+          "lessons": [
+            {
+              "id": "3.1-exceptions",
+              "title": "Исключения",
+              "file": "3.1-exceptions.json"
+            },
+            {
+              "id": "8.1-finally",
+              "title": "finally и очистка ресурсов",
+              "file": "8.1-finally.json"
+            },
+            {
+              "id": "8.1-raise",
+              "title": "Собственные исключения",
+              "file": "8.1-raise.json"
+            },
+            {
+              "id": "8.1-json",
+              "title": "JSON и сериализация",
+              "file": "8.1-json.json"
+            },
+            {
+              "id": "8.1-csv",
+              "title": "Табличные данные CSV",
+              "file": "8.1-csv.json"
+            },
+            {
+              "id": "8.1-files",
+              "title": "Файлы и контекстный менеджер",
+              "file": "8.1-files.json"
+            }
+          ]
+        },
+        {
+          "id": "testing",
+          "title": "Тестирование и чистый код",
+          "lessons": [
+            {
+              "id": "7.1-pure",
+              "title": "Чистые функции",
+              "file": "7.1-pure.json"
+            },
+            {
+              "id": "8.1-assert",
+              "title": "Проверки assert",
+              "file": "8.1-assert.json"
+            },
+            {
+              "id": "8.1-edge",
+              "title": "Граничные случаи",
+              "file": "8.1-edge.json"
+            },
+            {
+              "id": "quality-tdd",
+              "title": "TDD: красный, зелёный, рефакторинг",
+              "file": "quality-tdd.json",
+              "source": "Паттерны разработки на Python, гл. 5"
+            },
+            {
+              "id": "quality-refactor",
+              "title": "Рефакторинг и тестируемость",
+              "file": "quality-refactor.json",
+              "source": "Паттерны разработки на Python, гл. 3, 5"
+            },
+            {
+              "id": "4.1-budget",
+              "title": "Проект: анализ расходов",
+              "file": "4.1-budget.json"
+            },
+            {
               "id": "10.1-project",
               "title": "Проект: анализ текста",
               "file": "10.1-project.json"
@@ -419,6 +440,117 @@
           ]
         }
       ]
+    },
+    {
+      "id": "4",
+      "title": "Архитектура",
+      "description": "DDD, абстракции, транзакции и события.",
+      "modules": [
+        {
+          "id": "domain",
+          "title": "Модель и границы",
+          "lessons": [
+            {
+              "id": "arch-domain",
+              "title": "Модель предметной области",
+              "file": "arch-domain.json",
+              "source": "Паттерны разработки на Python, гл. 1"
+            },
+            {
+              "id": "arch-value",
+              "title": "Сущности и объекты-значения",
+              "file": "arch-value.json",
+              "source": "Паттерны разработки на Python, гл. 1, 7"
+            },
+            {
+              "id": "arch-repository",
+              "title": "Repository: порт к хранилищу",
+              "file": "arch-repository.json",
+              "source": "Паттерны разработки на Python, гл. 2"
+            },
+            {
+              "id": "arch-service",
+              "title": "Сервисный слой и сценарии",
+              "file": "arch-service.json",
+              "source": "Паттерны разработки на Python, гл. 4"
+            },
+            {
+              "id": "arch-uow",
+              "title": "Unit of Work и транзакции",
+              "file": "arch-uow.json",
+              "source": "Паттерны разработки на Python, гл. 6"
+            },
+            {
+              "id": "arch-aggregate",
+              "title": "Агрегаты и согласованность",
+              "file": "arch-aggregate.json",
+              "source": "Паттерны разработки на Python, гл. 7"
+            }
+          ]
+        },
+        {
+          "id": "events",
+          "title": "Событийная архитектура",
+          "lessons": [
+            {
+              "id": "arch-events",
+              "title": "События, команды и обработчики",
+              "file": "arch-events.json",
+              "source": "Паттерны разработки на Python, гл. 8–10"
+            },
+            {
+              "id": "arch-cqrs",
+              "title": "CQRS и модели чтения",
+              "file": "arch-cqrs.json",
+              "source": "Паттерны разработки на Python, гл. 12"
+            },
+            {
+              "id": "arch-di",
+              "title": "Внедрение зависимостей",
+              "file": "arch-di.json",
+              "source": "Паттерны разработки на Python, гл. 13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Итоговый проект",
+      "description": "BookFlow: от доменных правил до событий и тестов.",
+      "modules": [
+        {
+          "id": "bookflow",
+          "title": "Собираем приложение",
+          "lessons": [
+            {
+              "id": "project-domain",
+              "title": "BookFlow · бизнес-правила выдачи",
+              "file": "project-domain.json",
+              "source": "Паттерны разработки на Python, гл. 1, 7"
+            },
+            {
+              "id": "project-service",
+              "title": "BookFlow · сценарий и транзакция",
+              "file": "project-service.json",
+              "source": "Паттерны разработки на Python, гл. 4, 6"
+            },
+            {
+              "id": "project-events",
+              "title": "BookFlow · события и отчёт",
+              "file": "project-events.json",
+              "source": "Паттерны разработки на Python, гл. 8–12"
+            },
+            {
+              "id": "project-final",
+              "title": "BookFlow · итоговая проверка",
+              "file": "project-final.json",
+              "source": "Fluent Python, 2-е изд., гл. 6; Паттерны разработки на Python, гл. 1–13"
+            }
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "version": 2
 }

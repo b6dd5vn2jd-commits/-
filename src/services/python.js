@@ -1,5 +1,5 @@
 // Инициализация не входит в лимит выполнения кода.
-export function runPython(code,tests=[],onStatus=()=>{},signal){
+export function runPython(code,tests=[],onStatus=()=>{},signal,input=""){
  return new Promise((resolve,reject)=>{
   if(signal?.aborted){reject(new Error('Выполнение отменено'));return;}
   const worker=new Worker(new URL('../workers/python.worker.js',import.meta.url),{type:'module'});
@@ -10,7 +10,7 @@ export function runPython(code,tests=[],onStatus=()=>{},signal){
   timer=setTimeout(()=>finish(new Error('Не удалось загрузить Python за 120 секунд')),120000);
   worker.onerror=e=>finish(new Error(e.message||'Ошибка Python Worker'));
   worker.onmessage=({data})=>{
-   if(data.type==='ready'){clearTimeout(timer);onStatus('Выполнение…');timer=setTimeout(()=>finish(null,{ok:false,message:'Превышен лимит выполнения: 5 секунд.',output:''}),5000);worker.postMessage({type:'run',code,tests});}
+   if(data.type==='ready'){clearTimeout(timer);onStatus('Выполнение…');timer=setTimeout(()=>finish(null,{ok:false,message:'Превышен лимит выполнения: 5 секунд.',output:''}),5000);worker.postMessage({type:'run',code,tests,input});}
    else if(data.type==='result')finish(null,data);
    else if(data.type==='error')finish(new Error(data.message));
   };

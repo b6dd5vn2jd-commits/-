@@ -1,0 +1,40 @@
+{
+  "id": "arch-repository",
+  "module": "arch",
+  "title": "Repository: порт к хранилищу",
+  "source": "Паттерны разработки на Python, гл. 2",
+  "theory": "Репозиторий предоставляет доменной модели коллекцию сущностей через операции вроде get и add. Сервис не должен знать детали запросов SQL или формата файла.",
+  "example": "class MemoryRepository:\n    def __init__(self):\n        self.items = {}\n    def add(self, key, item):\n        self.items[key] = item\n    def get(self, key):\n        return self.items.get(key)",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Сначала опиши минимальный контракт, затем сделай реализацию в памяти для юнит-тестов и отдельный адаптер к настоящему хранилищу. Это пример инверсии зависимостей.",
+      "note": "Репозиторий отвечает за доступ к данным, а не за применение бизнес-правил."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Почему удобен репозиторий в памяти?",
+      "options": [
+        "Он заменяет домен",
+        "Позволяет тестировать без базы",
+        "Гарантирует ACID"
+      ],
+      "answer": 1,
+      "explain": "Репозиторий отвечает за доступ к данным, а не за применение бизнес-правил."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй Repository с независимым словарём, add(key,value) и get(key), возвращающим None для отсутствующего ключа.",
+      "starter": "class Repository:\n    def __init__(self):\n        self.items = {}\n    def add(self, key, value):\n        pass\n    def get(self, key):\n        pass",
+      "tests": [
+        "r=Repository(); r.add(\"x\",3); assert r.get(\"x\")==3",
+        "assert Repository().get(\"x\") is None"
+      ],
+      "hint": "Метод get словаря.",
+      "solution": "class Repository:\n    def __init__(self):\n        self.items = {}\n    def add(self, key, value):\n        self.items[key] = value\n    def get(self, key):\n        return self.items.get(key)",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

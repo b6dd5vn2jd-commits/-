@@ -1,0 +1,40 @@
+{
+  "id": "advanced-concurrency",
+  "module": "advanced",
+  "title": "Конкурентность и параллелизм",
+  "source": "Fluent Python, 2-е изд., гл. 19–21",
+  "theory": "Конкурентность помогает чередовать работу задач, пока они ждут I/O. Параллелизм выполняет работу одновременно на нескольких вычислительных ресурсах. Выбор модели зависит от нагрузки.",
+  "example": "import asyncio\n\nasync def read(n):\n    await asyncio.sleep(0)\n    return n\n\nprint(await asyncio.gather(read(1), read(2)))",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Для большого количества сетевых ожиданий подходит asyncio. Потоки могут помочь с блокирующим I/O, а процессы — с CPU-нагрузкой. В Pyodide возможности процессов и потоков ограничены браузером.",
+      "note": "Асинхронность сама по себе не гарантирует ускорение CPU-нагрузки."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что обычно выигрывает от asyncio?",
+      "options": [
+        "Долгий синхронный расчёт",
+        "Ожидание множества запросов",
+        "Любой код без изменений"
+      ],
+      "answer": 1,
+      "explain": "Асинхронность сама по себе не гарантирует ускорение CPU-нагрузки."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши async collect(*jobs), ожидающую все переданные корутины и возвращающую результаты по порядку.",
+      "starter": "import asyncio\n\nasync def collect(*jobs):\n    pass",
+      "tests": [
+        "async def task(n): return n\nassert await collect(task(1),task(2)) == [1,2]",
+        "assert await collect() == []"
+      ],
+      "hint": "await asyncio.gather(*jobs).",
+      "solution": "import asyncio\n\nasync def collect(*jobs):\n    return await asyncio.gather(*jobs)",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

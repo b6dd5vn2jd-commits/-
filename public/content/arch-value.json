@@ -1,0 +1,41 @@
+{
+  "id": "arch-value",
+  "module": "arch",
+  "title": "Сущности и объекты-значения",
+  "source": "Паттерны разработки на Python, гл. 1, 7",
+  "theory": "Сущность сохраняет идентичность во времени, даже если свойства меняются. Объект-значение определяется своими полями. Например, книга с идентификатором — сущность, срок выдачи — объект-значение.",
+  "example": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass LoanPeriod:\n    days: int",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Не каждому понятию нужен отдельный класс. Используй неизменяемые объекты-значения для связанных данных с правилами, а сущности — когда важна история конкретного объекта.",
+      "note": "frozen=True защищает от присваивания полям, но не превращает вложенные списки в неизменяемые объекты."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Два объекта-значения с одинаковыми полями обычно…",
+      "options": [
+        "Считаются равными",
+        "Обязательно один объект",
+        "Никогда не сравниваются"
+      ],
+      "answer": 0,
+      "explain": "frozen=True защищает от присваивания полям, но не превращает вложенные списки в неизменяемые объекты."
+    },
+    {
+      "type": "code",
+      "prompt": "Создай неизменяемый dataclass LoanPeriod с полем days: int.",
+      "starter": "from dataclasses import dataclass\n\n# Реализуй LoanPeriod",
+      "tests": [
+        "assert LoanPeriod(7)==LoanPeriod(7)",
+        "assert LoanPeriod(7)!=LoanPeriod(14)",
+        "assert LoanPeriod.__dataclass_params__.frozen"
+      ],
+      "hint": "Используй @dataclass(frozen=True).",
+      "solution": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass LoanPeriod:\n    days: int",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

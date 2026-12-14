@@ -1,10 +1,48 @@
 # PyLearn
 
-Шаг 1 — каркас PWA.
+Интерактивный русскоязычный курс Python. React + Vite, CodeMirror и Pyodide.
+Никакой сервер для выполнения учебного кода не требуется.
 
-```powershell
-npm.cmd install
-npm.cmd run dev
+## Запуск
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run build
+npm run preview
 ```
 
-Открой http://localhost:5173. Для проверки офлайн: npm.cmd run build, затем npm.cmd run preview. На iPhone требуется HTTPS.
+Для PWA-режима нужен production build: postbuild формирует версионированный
+кэш всего приложения и уроков. Прогресс сохраняется в IndexedDB, черновики
+и песочница — в localStorage. Данные не синхронизируются между устройствами.
+
+## Курс
+
+84 урока, 5 этапов: основы и идиомы; продвинутый Python; качество кода;
+архитектура; итоговый проект BookFlow. Существующие идентификаторы уроков
+сохранены. Новые уроки содержат оригинальные задания, несколько автопроверок и ссылки
+на главы книг Luciano Ramalho, Fluent Python, 2nd ed. (2022) и Harry Percival,
+Bob Gregory, Паттерны разработки на Python (русское издание 2022).
+Тексты книг не включены в репозиторий.
+
+- public/content/index.json — программа;
+- public/content/*.json — теория, практические задания;
+- src/pages — экраны;
+- src/services — содержание, прогресс, выполнение Python и черновики;
+- src/workers — изолированный от UI запуск Python с тайм-аутом;
+- examples/bookflow — оригинальный пример многомодульного проекта.
+- public/projects/bookflow.zip — архив примера для скачивания из уроков.
+
+## Тесты
+
+`npm test` проверяет логику, целостность курса и эталонные решения новых
+упражнений в Pyodide. Дополнительно:
+
+```sh
+cd examples/bookflow
+python -m unittest discover -s tests -v
+```
+
+Демонстрационный проект требует Python 3.11+ и использует только стандартную
+библиотеку. Не предназначен для использования как готовый production-сервис.

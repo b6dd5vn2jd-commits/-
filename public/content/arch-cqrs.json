@@ -1,0 +1,40 @@
+{
+  "id": "arch-cqrs",
+  "module": "arch",
+  "title": "CQRS и модели чтения",
+  "source": "Паттерны разработки на Python, гл. 12",
+  "theory": "CQRS разделяет операции изменения и чтения. Команда применяет бизнес-правила, запрос возвращает данные без изменения состояния. Для чтения можно построить отдельное представление, оптимизированное под экран.",
+  "example": "def available(books):\n    return [b[\"title\"] for b in books if b[\"copies\"] > 0]",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Начни с разделения функций, не обязательно с двух баз данных. Когда модели чтения обновляются асинхронно, UI должен учитывать возможное запаздывание данных.",
+      "note": "CQRS не требует микросервисов и не означает автоматического перехода к Event Sourcing."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что делает запрос в CQRS?",
+      "options": [
+        "Меняет количество книг",
+        "Возвращает данные",
+        "Всегда создаёт событие"
+      ],
+      "answer": 1,
+      "explain": "CQRS не требует микросервисов и не означает автоматического перехода к Event Sourcing."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши available_titles(books), возвращающую названия доступных книг по алфавиту, не меняя список.",
+      "starter": "def available_titles(books):\n    pass",
+      "tests": [
+        "assert available_titles([{\"title\":\"Z\",\"copies\":0},{\"title\":\"B\",\"copies\":1},{\"title\":\"A\",\"copies\":2}])==[\"A\",\"B\"]",
+        "assert available_titles([])==[]"
+      ],
+      "hint": "Фильтрация и sorted.",
+      "solution": "def available_titles(books):\n    return sorted(b[\"title\"] for b in books if b[\"copies\"] > 0)",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}

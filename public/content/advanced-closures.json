@@ -1,0 +1,40 @@
+{
+  "id": "advanced-closures",
+  "module": "advanced",
+  "title": "Замыкания и nonlocal",
+  "source": "Fluent Python, 2-е изд., гл. 9",
+  "theory": "Замыкание — функция, сохраняющая доступ к переменным окружающей области видимости после её завершения. nonlocal позволяет перепривязать имя во внешней функции.",
+  "example": "def make_counter():\n    count = 0\n    def tick():\n        nonlocal count\n        count += 1\n        return count\n    return tick\n\nnext_count = make_counter()\nprint(next_count(), next_count())",
+  "lecture": [
+    {
+      "title": "Как применять на практике",
+      "text": "Каждый вызов фабрики создаёт своё состояние. Замыкания полезны в фабриках функций, декораторах и небольших конфигурируемых обработчиках.",
+      "note": "Без nonlocal присваивание count внутри tick создаёт локальное имя; при чтении до присваивания возникает UnboundLocalError."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Два вызова make_counter() создают…",
+      "options": [
+        "Общее состояние",
+        "Независимые счётчики",
+        "Один глобальный объект"
+      ],
+      "answer": 1,
+      "explain": "Без nonlocal присваивание count внутри tick создаёт локальное имя; при чтении до присваивания возникает UnboundLocalError."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши make_multiplier(factor), возвращающую функцию, умножающую аргумент на factor.",
+      "starter": "def make_multiplier(factor):\n    pass",
+      "tests": [
+        "assert make_multiplier(3)(7) == 21",
+        "assert make_multiplier(-1)(4) == -4"
+      ],
+      "hint": "Верни внутреннюю функцию.",
+      "solution": "def make_multiplier(factor):\n    def multiply(value):\n        return value * factor\n    return multiply",
+      "explain": "Проверь решение на обычном и граничном случаях."
+    }
+  ]
+}
