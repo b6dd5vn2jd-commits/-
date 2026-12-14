@@ -1,0 +1,33 @@
+{
+  "id": "8.1-files",
+  "module": "8.1",
+  "title": "Файлы и контекстный менеджер",
+  "theory": "with open закрывает файл при выходе из блока. Для текста явно указывай encoding. В браузере файловая система Python виртуальная.",
+  "example": "import io\nwith io.StringIO('abc') as f:\n    print(f.read())",
+  "lecture": [
+    {
+      "title": "Разбор примера",
+      "text": "with open закрывает файл при выходе из блока. Для текста явно указывай encoding. В браузере файловая система Python виртуальная.\n\nСначала прочитай программу сверху вниз. Предскажи результат, затем сравни его с фактическим выводом. При решении практики учитывай контракт функции и граничные случаи.",
+      "code": "import io\nwith io.StringIO('abc') as f:\n    print(f.read())",
+      "note": "Ожидаемый вывод:\nabc"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "predict",
+      "code": "import io\nwith io.StringIO('abc') as f:\n    print(f.read())",
+      "answer": "abc",
+      "explain": "Вывод программы:\nabc"
+    },
+    {
+      "type": "code",
+      "prompt": "Верни количество строк текста по правилам splitlines().",
+      "starter": "def line_count(text):\n    pass",
+      "tests": [
+        "assert line_count('a\\nb\\n')==2",
+        "assert line_count('')==0"
+      ],
+      "hint": "Проверь обычный случай и границы входных данных."
+    }
+  ]
+}

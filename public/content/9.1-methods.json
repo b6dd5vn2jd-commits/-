@@ -1,0 +1,33 @@
+{
+  "id": "9.1-methods",
+  "module": "9.1",
+  "title": "Методы экземпляра",
+  "theory": "Метод получает экземпляр через self. Вызов obj.method() автоматически передаёт obj первым аргументом.",
+  "example": "class Counter:\n    def __init__(self): self.n=0\n    def inc(self): self.n+=1\nc=Counter(); c.inc(); print(c.n)",
+  "lecture": [
+    {
+      "title": "Разбор примера",
+      "text": "Метод получает экземпляр через self. Вызов obj.method() автоматически передаёт obj первым аргументом.\n\nСначала прочитай программу сверху вниз. Предскажи результат, затем сравни его с фактическим выводом. При решении практики учитывай контракт функции и граничные случаи.",
+      "code": "class Counter:\n    def __init__(self): self.n=0\n    def inc(self): self.n+=1\nc=Counter(); c.inc(); print(c.n)",
+      "note": "Ожидаемый вывод:\n1"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "predict",
+      "code": "class Counter:\n    def __init__(self): self.n=0\n    def inc(self): self.n+=1\nc=Counter(); c.inc(); print(c.n)",
+      "answer": "1",
+      "explain": "Вывод программы:\n1"
+    },
+    {
+      "type": "code",
+      "prompt": "Верни новый словарь с увеличенным на 1 значением ключа n.",
+      "starter": "def increment(state):\n    pass",
+      "tests": [
+        "assert increment({'n':2})=={'n':3}",
+        "a={'n':0}; assert increment(a)=={'n':1} and a=={'n':0}"
+      ],
+      "hint": "Проверь обычный случай и границы входных данных."
+    }
+  ]
+}

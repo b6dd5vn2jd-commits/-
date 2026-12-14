@@ -1,0 +1,32 @@
+{
+  "id": "9.1-property",
+  "module": "9.1",
+  "title": "Свойства property",
+  "theory": "property позволяет обращаться к вычисляемому значению как к атрибуту. Не стоит скрывать дорогие операции за простым свойством.",
+  "example": "class A:\n    @property\n    def value(self): return 7\nprint(A().value)",
+  "lecture": [
+    {
+      "title": "Разбор примера",
+      "text": "property позволяет обращаться к вычисляемому значению как к атрибуту. Не стоит скрывать дорогие операции за простым свойством.\n\nСначала прочитай программу сверху вниз. Предскажи результат, затем сравни его с фактическим выводом. При решении практики учитывай контракт функции и граничные случаи.",
+      "code": "class A:\n    @property\n    def value(self): return 7\nprint(A().value)",
+      "note": "Ожидаемый вывод:\n7"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "predict",
+      "code": "class A:\n    @property\n    def value(self): return 7\nprint(A().value)",
+      "answer": "7",
+      "explain": "Вывод программы:\n7"
+    },
+    {
+      "type": "code",
+      "prompt": "Верни произведение атрибутов width и height объекта.",
+      "starter": "def area(obj):\n    pass",
+      "tests": [
+        "assert area(type('R',(),{'width':3,'height':4})())==12"
+      ],
+      "hint": "Проверь обычный случай и границы входных данных."
+    }
+  ]
+}

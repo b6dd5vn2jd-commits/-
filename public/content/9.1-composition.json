@@ -1,0 +1,32 @@
+{
+  "id": "9.1-composition",
+  "module": "9.1",
+  "title": "Композиция объектов",
+  "theory": "Композиция строит объект из других объектов и делегирует им работу. Она часто гибче наследования, когда отношения «является» нет.",
+  "example": "class Engine:\n    def start(self): return 'ready'\nclass Car:\n    def __init__(self): self.engine=Engine()\nprint(Car().engine.start())",
+  "lecture": [
+    {
+      "title": "Разбор примера",
+      "text": "Композиция строит объект из других объектов и делегирует им работу. Она часто гибче наследования, когда отношения «является» нет.\n\nСначала прочитай программу сверху вниз. Предскажи результат, затем сравни его с фактическим выводом. При решении практики учитывай контракт функции и граничные случаи.",
+      "code": "class Engine:\n    def start(self): return 'ready'\nclass Car:\n    def __init__(self): self.engine=Engine()\nprint(Car().engine.start())",
+      "note": "Ожидаемый вывод:\nready"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "predict",
+      "code": "class Engine:\n    def start(self): return 'ready'\nclass Car:\n    def __init__(self): self.engine=Engine()\nprint(Car().engine.start())",
+      "answer": "ready",
+      "explain": "Вывод программы:\nready"
+    },
+    {
+      "type": "code",
+      "prompt": "Вызови start() у атрибута engine объекта car.",
+      "starter": "def start_car(car):\n    pass",
+      "tests": [
+        "assert start_car(type('C',(),{'engine':type('E',(),{'start':lambda self:'go'})()})())=='go"
+      ],
+      "hint": "Проверь обычный случай и границы входных данных."
+    }
+  ]
+}

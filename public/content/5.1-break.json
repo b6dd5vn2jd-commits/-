@@ -1,0 +1,34 @@
+{
+  "id": "5.1-break",
+  "module": "5.1",
+  "title": "break и continue",
+  "theory": "break завершает ближайший цикл, continue пропускает остаток текущей итерации. Они не завершают всю функцию.",
+  "example": "for x in range(5):\n    if x==2: continue\n    if x==4: break\n    print(x)",
+  "lecture": [
+    {
+      "title": "Разбор примера",
+      "text": "break завершает ближайший цикл, continue пропускает остаток текущей итерации. Они не завершают всю функцию.\n\nСначала прочитай программу сверху вниз. Предскажи результат, затем сравни его с фактическим выводом. При решении практики учитывай контракт функции и граничные случаи.",
+      "code": "for x in range(5):\n    if x==2: continue\n    if x==4: break\n    print(x)",
+      "note": "Ожидаемый вывод:\n0\n1\n3"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "predict",
+      "code": "for x in range(5):\n    if x==2: continue\n    if x==4: break\n    print(x)",
+      "answer": "0\n1\n3",
+      "explain": "Вывод программы:\n0\n1\n3"
+    },
+    {
+      "type": "code",
+      "prompt": "Верни элементы до первого нуля, не включая его.",
+      "starter": "def before_zero(items):\n    pass",
+      "tests": [
+        "assert before_zero([2,0,3])==[2]",
+        "assert before_zero([1,2])==[1,2]",
+        "assert before_zero([0])==[]"
+      ],
+      "hint": "Проверь обычный случай и границы входных данных."
+    }
+  ]
+}

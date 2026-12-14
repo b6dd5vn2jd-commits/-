@@ -1,0 +1,33 @@
+{
+  "id": "8.1-json",
+  "module": "8.1",
+  "title": "JSON и сериализация",
+  "theory": "json.dumps преобразует поддерживаемые объекты в строку JSON, json.loads читает её. JSON не поддерживает произвольные Python-объекты.",
+  "example": "import json\nprint(json.loads('[1,2]')[1])",
+  "lecture": [
+    {
+      "title": "Разбор примера",
+      "text": "json.dumps преобразует поддерживаемые объекты в строку JSON, json.loads читает её. JSON не поддерживает произвольные Python-объекты.\n\nСначала прочитай программу сверху вниз. Предскажи результат, затем сравни его с фактическим выводом. При решении практики учитывай контракт функции и граничные случаи.",
+      "code": "import json\nprint(json.loads('[1,2]')[1])",
+      "note": "Ожидаемый вывод:\n2"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "predict",
+      "code": "import json\nprint(json.loads('[1,2]')[1])",
+      "answer": "2",
+      "explain": "Вывод программы:\n2"
+    },
+    {
+      "type": "code",
+      "prompt": "Прочитай JSON-массив и верни число элементов.",
+      "starter": "def parse_count(s):\n    pass",
+      "tests": [
+        "assert parse_count('[1,2]')==2",
+        "assert parse_count('[]')==0"
+      ],
+      "hint": "Проверь обычный случай и границы входных данных."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "9.1-dataclass",
+  "module": "9.1",
+  "title": "Dataclass",
+  "theory": "Декоратор dataclass генерирует __init__, repr и сравнение по полям по умолчанию. Для изменяемых полей используй default_factory.",
+  "example": "from dataclasses import dataclass\n@dataclass\nclass P:\n    x:int\nprint(P(2)==P(2))",
+  "lecture": [
+    {
+      "title": "Разбор примера",
+      "text": "Декоратор dataclass генерирует __init__, repr и сравнение по полям по умолчанию. Для изменяемых полей используй default_factory.\n\nСначала прочитай программу сверху вниз. Предскажи результат, затем сравни его с фактическим выводом. При решении практики учитывай контракт функции и граничные случаи.",
+      "code": "from dataclasses import dataclass\n@dataclass\nclass P:\n    x:int\nprint(P(2)==P(2))",
+      "note": "Ожидаемый вывод:\nTrue"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "predict",
+      "code": "from dataclasses import dataclass\n@dataclass\nclass P:\n    x:int\nprint(P(2)==P(2))",
+      "answer": "True",
+      "explain": "Вывод программы:\nTrue"
+    },
+    {
+      "type": "code",
+      "prompt": "Верни пару атрибутов x и y объекта.",
+      "starter": "def point_tuple(p):\n    pass",
+      "tests": [
+        "assert point_tuple(type('P',(),{'x':2,'y':3})())==(2,3)"
+      ],
+      "hint": "Проверь обычный случай и границы входных данных."
+    }
+  ]
+}

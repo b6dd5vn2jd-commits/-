@@ -1,0 +1,34 @@
+{
+  "id": "8.1-assert",
+  "module": "8.1",
+  "title": "Проверки assert",
+  "theory": "assert проверяет условие и вызывает AssertionError, если оно ложно. Для проверки пользовательского ввода лучше явные исключения: assert может отключаться.",
+  "example": "try:\n    assert 2==3\nexcept AssertionError:\n    print('fail')",
+  "lecture": [
+    {
+      "title": "Разбор примера",
+      "text": "assert проверяет условие и вызывает AssertionError, если оно ложно. Для проверки пользовательского ввода лучше явные исключения: assert может отключаться.\n\nСначала прочитай программу сверху вниз. Предскажи результат, затем сравни его с фактическим выводом. При решении практики учитывай контракт функции и граничные случаи.",
+      "code": "try:\n    assert 2==3\nexcept AssertionError:\n    print('fail')",
+      "note": "Ожидаемый вывод:\nfail"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "predict",
+      "code": "try:\n    assert 2==3\nexcept AssertionError:\n    print('fail')",
+      "answer": "fail",
+      "explain": "Вывод программы:\nfail"
+    },
+    {
+      "type": "code",
+      "prompt": "Верни True, если элементы расположены неубывающе.",
+      "starter": "def is_sorted(items):\n    pass",
+      "tests": [
+        "assert is_sorted([1,1,2]) is True",
+        "assert is_sorted([2,1]) is False",
+        "assert is_sorted([]) is True"
+      ],
+      "hint": "Проверь обычный случай и границы входных данных."
+    }
+  ]
+}

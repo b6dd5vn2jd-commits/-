@@ -1,0 +1,32 @@
+{
+  "id": "10.1-decorator",
+  "module": "10.1",
+  "title": "Декораторы",
+  "theory": "Декоратор принимает функцию и возвращает замену. Обёртка может добавлять поведение до или после вызова; functools.wraps сохраняет метаданные.",
+  "example": "def double(f): return lambda: 2*f()\n@double\ndef value(): return 3\nprint(value())",
+  "lecture": [
+    {
+      "title": "Разбор примера",
+      "text": "Декоратор принимает функцию и возвращает замену. Обёртка может добавлять поведение до или после вызова; functools.wraps сохраняет метаданные.\n\nСначала прочитай программу сверху вниз. Предскажи результат, затем сравни его с фактическим выводом. При решении практики учитывай контракт функции и граничные случаи.",
+      "code": "def double(f): return lambda: 2*f()\n@double\ndef value(): return 3\nprint(value())",
+      "note": "Ожидаемый вывод:\n6"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "predict",
+      "code": "def double(f): return lambda: 2*f()\n@double\ndef value(): return 3\nprint(value())",
+      "answer": "6",
+      "explain": "Вывод программы:\n6"
+    },
+    {
+      "type": "code",
+      "prompt": "Верни функцию одного аргумента, возвращающую отрицание результата f.",
+      "starter": "def negate(f):\n    pass",
+      "tests": [
+        "assert negate(lambda x:x+1)(3)==-4"
+      ],
+      "hint": "Проверь обычный случай и границы входных данных."
+    }
+  ]
+}

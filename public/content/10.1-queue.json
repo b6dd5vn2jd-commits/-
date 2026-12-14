@@ -1,0 +1,33 @@
+{
+  "id": "10.1-queue",
+  "module": "10.1",
+  "title": "Очередь",
+  "theory": "Очередь работает по принципу FIFO. collections.deque позволяет эффективно добавлять справа и удалять слева.",
+  "example": "from collections import deque\nq=deque([1,2]); q.append(3)\nprint(q.popleft())",
+  "lecture": [
+    {
+      "title": "Разбор примера",
+      "text": "Очередь работает по принципу FIFO. collections.deque позволяет эффективно добавлять справа и удалять слева.\n\nСначала прочитай программу сверху вниз. Предскажи результат, затем сравни его с фактическим выводом. При решении практики учитывай контракт функции и граничные случаи.",
+      "code": "from collections import deque\nq=deque([1,2]); q.append(3)\nprint(q.popleft())",
+      "note": "Ожидаемый вывод:\n1"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "predict",
+      "code": "from collections import deque\nq=deque([1,2]); q.append(3)\nprint(q.popleft())",
+      "answer": "1",
+      "explain": "Вывод программы:\n1"
+    },
+    {
+      "type": "code",
+      "prompt": "Верни список с первым элементом, перенесённым в конец; пустой оставь пустым.",
+      "starter": "def rotate_left(items):\n    pass",
+      "tests": [
+        "assert rotate_left([1,2,3])==[2,3,1]",
+        "assert rotate_left([])==[]"
+      ],
+      "hint": "Проверь обычный случай и границы входных данных."
+    }
+  ]
+}

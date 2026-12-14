@@ -1,4 +1,4 @@
-const CACHE='pylearn-v7';
+const CACHE='pylearn-v8';
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(['/','/index.html','/manifest.webmanifest','/icons/icon.svg','/icons/learning.svg','/content/index.json',...['pyodide.mjs','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'].map(x=>'/pyodide/'+x)]);

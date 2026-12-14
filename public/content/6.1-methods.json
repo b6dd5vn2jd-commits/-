@@ -1,0 +1,33 @@
+{
+  "id": "6.1-methods",
+  "module": "6.1",
+  "title": "Методы строк",
+  "theory": "lower, upper, strip и replace возвращают новые строки. Исходная строка не меняется.",
+  "example": "s=' Ab '\nprint(s.strip().lower())",
+  "lecture": [
+    {
+      "title": "Разбор примера",
+      "text": "lower, upper, strip и replace возвращают новые строки. Исходная строка не меняется.\n\nСначала прочитай программу сверху вниз. Предскажи результат, затем сравни его с фактическим выводом. При решении практики учитывай контракт функции и граничные случаи.",
+      "code": "s=' Ab '\nprint(s.strip().lower())",
+      "note": "Ожидаемый вывод:\nab"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "predict",
+      "code": "s=' Ab '\nprint(s.strip().lower())",
+      "answer": "ab",
+      "explain": "Вывод программы:\nab"
+    },
+    {
+      "type": "code",
+      "prompt": "Удали пробелы по краям и переведи строку в нижний регистр.",
+      "starter": "def clean(s):\n    pass",
+      "tests": [
+        "assert clean(' HI ')=='hi'",
+        "assert clean('')==''"
+      ],
+      "hint": "Проверь обычный случай и границы входных данных."
+    }
+  ]
+}

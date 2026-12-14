@@ -1,0 +1,32 @@
+{
+  "id": "9.1-inherit",
+  "module": "9.1",
+  "title": "Наследование",
+  "theory": "Подкласс наследует методы базового класса и может переопределять их. super() делегирует вызов следующему классу в порядке разрешения методов.",
+  "example": "class A:\n    def f(self): return 1\nclass B(A):\n    def f(self): return super().f()+2\nprint(B().f())",
+  "lecture": [
+    {
+      "title": "Разбор примера",
+      "text": "Подкласс наследует методы базового класса и может переопределять их. super() делегирует вызов следующему классу в порядке разрешения методов.\n\nСначала прочитай программу сверху вниз. Предскажи результат, затем сравни его с фактическим выводом. При решении практики учитывай контракт функции и граничные случаи.",
+      "code": "class A:\n    def f(self): return 1\nclass B(A):\n    def f(self): return super().f()+2\nprint(B().f())",
+      "note": "Ожидаемый вывод:\n3"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "predict",
+      "code": "class A:\n    def f(self): return 1\nclass B(A):\n    def f(self): return super().f()+2\nprint(B().f())",
+      "answer": "3",
+      "explain": "Вывод программы:\n3"
+    },
+    {
+      "type": "code",
+      "prompt": "Вызови метод describe() переданного объекта и верни результат.",
+      "starter": "def describe(obj):\n    pass",
+      "tests": [
+        "assert describe(type('A',(),{'describe':lambda self:'ok'})())=='ok'"
+      ],
+      "hint": "Проверь обычный случай и границы входных данных."
+    }
+  ]
+}

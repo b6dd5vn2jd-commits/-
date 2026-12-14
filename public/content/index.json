@@ -137,6 +137,288 @@
           ]
         }
       ]
+    },
+    {
+      "id": "5",
+      "title": "Уровень 5 · Основы и управление потоком",
+      "modules": [
+        {
+          "id": "5.1",
+          "title": "Основы и управление потоком",
+          "lessons": [
+            {
+              "id": "5.1-bool",
+              "title": "Логические значения",
+              "file": "5.1-bool.json"
+            },
+            {
+              "id": "5.1-elif",
+              "title": "Множественное ветвление",
+              "file": "5.1-elif.json"
+            },
+            {
+              "id": "5.1-range",
+              "title": "Диапазоны и шаг",
+              "file": "5.1-range.json"
+            },
+            {
+              "id": "5.1-break",
+              "title": "break и continue",
+              "file": "5.1-break.json"
+            },
+            {
+              "id": "5.1-nested",
+              "title": "Вложенные циклы",
+              "file": "5.1-nested.json"
+            },
+            {
+              "id": "5.1-enumerate",
+              "title": "Индексы и enumerate",
+              "file": "5.1-enumerate.json"
+            },
+            {
+              "id": "5.1-zip",
+              "title": "Параллельный обход zip",
+              "file": "5.1-zip.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Уровень 6 · Строки и коллекции",
+      "modules": [
+        {
+          "id": "6.1",
+          "title": "Строки и коллекции",
+          "lessons": [
+            {
+              "id": "6.1-split",
+              "title": "Разбиение и соединение строк",
+              "file": "6.1-split.json"
+            },
+            {
+              "id": "6.1-format",
+              "title": "Форматирование строк",
+              "file": "6.1-format.json"
+            },
+            {
+              "id": "6.1-methods",
+              "title": "Методы строк",
+              "file": "6.1-methods.json"
+            },
+            {
+              "id": "6.1-slice",
+              "title": "Срезы последовательностей",
+              "file": "6.1-slice.json"
+            },
+            {
+              "id": "6.1-sort",
+              "title": "Сортировка и ключи",
+              "file": "6.1-sort.json"
+            },
+            {
+              "id": "6.1-dictitems",
+              "title": "Обход словарей",
+              "file": "6.1-dictitems.json"
+            },
+            {
+              "id": "6.1-dedup",
+              "title": "Уникальность с сохранением порядка",
+              "file": "6.1-dedup.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Уровень 7 · Функции и архитектура",
+      "modules": [
+        {
+          "id": "7.1",
+          "title": "Функции и архитектура",
+          "lessons": [
+            {
+              "id": "7.1-defaults",
+              "title": "Аргументы по умолчанию",
+              "file": "7.1-defaults.json"
+            },
+            {
+              "id": "7.1-keywords",
+              "title": "Именованные аргументы",
+              "file": "7.1-keywords.json"
+            },
+            {
+              "id": "7.1-args",
+              "title": "Переменное число аргументов",
+              "file": "7.1-args.json"
+            },
+            {
+              "id": "7.1-scope",
+              "title": "Области видимости",
+              "file": "7.1-scope.json"
+            },
+            {
+              "id": "7.1-lambda",
+              "title": "Функции lambda",
+              "file": "7.1-lambda.json"
+            },
+            {
+              "id": "7.1-recursion",
+              "title": "Рекурсия",
+              "file": "7.1-recursion.json"
+            },
+            {
+              "id": "7.1-pure",
+              "title": "Чистые функции",
+              "file": "7.1-pure.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Уровень 8 · Файлы, ошибки и тестирование",
+      "modules": [
+        {
+          "id": "8.1",
+          "title": "Файлы, ошибки и тестирование",
+          "lessons": [
+            {
+              "id": "8.1-finally",
+              "title": "finally и очистка ресурсов",
+              "file": "8.1-finally.json"
+            },
+            {
+              "id": "8.1-raise",
+              "title": "Собственные исключения",
+              "file": "8.1-raise.json"
+            },
+            {
+              "id": "8.1-json",
+              "title": "JSON и сериализация",
+              "file": "8.1-json.json"
+            },
+            {
+              "id": "8.1-csv",
+              "title": "Табличные данные CSV",
+              "file": "8.1-csv.json"
+            },
+            {
+              "id": "8.1-files",
+              "title": "Файлы и контекстный менеджер",
+              "file": "8.1-files.json"
+            },
+            {
+              "id": "8.1-assert",
+              "title": "Проверки assert",
+              "file": "8.1-assert.json"
+            },
+            {
+              "id": "8.1-edge",
+              "title": "Граничные случаи",
+              "file": "8.1-edge.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "title": "Уровень 9 · Объектная модель Python",
+      "modules": [
+        {
+          "id": "9.1",
+          "title": "Объектная модель Python",
+          "lessons": [
+            {
+              "id": "9.1-class",
+              "title": "Классы и экземпляры",
+              "file": "9.1-class.json"
+            },
+            {
+              "id": "9.1-methods",
+              "title": "Методы экземпляра",
+              "file": "9.1-methods.json"
+            },
+            {
+              "id": "9.1-inherit",
+              "title": "Наследование",
+              "file": "9.1-inherit.json"
+            },
+            {
+              "id": "9.1-property",
+              "title": "Свойства property",
+              "file": "9.1-property.json"
+            },
+            {
+              "id": "9.1-dataclass",
+              "title": "Dataclass",
+              "file": "9.1-dataclass.json"
+            },
+            {
+              "id": "9.1-dunder",
+              "title": "Специальные методы",
+              "file": "9.1-dunder.json"
+            },
+            {
+              "id": "9.1-composition",
+              "title": "Композиция объектов",
+              "file": "9.1-composition.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Уровень 10 · Алгоритмы и продвинутые инструменты",
+      "modules": [
+        {
+          "id": "10.1",
+          "title": "Алгоритмы и продвинутые инструменты",
+          "lessons": [
+            {
+              "id": "10.1-iter",
+              "title": "Итераторы",
+              "file": "10.1-iter.json"
+            },
+            {
+              "id": "10.1-generator",
+              "title": "Генераторы",
+              "file": "10.1-generator.json"
+            },
+            {
+              "id": "10.1-decorator",
+              "title": "Декораторы",
+              "file": "10.1-decorator.json"
+            },
+            {
+              "id": "10.1-complexity",
+              "title": "Сложность алгоритмов",
+              "file": "10.1-complexity.json"
+            },
+            {
+              "id": "10.1-stack",
+              "title": "Стек",
+              "file": "10.1-stack.json"
+            },
+            {
+              "id": "10.1-queue",
+              "title": "Очередь",
+              "file": "10.1-queue.json"
+            },
+            {
+              "id": "10.1-project",
+              "title": "Проект: анализ текста",
+              "file": "10.1-project.json"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
