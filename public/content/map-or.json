@@ -1,0 +1,123 @@
+{
+  "id": "map-or",
+  "module": "logic",
+  "title": "Хотя бы одно условие",
+  "revision": 3,
+  "recap": "Вспомни условие if, ветку else и логические значения True/False.",
+  "goal": "Хотя бы одно условие",
+  "theory": "or соединяет два условия: достаточно, чтобы хотя бы одно было истинным. Если оба условия ложны, итог False.",
+  "example": "is_student = False\nis_teacher = True\nif is_student or is_teacher:\n    print('Доступ')\nelse:\n    print('Закрыто')",
+  "exampleOutput": "Доступ\n",
+  "exampleStdin": [],
+  "lecture": [
+    {
+      "title": "Как это работает",
+      "text": "or соединяет два условия: достаточно, чтобы хотя бы одно было истинным. Если оба условия ложны, итог False."
+    },
+    {
+      "title": "Типичная ошибка",
+      "text": "Проверяй порядок веток, отступы и точный смысл логического оператора. При изменении условия сначала предскажи итог."
+    }
+  ],
+  "summary": "Повтори правило: or соединяет два условия: достаточно, чтобы хотя бы одно было истинным. Если оба условия ложны, итог False.",
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Когда условие с or истинно?",
+      "options": [
+        "Когда истинно хотя бы одно",
+        "Только когда оба истинны",
+        "Никогда"
+      ],
+      "answer": 0,
+      "explain": "or соединяет два условия: достаточно, чтобы хотя бы одно было истинным. Если оба условия ложны, итог False."
+    },
+    {
+      "type": "predict",
+      "prompt": "Предскажи вывод программы.",
+      "code": "is_student = False\nis_teacher = True\nif is_student or is_teacher:\n    print('Доступ')\nelse:\n    print('Закрыто')",
+      "stdin": [],
+      "answer": "Доступ\n",
+      "explain": "or соединяет два условия: достаточно, чтобы хотя бы одно было истинным. Если оба условия ложны, итог False."
+    },
+    {
+      "type": "quiz",
+      "question": "Какое утверждение верно для этого примера?",
+      "options": [
+        "Код выполняется сверху вниз, и сначала проверяется условие.",
+        "Python игнорирует отступы.",
+        "Каждый if всегда выводит текст."
+      ],
+      "answer": 0,
+      "explain": "Условия управляют выбором ветки; отступы определяют её команды."
+    },
+    {
+      "type": "predict",
+      "prompt": "Предскажи вывод после изменения данных.",
+      "code": "is_student = False\nis_teacher = False\nif is_student or is_teacher:\n    print('Доступ')\nelse:\n    print('Закрыто')",
+      "stdin": [],
+      "answer": "Закрыто\n",
+      "explain": "Изменились исходные данные — проверь условия заново."
+    },
+    {
+      "type": "fill",
+      "prompt": "Восстанови пропуск так, чтобы программа вывела \"Закрыто\".",
+      "code": "is_student = False\nis_teacher = False\nif is_student ___ is_teacher:\n    print('Доступ')\nelse:\n    print('Закрыто')",
+      "stdin": [],
+      "answers": [
+        "or"
+      ],
+      "expectedOutput": "Закрыто\n",
+      "explain": "Подставь or и проверь, что выбрана нужная ветка."
+    },
+    {
+      "type": "find-error",
+      "prompt": "Исправь ошибку в программе. Требуемый вывод: \"Закрыто\".",
+      "broken_code": "is_student = False\nis_teacher = False\nif is_student or is_teacher:\n    print('Закрыто')\nelse:\n    print('Доступ')",
+      "solution": "is_student = False\nis_teacher = False\nif is_student or is_teacher:\n    print('Доступ')\nelse:\n    print('Закрыто')",
+      "expected_output": "Закрыто\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "Закрыто\n"
+        }
+      ],
+      "hints": [
+        "Сначала проверь условие и результат, который должен быть напечатан.",
+        "Сравни программу с разобранным примером.",
+        "Проверь оператор or и порядок веток."
+      ]
+    },
+    {
+      "type": "script",
+      "prompt": "Измени пример так, чтобы программа вывела \"Закрыто\".",
+      "starter": "is_student = False\nis_teacher = True\nif is_student or is_teacher:\n    print('Доступ')\nelse:\n    print('Закрыто')",
+      "solution": "is_student = False\nis_teacher = False\nif is_student or is_teacher:\n    print('Доступ')\nelse:\n    print('Закрыто')",
+      "transfer": true,
+      "requires_construct": [
+        "node:Or"
+      ],
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "Закрыто\n"
+        },
+        {
+          "ast": [
+            "node:Or"
+          ]
+        },
+        {
+          "ast": [
+            "call:print"
+          ]
+        }
+      ],
+      "hints": [
+        "Начни с примера из теории.",
+        "Измени исходные данные и проследи ветки.",
+        "Используй правило or; результат должен совпасть точно."
+      ]
+    }
+  ]
+}

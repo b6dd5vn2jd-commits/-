@@ -1,0 +1,123 @@
+{
+  "id": "map-not",
+  "module": "logic",
+  "title": "Отрицание условия",
+  "revision": 3,
+  "recap": "Вспомни условие if, ветку else и логические значения True/False.",
+  "goal": "Отрицание условия",
+  "theory": "not меняет логическое значение на противоположное: not True даёт False, а not False даёт True. Так удобно проверять отсутствие признака.",
+  "example": "locked = False\nif not locked:\n    print('Открыто')\nelse:\n    print('Закрыто')",
+  "exampleOutput": "Открыто\n",
+  "exampleStdin": [],
+  "lecture": [
+    {
+      "title": "Как это работает",
+      "text": "not меняет логическое значение на противоположное: not True даёт False, а not False даёт True. Так удобно проверять отсутствие признака."
+    },
+    {
+      "title": "Типичная ошибка",
+      "text": "Проверяй порядок веток, отступы и точный смысл логического оператора. При изменении условия сначала предскажи итог."
+    }
+  ],
+  "summary": "Повтори правило: not меняет логическое значение на противоположное: not True даёт False, а not False даёт True. Так удобно проверять отсутствие признака.",
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что делает not?",
+      "options": [
+        "Меняет True и False местами",
+        "Умножает числа",
+        "Добавляет ветку elif"
+      ],
+      "answer": 0,
+      "explain": "not меняет логическое значение на противоположное: not True даёт False, а not False даёт True. Так удобно проверять отсутствие признака."
+    },
+    {
+      "type": "predict",
+      "prompt": "Предскажи вывод программы.",
+      "code": "locked = False\nif not locked:\n    print('Открыто')\nelse:\n    print('Закрыто')",
+      "stdin": [],
+      "answer": "Открыто\n",
+      "explain": "not меняет логическое значение на противоположное: not True даёт False, а not False даёт True. Так удобно проверять отсутствие признака."
+    },
+    {
+      "type": "quiz",
+      "question": "Какое утверждение верно для этого примера?",
+      "options": [
+        "Код выполняется сверху вниз, и сначала проверяется условие.",
+        "Python игнорирует отступы.",
+        "Каждый if всегда выводит текст."
+      ],
+      "answer": 0,
+      "explain": "Условия управляют выбором ветки; отступы определяют её команды."
+    },
+    {
+      "type": "predict",
+      "prompt": "Предскажи вывод после изменения данных.",
+      "code": "locked = True\nif not locked:\n    print('Открыто')\nelse:\n    print('Закрыто')",
+      "stdin": [],
+      "answer": "Закрыто\n",
+      "explain": "Изменились исходные данные — проверь условия заново."
+    },
+    {
+      "type": "fill",
+      "prompt": "Восстанови пропуск так, чтобы программа вывела \"Закрыто\".",
+      "code": "locked = True\nif ___ locked:\n    print('Открыто')\nelse:\n    print('Закрыто')",
+      "stdin": [],
+      "answers": [
+        "not"
+      ],
+      "expectedOutput": "Закрыто\n",
+      "explain": "Подставь not и проверь, что выбрана нужная ветка."
+    },
+    {
+      "type": "find-error",
+      "prompt": "Исправь ошибку в программе. Требуемый вывод: \"Закрыто\".",
+      "broken_code": "locked = True\nif locked:\n    print('Открыто')\nelse:\n    print('Закрыто')",
+      "solution": "locked = True\nif not locked:\n    print('Открыто')\nelse:\n    print('Закрыто')",
+      "expected_output": "Закрыто\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "Закрыто\n"
+        }
+      ],
+      "hints": [
+        "Сначала проверь условие и результат, который должен быть напечатан.",
+        "Сравни программу с разобранным примером.",
+        "Проверь оператор not и порядок веток."
+      ]
+    },
+    {
+      "type": "script",
+      "prompt": "Измени пример так, чтобы программа вывела \"Закрыто\".",
+      "starter": "locked = False\nif not locked:\n    print('Открыто')\nelse:\n    print('Закрыто')",
+      "solution": "locked = True\nif not locked:\n    print('Открыто')\nelse:\n    print('Закрыто')",
+      "transfer": true,
+      "requires_construct": [
+        "node:Not"
+      ],
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "Закрыто\n"
+        },
+        {
+          "ast": [
+            "node:Not"
+          ]
+        },
+        {
+          "ast": [
+            "call:print"
+          ]
+        }
+      ],
+      "hints": [
+        "Начни с примера из теории.",
+        "Измени исходные данные и проследи ветки.",
+        "Используй правило not; результат должен совпасть точно."
+      ]
+    }
+  ]
+}

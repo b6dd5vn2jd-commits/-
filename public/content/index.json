@@ -307,20 +307,41 @@
               "file": "map-else.json",
               "minutes": 9,
               "revision": 3
+            },
+            {
+              "id": "5.1-elif",
+              "title": "Несколько веток",
+              "file": "5.1-elif.json",
+              "minutes": 9,
+              "revision": 3
+            },
+            {
+              "id": "map-and",
+              "title": "Оба условия",
+              "file": "map-and.json",
+              "minutes": 9,
+              "revision": 3
+            },
+            {
+              "id": "map-or",
+              "title": "Хотя бы одно условие",
+              "file": "map-or.json",
+              "minutes": 9,
+              "revision": 3
+            },
+            {
+              "id": "map-not",
+              "title": "Отрицание условия",
+              "file": "map-not.json",
+              "minutes": 9,
+              "revision": 3
             }
           ]
         },
         {
           "id": "basics",
           "title": "Первые программы",
-          "lessons": [
-            {
-              "id": "5.1-elif",
-              "title": "Множественное ветвление",
-              "file": "5.1-elif.json",
-              "minutes": 71
-            }
-          ]
+          "lessons": []
         },
         {
           "id": "flow",
