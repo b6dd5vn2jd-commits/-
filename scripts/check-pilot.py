@@ -24,6 +24,10 @@ for p in sorted(root.glob('*.json')):
     assert execute(l['example'],l.get('exampleStdin',[]))[0]==l['exampleOutput'],p
     counts['examples']+=1
     for t in l['tasks']:
+        if t['type'] in ('script','find-error') and 'requires_construct' in t:
+            rules=t['requires_construct']
+            assert isinstance(rules,list) and rules and all(isinstance(x,str) for x in rules),p
+            assert not missing_rules(t['solution'],rules),(p,rules)
         if t['type']=='predict':
             assert execute(t['code'],t.get('stdin',[]))[0]==t['answer'],p
             counts['predict']+=1
