@@ -95,15 +95,18 @@
       "expectedOutput": "Место 12\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: 'Место 12\\n'.",
-      "code": "print('Место ' + int(12))",
-      "answers": [
-        "print('Место ' + str(12))"
-      ],
       "explain": "Исправь 'int' на 'str'.",
-      "stdin": [],
-      "expectedOutput": "Место 12\n"
+      "broken_code": "print('Место ' + int(12))",
+      "solution": "print('Место ' + str(12))",
+      "expected_output": "Место 12\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "Место 12\n"
+        }
+      ]
     }
   ]
 }

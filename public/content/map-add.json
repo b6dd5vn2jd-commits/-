@@ -95,15 +95,18 @@
       "expectedOutput": "13\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: '13\\n'.",
-      "code": "print(19 + 6)",
-      "answers": [
-        "print(19 - 6)"
-      ],
       "explain": "Исправь '+' на '-'.",
-      "stdin": [],
-      "expectedOutput": "13\n"
+      "broken_code": "print(19 + 6)",
+      "solution": "print(19 - 6)",
+      "expected_output": "13\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "13\n"
+        }
+      ]
     }
   ]
 }

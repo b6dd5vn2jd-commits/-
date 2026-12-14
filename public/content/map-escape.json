@@ -95,15 +95,18 @@
       "expectedOutput": "Утро\nВечер\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: 'Утро\\nВечер\\n'.",
-      "code": "print('Утро\\\\nВечер')",
-      "answers": [
-        "print('Утро\\nВечер')"
-      ],
       "explain": "Исправь '\\\\\\\\n' на '\\\\n'.",
-      "stdin": [],
-      "expectedOutput": "Утро\nВечер\n"
+      "broken_code": "print('Утро\\\\nВечер')",
+      "solution": "print('Утро\\nВечер')",
+      "expected_output": "Утро\nВечер\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "Утро\nВечер\n"
+        }
+      ]
     }
   ]
 }

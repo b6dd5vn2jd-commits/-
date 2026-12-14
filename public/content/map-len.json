@@ -95,15 +95,18 @@
       "expectedOutput": "4\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: '4\\n'.",
-      "code": "print(length('Маяк'))",
-      "answers": [
-        "print(len('Маяк'))"
-      ],
       "explain": "Исправь 'length' на 'len'.",
-      "stdin": [],
-      "expectedOutput": "4\n"
+      "broken_code": "print(length('Маяк'))",
+      "solution": "print(len('Маяк'))",
+      "expected_output": "4\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "4\n"
+        }
+      ]
     }
   ]
 }

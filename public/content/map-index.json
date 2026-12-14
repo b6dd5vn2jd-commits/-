@@ -95,15 +95,18 @@
       "expectedOutput": "у\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: 'у\\n'.",
-      "code": "print('Луна'[0])",
-      "answers": [
-        "print('Луна'[1])"
-      ],
       "explain": "Исправь '[0]' на '[1]'.",
-      "stdin": [],
-      "expectedOutput": "у\n"
+      "broken_code": "print('Луна'[0])",
+      "solution": "print('Луна'[1])",
+      "expected_output": "у\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "у\n"
+        }
+      ]
     }
   ]
 }

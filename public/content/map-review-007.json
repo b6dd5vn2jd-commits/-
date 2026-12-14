@@ -118,17 +118,20 @@
       "expectedOutput": "5\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: '5\\n'. Ввод: 'кот'.",
-      "code": "word = input()\nprint(length(word) + 2)",
-      "answers": [
-        "word = input()\nprint(len(word) + 2)"
-      ],
       "explain": "Исправь 'length' на 'len'.",
-      "stdin": [
-        "кот"
-      ],
-      "expectedOutput": "5\n"
+      "broken_code": "word = input()\nprint(length(word) + 2)",
+      "solution": "word = input()\nprint(len(word) + 2)",
+      "expected_output": "5\n",
+      "tests": [
+        {
+          "stdin": [
+            "кот"
+          ],
+          "stdout": "5\n"
+        }
+      ]
     }
   ]
 }

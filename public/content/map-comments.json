@@ -95,15 +95,18 @@
       "expectedOutput": "Пуск\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: 'Пуск\\n'.",
-      "code": " Пояснение\nprint('Пуск')",
-      "answers": [
-        "# Пояснение\nprint('Пуск')"
-      ],
       "explain": "Исправь '' на '#'.",
-      "stdin": [],
-      "expectedOutput": "Пуск\n"
+      "broken_code": " Пояснение\nprint('Пуск')",
+      "solution": "# Пояснение\nprint('Пуск')",
+      "expected_output": "Пуск\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "Пуск\n"
+        }
+      ]
     }
   ]
 }

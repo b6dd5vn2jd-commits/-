@@ -116,17 +116,20 @@
       "expectedOutput": "14\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: '14\\n'. Ввод: '7'.",
-      "code": "n = str(input())\nprint(n * 2)",
-      "answers": [
-        "n = int(input())\nprint(n * 2)"
-      ],
       "explain": "Исправь 'str' на 'int'.",
-      "stdin": [
-        "7"
-      ],
-      "expectedOutput": "14\n"
+      "broken_code": "n = str(input())\nprint(n * 2)",
+      "solution": "n = int(input())\nprint(n * 2)",
+      "expected_output": "14\n",
+      "tests": [
+        {
+          "stdin": [
+            "7"
+          ],
+          "stdout": "14\n"
+        }
+      ]
     }
   ]
 }

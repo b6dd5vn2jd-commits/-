@@ -95,15 +95,18 @@
       "expectedOutput": "Север\nЮг\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: 'Север\\nЮг\\n'.",
-      "code": "print('Север\nЮг''')",
-      "answers": [
-        "print('''Север\nЮг''')"
-      ],
       "explain": "Исправь \"'\" на \"'''\".",
-      "stdin": [],
-      "expectedOutput": "Север\nЮг\n"
+      "broken_code": "print('Север\nЮг''')",
+      "solution": "print('''Север\nЮг''')",
+      "expected_output": "Север\nЮг\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "Север\nЮг\n"
+        }
+      ]
     }
   ]
 }

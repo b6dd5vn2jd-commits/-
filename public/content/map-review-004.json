@@ -98,15 +98,18 @@
       "expectedOutput": "7\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: '7\\n'.",
-      "code": "counts = 7\nprint(count)",
-      "answers": [
-        "count = 7\nprint(count)"
-      ],
       "explain": "Исправь 'counts' на 'count'.",
-      "stdin": [],
-      "expectedOutput": "7\n"
+      "broken_code": "counts = 7\nprint(count)",
+      "solution": "count = 7\nprint(count)",
+      "expected_output": "7\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "7\n"
+        }
+      ]
     }
   ]
 }

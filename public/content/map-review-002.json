@@ -95,15 +95,18 @@
       "expectedOutput": "Дом/Школа\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: 'Дом/Школа\\n'.",
-      "code": "print('Дом', 'Школа', sepp='/')",
-      "answers": [
-        "print('Дом', 'Школа', sep='/')"
-      ],
       "explain": "Исправь 'sepp' на 'sep'.",
-      "stdin": [],
-      "expectedOutput": "Дом/Школа\n"
+      "broken_code": "print('Дом', 'Школа', sepp='/')",
+      "solution": "print('Дом', 'Школа', sep='/')",
+      "expected_output": "Дом/Школа\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "Дом/Школа\n"
+        }
+      ]
     }
   ]
 }

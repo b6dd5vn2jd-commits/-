@@ -116,17 +116,20 @@
       "expectedOutput": "15\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: '15\\n'. Ввод: '5'.",
-      "code": "n = str(input())\nprint(n + 10)",
-      "answers": [
-        "n = int(input())\nprint(n + 10)"
-      ],
       "explain": "Исправь 'str' на 'int'.",
-      "stdin": [
-        "5"
-      ],
-      "expectedOutput": "15\n"
+      "broken_code": "n = str(input())\nprint(n + 10)",
+      "solution": "n = int(input())\nprint(n + 10)",
+      "expected_output": "15\n",
+      "tests": [
+        {
+          "stdin": [
+            "5"
+          ],
+          "stdout": "15\n"
+        }
+      ]
     }
   ]
 }

@@ -95,15 +95,18 @@
       "expectedOutput": "А:Б\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: 'А:Б\\n'.",
-      "code": "print('А', 'Б', sepp=':')",
-      "answers": [
-        "print('А', 'Б', sep=':')"
-      ],
       "explain": "Исправь 'sepp' на 'sep'.",
-      "stdin": [],
-      "expectedOutput": "А:Б\n"
+      "broken_code": "print('А', 'Б', sepp=':')",
+      "solution": "print('А', 'Б', sep=':')",
+      "expected_output": "А:Б\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "А:Б\n"
+        }
+      ]
     }
   ]
 }

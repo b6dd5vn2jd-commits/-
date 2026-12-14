@@ -95,15 +95,18 @@
       "expectedOutput": "Добрый день\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: 'Добрый день\\n'.",
-      "code": "print('Добрый' , ' ' + 'день')",
-      "answers": [
-        "print('Добрый' + ' ' + 'день')"
-      ],
       "explain": "Исправь ',' на '+'.",
-      "stdin": [],
-      "expectedOutput": "Добрый день\n"
+      "broken_code": "print('Добрый' , ' ' + 'день')",
+      "solution": "print('Добрый' + ' ' + 'день')",
+      "expected_output": "Добрый день\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "Добрый день\n"
+        }
+      ]
     }
   ]
 }

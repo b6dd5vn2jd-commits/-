@@ -95,15 +95,18 @@
       "expectedOutput": "Баллы: 9\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: 'Баллы: 9\\n'.",
-      "code": "print('Баллы: ' + int(9))",
-      "answers": [
-        "print('Баллы: ' + str(9))"
-      ],
       "explain": "Исправь 'int' на 'str'.",
-      "stdin": [],
-      "expectedOutput": "Баллы: 9\n"
+      "broken_code": "print('Баллы: ' + int(9))",
+      "solution": "print('Баллы: ' + str(9))",
+      "expected_output": "Баллы: 9\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "Баллы: 9\n"
+        }
+      ]
     }
   ]
 }

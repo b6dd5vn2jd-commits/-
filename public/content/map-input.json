@@ -118,17 +118,20 @@
       "expectedOutput": "Привет, Анна\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: 'Привет, Анна\\n'. Ввод: 'Анна'.",
-      "code": "name = inpt('Имя: ')\nprint('Привет, ' + name)",
-      "answers": [
-        "name = input('Имя: ')\nprint('Привет, ' + name)"
-      ],
       "explain": "Исправь 'inpt' на 'input'.",
-      "stdin": [
-        "Анна"
-      ],
-      "expectedOutput": "Привет, Анна\n"
+      "broken_code": "name = inpt('Имя: ')\nprint('Привет, ' + name)",
+      "solution": "name = input('Имя: ')\nprint('Привет, ' + name)",
+      "expected_output": "Привет, Анна\n",
+      "tests": [
+        {
+          "stdin": [
+            "Анна"
+          ],
+          "stdout": "Привет, Анна\n"
+        }
+      ]
     }
   ]
 }

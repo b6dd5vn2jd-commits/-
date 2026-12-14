@@ -95,15 +95,18 @@
       "expectedOutput": "4.5\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: '4.5\\n'.",
-      "code": "print(4,5)",
-      "answers": [
-        "print(4.5)"
-      ],
       "explain": "Исправь '4,5' на '4.5'.",
-      "stdin": [],
-      "expectedOutput": "4.5\n"
+      "broken_code": "print(4,5)",
+      "solution": "print(4.5)",
+      "expected_output": "4.5\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "4.5\n"
+        }
+      ]
     }
   ]
 }

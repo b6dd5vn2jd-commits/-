@@ -95,15 +95,18 @@
       "expectedOutput": "План\nДом / Парк\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: 'План\\nДом / Парк\\n'.",
-      "code": "print('План')\nprint('Дом', 'Парк', sepp=' / ')",
-      "answers": [
-        "print('План')\nprint('Дом', 'Парк', sep=' / ')"
-      ],
       "explain": "Исправь 'sepp' на 'sep'.",
-      "stdin": [],
-      "expectedOutput": "План\nДом / Парк\n"
+      "broken_code": "print('План')\nprint('Дом', 'Парк', sepp=' / ')",
+      "solution": "print('План')\nprint('Дом', 'Парк', sep=' / ')",
+      "expected_output": "План\nДом / Парк\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "План\nДом / Парк\n"
+        }
+      ]
     }
   ]
 }

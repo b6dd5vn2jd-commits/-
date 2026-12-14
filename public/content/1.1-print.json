@@ -95,15 +95,18 @@
       "expectedOutput": "Старт\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: 'Старт\\n'.",
-      "code": "prnt('Старт')",
-      "answers": [
-        "print('Старт')"
-      ],
       "explain": "Исправь 'prnt' на 'print'.",
-      "stdin": [],
-      "expectedOutput": "Старт\n"
+      "broken_code": "prnt('Старт')",
+      "solution": "print('Старт')",
+      "expected_output": "Старт\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "Старт\n"
+        }
+      ]
     }
   ]
 }

@@ -98,15 +98,18 @@
       "expectedOutput": "18\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: '18\\n'.",
-      "code": "age = 19\nprint(age)",
-      "answers": [
-        "age = 18\nprint(age)"
-      ],
       "explain": "Нужно присвоить 18, а не 19.",
-      "stdin": [],
-      "expectedOutput": "18\n"
+      "broken_code": "age = 19\nprint(age)",
+      "solution": "age = 18\nprint(age)",
+      "expected_output": "18\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "18\n"
+        }
+      ]
     }
   ]
 }

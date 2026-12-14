@@ -95,15 +95,18 @@
       "expectedOutput": "5\n"
     },
     {
-      "type": "fix",
+      "type": "find-error",
       "prompt": "Найди и исправь ошибку. Ожидаемый вывод: '5\\n'.",
-      "code": "print(23 / 4)",
-      "answers": [
-        "print(23 // 4)"
-      ],
       "explain": "Исправь '/' на '//'.",
-      "stdin": [],
-      "expectedOutput": "5\n"
+      "broken_code": "print(23 / 4)",
+      "solution": "print(23 // 4)",
+      "expected_output": "5\n",
+      "tests": [
+        {
+          "stdin": [],
+          "stdout": "5\n"
+        }
+      ]
     }
   ]
 }
