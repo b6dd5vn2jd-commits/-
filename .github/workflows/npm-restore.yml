@@ -22,13 +22,8 @@ jobs:
           npm ls pyodide vite --depth=0
       - name: Run existing tests
         id: tests
-        continue-on-error: true
         run: npm test
       - name: Run existing production build
         id: build
-        if: always() && steps.tests.outcome != 'skipped'
-        continue-on-error: true
+        if: always()
         run: npm run build
-      - name: Preserve failure status
-        if: always() && (steps.tests.outcome == 'failure' || steps.build.outcome == 'failure')
-        run: exit 1
