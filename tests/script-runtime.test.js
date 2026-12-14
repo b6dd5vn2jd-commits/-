@@ -17,7 +17,7 @@ test('script runtime and all executable solutions',{timeout:240000},async()=>{
  const read=f=>JSON.parse(readFileSync(new URL('../public/content/'+f,import.meta.url),'utf8'));
  const failures=[];
  for(const e of getAllLessons(read('index.json'))){const l=enrichAcademyLesson(enrichLesson(read(e.file)));for(const [i,t] of l.tasks.entries()){
- if(!['script','code'].includes(t.type))continue;
- try{assert.equal(typeof t.solution,'string');if(t.type==='script'){assert.equal((await executeScript(runtime,t.solution,t.tests)).ok,true);}else{const globals=runtime.toPy({});try{await runtime.runPythonAsync(t.solution,{globals});for(const c of t.tests)await runtime.runPythonAsync(c,{globals});}finally{globals.destroy();}}}catch(err){failures.push(`${e.id}/${i}: ${err}`);}
+ if(!['script','code','find-error'].includes(t.type))continue;
+ try{assert.equal(typeof t.solution,'string');if(t.type!=='code'){assert.equal((await executeScript(runtime,t.solution,t.tests)).ok,true);}else{const globals=runtime.toPy({});try{await runtime.runPythonAsync(t.solution,{globals});for(const c of t.tests)await runtime.runPythonAsync(c,{globals});}finally{globals.destroy();}}}catch(err){failures.push(`${e.id}/${i}: ${err}`);}
  }}assert.deepEqual(failures,[]);
 });

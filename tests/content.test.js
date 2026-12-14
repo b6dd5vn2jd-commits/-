@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {getAllLessons} from '../src/services/content.js';
-import {checkAnswer} from '../src/services/checker.js';
+import {checkAnswer,validateTask} from '../src/services/checker.js';
 import {practiceRecords,enrichAcademyLesson} from '../src/content/academy-practice.js';
 const root=new URL('../public/content/',import.meta.url),read=f=>JSON.parse(readFileSync(new URL(f,root),'utf8'));
 const index=read('index.json'),lessons=getAllLessons(index);
@@ -19,8 +19,9 @@ test('every lesson is loadable and every task has a valid schema',()=>{
   assert.equal(l.id,entry.id);assert.equal(l.title,entry.title);
   assert.ok(l.theory&&l.example&&l.tasks.length,entry.id);
   for(const t of l.tasks){
-   assert.ok(['quiz','fill','predict','fix','order','code','script'].includes(t.type),entry.id);
-   if(['code','script'].includes(t.type)){assert.equal(typeof t.starter,'string',entry.id);assert.ok(Array.isArray(t.tests)&&t.tests.length,entry.id)}
+   if(t.type==='find-error'||t.hints!==undefined)validateTask(t);
+   assert.ok(['quiz','fill','predict','fix','order','code','script','find-error'].includes(t.type),entry.id);
+   if(['code','script'].includes(t.type)){assert.equal(typeof (t.type==='find-error'?t.broken_code:t.starter),'string',entry.id);assert.ok(Array.isArray(t.tests)&&t.tests.length,entry.id)}
    else{const answer=t.type==='fill'||t.type==='fix'?t.answers[0]:t.answer;assert.ok(checkAnswer(t,answer),entry.id);if(t.type==='quiz')assert.ok(t.answer>=0&&t.answer<t.options.length,entry.id)}
   }
  }
