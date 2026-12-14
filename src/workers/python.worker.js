@@ -1,7 +1,7 @@
 let runtime;
 self.onmessage=async ({data})=>{
  if(data.type==='init'){
-  try{const {loadPyodide}=await import(/* @vite-ignore */ '/pyodide/pyodide.mjs');runtime=await loadPyodide({indexURL:'/pyodide/'});self.postMessage({type:'ready'});}
+  try{const {loadPyodide}=await import(/* @vite-ignore */ new URL('/pyodide/pyodide.mjs', self.location.origin).href);runtime=await loadPyodide({indexURL:'/pyodide/'});self.postMessage({type:'ready'});}
   catch(e){self.postMessage({type:'error',message:String(e)});}
   return;
  }
