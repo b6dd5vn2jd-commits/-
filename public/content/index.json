@@ -12,42 +12,50 @@
             {
               "id": "1.1-print",
               "title": "Вывод на экран",
-              "file": "1.1-print.json"
+              "file": "1.1-print.json",
+              "minutes": 72
             },
             {
               "id": "1.1-variables",
               "title": "Переменные",
-              "file": "1.1-variables.json"
+              "file": "1.1-variables.json",
+              "minutes": 72
             },
             {
               "id": "1.1-numbers",
               "title": "Числа и операции",
-              "file": "1.1-numbers.json"
+              "file": "1.1-numbers.json",
+              "minutes": 71
             },
             {
               "id": "1.1-strings",
               "title": "Строки",
-              "file": "1.1-strings.json"
+              "file": "1.1-strings.json",
+              "minutes": 71
             },
             {
               "id": "1.1-types",
               "title": "Преобразование типов",
-              "file": "1.1-types.json"
+              "file": "1.1-types.json",
+              "minutes": 71
             },
             {
               "id": "1.1-conditions",
               "title": "Условия и сравнения",
-              "file": "1.1-conditions.json"
+              "file": "1.1-conditions.json",
+              "minutes": 71
             },
             {
               "id": "5.1-bool",
               "title": "Логические значения",
-              "file": "5.1-bool.json"
+              "file": "5.1-bool.json",
+              "minutes": 71
             },
             {
               "id": "5.1-elif",
               "title": "Множественное ветвление",
-              "file": "5.1-elif.json"
+              "file": "5.1-elif.json",
+              "minutes": 71
             }
           ]
         },
@@ -58,27 +66,32 @@
             {
               "id": "1.1-loops",
               "title": "Цикл for",
-              "file": "1.1-loops.json"
+              "file": "1.1-loops.json",
+              "minutes": 71
             },
             {
               "id": "5.1-range",
               "title": "Диапазоны и шаг",
-              "file": "5.1-range.json"
+              "file": "5.1-range.json",
+              "minutes": 71
             },
             {
               "id": "3.1-while",
               "title": "Цикл while",
-              "file": "3.1-while.json"
+              "file": "3.1-while.json",
+              "minutes": 71
             },
             {
               "id": "5.1-break",
               "title": "break и continue",
-              "file": "5.1-break.json"
+              "file": "5.1-break.json",
+              "minutes": 71
             },
             {
               "id": "5.1-nested",
               "title": "Вложенные циклы",
-              "file": "5.1-nested.json"
+              "file": "5.1-nested.json",
+              "minutes": 71
             }
           ]
         },
@@ -89,90 +102,107 @@
             {
               "id": "1.1-lists",
               "title": "Списки",
-              "file": "1.1-lists.json"
+              "file": "1.1-lists.json",
+              "minutes": 71
             },
             {
               "id": "3.1-tuples",
               "title": "Кортежи",
-              "file": "3.1-tuples.json"
+              "file": "3.1-tuples.json",
+              "minutes": 71
             },
             {
               "id": "3.1-dict",
               "title": "Словари",
-              "file": "3.1-dict.json"
+              "file": "3.1-dict.json",
+              "minutes": 71
             },
             {
               "id": "3.1-sets",
               "title": "Множества",
-              "file": "3.1-sets.json"
+              "file": "3.1-sets.json",
+              "minutes": 71
             },
             {
               "id": "5.1-enumerate",
               "title": "Индексы и enumerate",
-              "file": "5.1-enumerate.json"
+              "file": "5.1-enumerate.json",
+              "minutes": 71
             },
             {
               "id": "5.1-zip",
               "title": "Параллельный обход zip",
-              "file": "5.1-zip.json"
+              "file": "5.1-zip.json",
+              "minutes": 71
             },
             {
               "id": "6.1-split",
               "title": "Разбиение и соединение строк",
-              "file": "6.1-split.json"
+              "file": "6.1-split.json",
+              "minutes": 71
             },
             {
               "id": "6.1-format",
               "title": "Форматирование строк",
-              "file": "6.1-format.json"
+              "file": "6.1-format.json",
+              "minutes": 71
             },
             {
               "id": "6.1-methods",
               "title": "Методы строк",
-              "file": "6.1-methods.json"
+              "file": "6.1-methods.json",
+              "minutes": 71
             },
             {
               "id": "6.1-slice",
               "title": "Срезы последовательностей",
-              "file": "6.1-slice.json"
+              "file": "6.1-slice.json",
+              "minutes": 71
             },
             {
               "id": "6.1-sort",
               "title": "Сортировка и ключи",
-              "file": "6.1-sort.json"
+              "file": "6.1-sort.json",
+              "minutes": 71
             },
             {
               "id": "6.1-dictitems",
               "title": "Обход словарей",
-              "file": "6.1-dictitems.json"
+              "file": "6.1-dictitems.json",
+              "minutes": 71
             },
             {
               "id": "6.1-dedup",
               "title": "Уникальность с сохранением порядка",
-              "file": "6.1-dedup.json"
+              "file": "6.1-dedup.json",
+              "minutes": 71
             },
             {
               "id": "3.1-comprehensions",
               "title": "Списковые включения",
-              "file": "3.1-comprehensions.json"
+              "file": "3.1-comprehensions.json",
+              "minutes": 71
             },
             {
               "id": "idiom-unpack",
               "title": "Распаковка и выразительный код",
               "file": "idiom-unpack.json",
-              "source": "Fluent Python, 2-е изд., гл. 2"
+              "source": "Fluent Python, 2-е изд., гл. 2",
+              "minutes": 71
             },
             {
               "id": "idiom-mutable",
               "title": "Ссылки, равенство и мутабельность",
               "file": "idiom-mutable.json",
-              "source": "Fluent Python, 2-е изд., гл. 6"
+              "source": "Fluent Python, 2-е изд., гл. 6",
+              "minutes": 71
             },
             {
               "id": "idiom-unicode",
               "title": "Unicode, str и bytes",
               "file": "idiom-unicode.json",
-              "source": "Fluent Python, 2-е изд., гл. 4"
+              "source": "Fluent Python, 2-е изд., гл. 4",
+              "minutes": 71
             }
           ]
         },
@@ -183,46 +213,55 @@
             {
               "id": "2.1-functions-intro",
               "title": "Функции: первые шаги",
-              "file": "2.1-functions-intro.json"
+              "file": "2.1-functions-intro.json",
+              "minutes": 71
             },
             {
               "id": "7.1-defaults",
               "title": "Аргументы по умолчанию",
-              "file": "7.1-defaults.json"
+              "file": "7.1-defaults.json",
+              "minutes": 71
             },
             {
               "id": "7.1-keywords",
               "title": "Именованные аргументы",
-              "file": "7.1-keywords.json"
+              "file": "7.1-keywords.json",
+              "minutes": 71
             },
             {
               "id": "7.1-args",
               "title": "Переменное число аргументов",
-              "file": "7.1-args.json"
+              "file": "7.1-args.json",
+              "minutes": 71
             },
             {
               "id": "7.1-scope",
               "title": "Области видимости",
-              "file": "7.1-scope.json"
+              "file": "7.1-scope.json",
+              "minutes": 71
             },
             {
               "id": "7.1-lambda",
               "title": "Функции lambda",
-              "file": "7.1-lambda.json"
+              "file": "7.1-lambda.json",
+              "minutes": 71
             },
             {
               "id": "7.1-recursion",
               "title": "Рекурсия",
-              "file": "7.1-recursion.json"
+              "file": "7.1-recursion.json",
+              "minutes": 71
             },
             {
               "id": "4.1-checkpoint",
               "title": "Контрольная: основы",
-              "file": "4.1-checkpoint.json"
+              "file": "4.1-checkpoint.json",
+              "minutes": 71
             }
           ]
         }
-      ]
+      ],
+      "plannedHours": 45
     },
     {
       "id": "2",
@@ -236,55 +275,65 @@
             {
               "id": "9.1-class",
               "title": "Классы и экземпляры",
-              "file": "9.1-class.json"
+              "file": "9.1-class.json",
+              "minutes": 105
             },
             {
               "id": "9.1-methods",
               "title": "Методы экземпляра",
-              "file": "9.1-methods.json"
+              "file": "9.1-methods.json",
+              "minutes": 105
             },
             {
               "id": "9.1-inherit",
               "title": "Наследование",
-              "file": "9.1-inherit.json"
+              "file": "9.1-inherit.json",
+              "minutes": 105
             },
             {
               "id": "9.1-property",
               "title": "Свойства property",
-              "file": "9.1-property.json"
+              "file": "9.1-property.json",
+              "minutes": 105
             },
             {
               "id": "9.1-dataclass",
               "title": "Dataclass",
-              "file": "9.1-dataclass.json"
+              "file": "9.1-dataclass.json",
+              "minutes": 105
             },
             {
               "id": "9.1-dunder",
               "title": "Специальные методы",
-              "file": "9.1-dunder.json"
+              "file": "9.1-dunder.json",
+              "minutes": 105
             },
             {
               "id": "9.1-composition",
               "title": "Композиция объектов",
-              "file": "9.1-composition.json"
+              "file": "9.1-composition.json",
+              "minutes": 105
             },
             {
               "id": "advanced-typing",
               "title": "Аннотации типов",
               "file": "advanced-typing.json",
-              "source": "Fluent Python, 2-е изд., гл. 8, 15"
+              "source": "Fluent Python, 2-е изд., гл. 8, 15",
+              "minutes": 105
             },
             {
               "id": "advanced-protocol",
               "title": "Протоколы и утиная типизация",
               "file": "advanced-protocol.json",
-              "source": "Fluent Python, 2-е изд., гл. 13"
+              "source": "Fluent Python, 2-е изд., гл. 13",
+              "minutes": 105
             },
             {
               "id": "advanced-match",
               "title": "Структурное сопоставление match",
               "file": "advanced-match.json",
-              "source": "Fluent Python, 2-е изд., гл. 2, 3, 5"
+              "source": "Fluent Python, 2-е изд., гл. 2, 3, 5",
+              "minutes": 105
             }
           ]
         },
@@ -295,35 +344,41 @@
             {
               "id": "10.1-iter",
               "title": "Итераторы",
-              "file": "10.1-iter.json"
+              "file": "10.1-iter.json",
+              "minutes": 105
             },
             {
               "id": "10.1-generator",
               "title": "Генераторы",
-              "file": "10.1-generator.json"
+              "file": "10.1-generator.json",
+              "minutes": 105
             },
             {
               "id": "advanced-closures",
               "title": "Замыкания и nonlocal",
               "file": "advanced-closures.json",
-              "source": "Fluent Python, 2-е изд., гл. 9"
+              "source": "Fluent Python, 2-е изд., гл. 9",
+              "minutes": 105
             },
             {
               "id": "10.1-decorator",
               "title": "Декораторы",
-              "file": "10.1-decorator.json"
+              "file": "10.1-decorator.json",
+              "minutes": 105
             },
             {
               "id": "advanced-async",
               "title": "Корутины и async/await",
               "file": "advanced-async.json",
-              "source": "Fluent Python, 2-е изд., гл. 19, 21"
+              "source": "Fluent Python, 2-е изд., гл. 19, 21",
+              "minutes": 105
             },
             {
               "id": "advanced-concurrency",
               "title": "Конкурентность и параллелизм",
               "file": "advanced-concurrency.json",
-              "source": "Fluent Python, 2-е изд., гл. 19–21"
+              "source": "Fluent Python, 2-е изд., гл. 19–21",
+              "minutes": 105
             }
           ]
         },
@@ -334,26 +389,31 @@
             {
               "id": "10.1-complexity",
               "title": "Сложность алгоритмов",
-              "file": "10.1-complexity.json"
+              "file": "10.1-complexity.json",
+              "minutes": 105
             },
             {
               "id": "10.1-stack",
               "title": "Стек",
-              "file": "10.1-stack.json"
+              "file": "10.1-stack.json",
+              "minutes": 105
             },
             {
               "id": "10.1-queue",
               "title": "Очередь",
-              "file": "10.1-queue.json"
+              "file": "10.1-queue.json",
+              "minutes": 105
             },
             {
               "id": "4.1-search",
               "title": "Сложная задача: двоичный поиск",
-              "file": "4.1-search.json"
+              "file": "4.1-search.json",
+              "minutes": 105
             }
           ]
         }
-      ]
+      ],
+      "plannedHours": 35
     },
     {
       "id": "3",
@@ -367,32 +427,38 @@
             {
               "id": "3.1-exceptions",
               "title": "Исключения",
-              "file": "3.1-exceptions.json"
+              "file": "3.1-exceptions.json",
+              "minutes": 93
             },
             {
               "id": "8.1-finally",
               "title": "finally и очистка ресурсов",
-              "file": "8.1-finally.json"
+              "file": "8.1-finally.json",
+              "minutes": 93
             },
             {
               "id": "8.1-raise",
               "title": "Собственные исключения",
-              "file": "8.1-raise.json"
+              "file": "8.1-raise.json",
+              "minutes": 93
             },
             {
               "id": "8.1-json",
               "title": "JSON и сериализация",
-              "file": "8.1-json.json"
+              "file": "8.1-json.json",
+              "minutes": 93
             },
             {
               "id": "8.1-csv",
               "title": "Табличные данные CSV",
-              "file": "8.1-csv.json"
+              "file": "8.1-csv.json",
+              "minutes": 92
             },
             {
               "id": "8.1-files",
               "title": "Файлы и контекстный менеджер",
-              "file": "8.1-files.json"
+              "file": "8.1-files.json",
+              "minutes": 92
             }
           ]
         },
@@ -403,43 +469,687 @@
             {
               "id": "7.1-pure",
               "title": "Чистые функции",
-              "file": "7.1-pure.json"
+              "file": "7.1-pure.json",
+              "minutes": 92
             },
             {
               "id": "8.1-assert",
               "title": "Проверки assert",
-              "file": "8.1-assert.json"
+              "file": "8.1-assert.json",
+              "minutes": 92
             },
             {
               "id": "8.1-edge",
               "title": "Граничные случаи",
-              "file": "8.1-edge.json"
+              "file": "8.1-edge.json",
+              "minutes": 92
             },
             {
               "id": "quality-tdd",
               "title": "TDD: красный, зелёный, рефакторинг",
               "file": "quality-tdd.json",
-              "source": "Паттерны разработки на Python, гл. 5"
+              "source": "Паттерны разработки на Python, гл. 5",
+              "minutes": 92
             },
             {
               "id": "quality-refactor",
               "title": "Рефакторинг и тестируемость",
               "file": "quality-refactor.json",
-              "source": "Паттерны разработки на Python, гл. 3, 5"
+              "source": "Паттерны разработки на Python, гл. 3, 5",
+              "minutes": 92
             },
             {
               "id": "4.1-budget",
               "title": "Проект: анализ расходов",
-              "file": "4.1-budget.json"
+              "file": "4.1-budget.json",
+              "minutes": 92
             },
             {
               "id": "10.1-project",
               "title": "Проект: анализ текста",
-              "file": "10.1-project.json"
+              "file": "10.1-project.json",
+              "minutes": 92
             }
           ]
         }
-      ]
+      ],
+      "plannedHours": 20
+    },
+    {
+      "id": "6",
+      "title": "Инструменты разработчика",
+      "description": "Терминал, Git, чистый код и рабочий процесс.",
+      "modules": [
+        {
+          "id": "tool-environment",
+          "title": "Среда и диагностика",
+          "lessons": [
+            {
+              "id": "tool-traceback",
+              "title": "Чтение traceback",
+              "file": "tool-traceback.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 1",
+              "academy": true,
+              "minutes": 84
+            },
+            {
+              "id": "tool-repro",
+              "title": "Минимальный воспроизводимый пример",
+              "file": "tool-repro.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 1",
+              "academy": true,
+              "minutes": 84
+            },
+            {
+              "id": "tool-paths",
+              "title": "Пути и рабочая директория",
+              "file": "tool-paths.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 2",
+              "academy": true,
+              "minutes": 84
+            },
+            {
+              "id": "tool-cli",
+              "title": "Аргументы командной строки",
+              "file": "tool-cli.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 2",
+              "academy": true,
+              "minutes": 84
+            },
+            {
+              "id": "tool-venv",
+              "title": "Виртуальные окружения",
+              "file": "tool-venv.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 2",
+              "academy": true,
+              "minutes": 84
+            },
+            {
+              "id": "tool-env",
+              "title": "Переменные окружения",
+              "file": "tool-env.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 2",
+              "academy": true,
+              "minutes": 84
+            }
+          ]
+        },
+        {
+          "id": "tool-quality",
+          "title": "Читаемый код",
+          "lessons": [
+            {
+              "id": "tool-format",
+              "title": "PEP 8 и Black",
+              "file": "tool-format.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 3",
+              "academy": true,
+              "minutes": 83
+            },
+            {
+              "id": "tool-naming",
+              "title": "Осмысленные имена",
+              "file": "tool-naming.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 4",
+              "academy": true,
+              "minutes": 83
+            },
+            {
+              "id": "tool-smells",
+              "title": "Дублирование и магические числа",
+              "file": "tool-smells.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 5",
+              "academy": true,
+              "minutes": 83
+            },
+            {
+              "id": "tool-logging",
+              "title": "Логирование вместо случайных print",
+              "file": "tool-logging.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 5",
+              "academy": true,
+              "minutes": 83
+            },
+            {
+              "id": "tool-pythonic",
+              "title": "Pythonic обход коллекций",
+              "file": "tool-pythonic.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 6",
+              "academy": true,
+              "minutes": 83
+            },
+            {
+              "id": "tool-gotchas",
+              "title": "Ловушки изменяемых объектов",
+              "file": "tool-gotchas.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 8",
+              "academy": true,
+              "minutes": 83
+            },
+            {
+              "id": "tool-functions",
+              "title": "Контракт функции",
+              "file": "tool-functions.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 10",
+              "academy": true,
+              "minutes": 83
+            },
+            {
+              "id": "tool-docs",
+              "title": "Docstring и аннотации",
+              "file": "tool-docs.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 11",
+              "academy": true,
+              "minutes": 83
+            }
+          ]
+        },
+        {
+          "id": "tool-workflow",
+          "title": "Git и инженерная практика",
+          "lessons": [
+            {
+              "id": "tool-git",
+              "title": "Git: рабочее дерево и коммиты",
+              "file": "tool-git.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 12",
+              "academy": true,
+              "minutes": 83
+            },
+            {
+              "id": "tool-branches",
+              "title": "Git: ветки и ревью",
+              "file": "tool-branches.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 12",
+              "academy": true,
+              "minutes": 83
+            },
+            {
+              "id": "tool-performance",
+              "title": "Измерение производительности",
+              "file": "tool-performance.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 13",
+              "academy": true,
+              "minutes": 83
+            },
+            {
+              "id": "tool-review",
+              "title": "Ревью и рефакторинг",
+              "file": "tool-review.json",
+              "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 14",
+              "academy": true,
+              "minutes": 83
+            }
+          ]
+        }
+      ],
+      "plannedHours": 25
+    },
+    {
+      "id": "7",
+      "title": "SQL и базы данных",
+      "description": "Запросы к реальному SQLite, схемы и транзакции.",
+      "modules": [
+        {
+          "id": "sql-read",
+          "title": "Запросы и фильтры",
+          "lessons": [
+            {
+              "id": "sql-select",
+              "title": "SELECT и проекция",
+              "file": "sql-select.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            },
+            {
+              "id": "sql-where",
+              "title": "Фильтрация WHERE",
+              "file": "sql-where.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            },
+            {
+              "id": "sql-order",
+              "title": "ORDER BY и LIMIT",
+              "file": "sql-order.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            },
+            {
+              "id": "sql-like",
+              "title": "Поиск LIKE",
+              "file": "sql-like.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            },
+            {
+              "id": "sql-distinct",
+              "title": "DISTINCT",
+              "file": "sql-distinct.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            },
+            {
+              "id": "sql-count",
+              "title": "COUNT и SUM",
+              "file": "sql-count.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            },
+            {
+              "id": "sql-group",
+              "title": "GROUP BY",
+              "file": "sql-group.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            },
+            {
+              "id": "sql-having",
+              "title": "HAVING и фильтрация групп",
+              "file": "sql-having.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            }
+          ]
+        },
+        {
+          "id": "sql-relations",
+          "title": "Связи и подзапросы",
+          "lessons": [
+            {
+              "id": "sql-join",
+              "title": "INNER JOIN",
+              "file": "sql-join.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            },
+            {
+              "id": "sql-left-join",
+              "title": "LEFT JOIN и отсутствующие связи",
+              "file": "sql-left-join.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            },
+            {
+              "id": "sql-null",
+              "title": "NULL и IS NULL",
+              "file": "sql-null.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            },
+            {
+              "id": "sql-subquery",
+              "title": "Подзапросы",
+              "file": "sql-subquery.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            },
+            {
+              "id": "sql-params",
+              "title": "Параметризованные запросы",
+              "file": "sql-params.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            }
+          ]
+        },
+        {
+          "id": "sql-write",
+          "title": "Изменения и целостность",
+          "lessons": [
+            {
+              "id": "sql-insert",
+              "title": "INSERT и идентификаторы",
+              "file": "sql-insert.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            },
+            {
+              "id": "sql-update",
+              "title": "UPDATE и DELETE",
+              "file": "sql-update.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            },
+            {
+              "id": "sql-constraints",
+              "title": "PRIMARY KEY и CHECK",
+              "file": "sql-constraints.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            },
+            {
+              "id": "sql-transactions",
+              "title": "Транзакции и rollback",
+              "file": "sql-transactions.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            },
+            {
+              "id": "sql-indexes",
+              "title": "Индексы и план запроса",
+              "file": "sql-indexes.json",
+              "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+              "academy": true,
+              "minutes": 100
+            }
+          ]
+        }
+      ],
+      "plannedHours": 30
+    },
+    {
+      "id": "8",
+      "title": "Backend и FastAPI",
+      "description": "HTTP, Pydantic, слои, безопасность, тесты и deployment.",
+      "modules": [
+        {
+          "id": "api-foundation",
+          "title": "HTTP и первый API",
+          "lessons": [
+            {
+              "id": "api-http",
+              "title": "HTTP: запрос и ответ",
+              "file": "api-http.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 1",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-rest",
+              "title": "REST и CRUD",
+              "file": "api-rest.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 1",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-setup",
+              "title": "Локальный FastAPI и Uvicorn",
+              "file": "api-setup.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 2",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-route",
+              "title": "Первый маршрут GET",
+              "file": "api-route.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 3",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-path",
+              "title": "Параметры пути",
+              "file": "api-path.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 3",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-query",
+              "title": "Query-параметры",
+              "file": "api-query.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 3",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-body",
+              "title": "JSON и тело POST",
+              "file": "api-body.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 3",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-status",
+              "title": "Статусы HTTP",
+              "file": "api-status.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 3",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-response",
+              "title": "Модель ответа и фильтрация полей",
+              "file": "api-response.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 3",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-openapi",
+              "title": "OpenAPI и Swagger UI",
+              "file": "api-openapi.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 3",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            }
+          ]
+        },
+        {
+          "id": "api-structure",
+          "title": "Модели и слои",
+          "lessons": [
+            {
+              "id": "api-models",
+              "title": "Pydantic и модели данных",
+              "file": "api-models.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 5",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-validation",
+              "title": "Ограничения полей",
+              "file": "api-validation.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 5",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-dependency",
+              "title": "Depends и внедрение зависимостей",
+              "file": "api-dependency.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 6",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-routers",
+              "title": "APIRouter и организация маршрутов",
+              "file": "api-routers.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 8",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-pagination",
+              "title": "Пагинация и лимиты",
+              "file": "api-pagination.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 8",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-sorting",
+              "title": "Фильтрация и сортировка API",
+              "file": "api-sorting.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 8",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-service",
+              "title": "Сервисный слой",
+              "file": "api-service.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 9",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-repository",
+              "title": "Слой данных и Repository",
+              "file": "api-repository.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 10",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-errors",
+              "title": "HTTPException и доменные ошибки",
+              "file": "api-errors.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 8",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            }
+          ]
+        },
+        {
+          "id": "api-production",
+          "title": "Асинхронность и production",
+          "lessons": [
+            {
+              "id": "api-async",
+              "title": "async/await в маршрутах",
+              "file": "api-async.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 4",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-authn",
+              "title": "Аутентификация: кто пользователь",
+              "file": "api-authn.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 11",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-authz",
+              "title": "Авторизация и права доступа",
+              "file": "api-authz.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 11",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-cors",
+              "title": "CORS и middleware",
+              "file": "api-cors.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 11",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-pytest",
+              "title": "Тестирование API через TestClient",
+              "file": "api-pytest.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 12",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-overrides",
+              "title": "Тестовые зависимости и подмены",
+              "file": "api-overrides.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 12",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-logging",
+              "title": "Журналы и наблюдаемость",
+              "file": "api-logging.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 9",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-uploads",
+              "title": "Файлы и ограничения загрузки",
+              "file": "api-uploads.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 15",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-forms",
+              "title": "Формы и шаблоны",
+              "file": "api-forms.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 16",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-deployment",
+              "title": "Развёртывание и production",
+              "file": "api-deployment.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 13",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            },
+            {
+              "id": "api-capstone",
+              "title": "Backend-проект: Book API",
+              "file": "api-capstone.json",
+              "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 8",
+              "academy": true,
+              "local": true,
+              "minutes": 90
+            }
+          ]
+        }
+      ],
+      "plannedHours": 45
     },
     {
       "id": "4",
@@ -454,37 +1164,43 @@
               "id": "arch-domain",
               "title": "Модель предметной области",
               "file": "arch-domain.json",
-              "source": "Паттерны разработки на Python, гл. 1"
+              "source": "Паттерны разработки на Python, гл. 1",
+              "minutes": 134
             },
             {
               "id": "arch-value",
               "title": "Сущности и объекты-значения",
               "file": "arch-value.json",
-              "source": "Паттерны разработки на Python, гл. 1, 7"
+              "source": "Паттерны разработки на Python, гл. 1, 7",
+              "minutes": 134
             },
             {
               "id": "arch-repository",
               "title": "Repository: порт к хранилищу",
               "file": "arch-repository.json",
-              "source": "Паттерны разработки на Python, гл. 2"
+              "source": "Паттерны разработки на Python, гл. 2",
+              "minutes": 134
             },
             {
               "id": "arch-service",
               "title": "Сервисный слой и сценарии",
               "file": "arch-service.json",
-              "source": "Паттерны разработки на Python, гл. 4"
+              "source": "Паттерны разработки на Python, гл. 4",
+              "minutes": 133
             },
             {
               "id": "arch-uow",
               "title": "Unit of Work и транзакции",
               "file": "arch-uow.json",
-              "source": "Паттерны разработки на Python, гл. 6"
+              "source": "Паттерны разработки на Python, гл. 6",
+              "minutes": 133
             },
             {
               "id": "arch-aggregate",
               "title": "Агрегаты и согласованность",
               "file": "arch-aggregate.json",
-              "source": "Паттерны разработки на Python, гл. 7"
+              "source": "Паттерны разработки на Python, гл. 7",
+              "minutes": 133
             }
           ]
         },
@@ -496,23 +1212,323 @@
               "id": "arch-events",
               "title": "События, команды и обработчики",
               "file": "arch-events.json",
-              "source": "Паттерны разработки на Python, гл. 8–10"
+              "source": "Паттерны разработки на Python, гл. 8–10",
+              "minutes": 133
             },
             {
               "id": "arch-cqrs",
               "title": "CQRS и модели чтения",
               "file": "arch-cqrs.json",
-              "source": "Паттерны разработки на Python, гл. 12"
+              "source": "Паттерны разработки на Python, гл. 12",
+              "minutes": 133
             },
             {
               "id": "arch-di",
               "title": "Внедрение зависимостей",
               "file": "arch-di.json",
-              "source": "Паттерны разработки на Python, гл. 13"
+              "source": "Паттерны разработки на Python, гл. 13",
+              "minutes": 133
             }
           ]
         }
-      ]
+      ],
+      "plannedHours": 20
+    },
+    {
+      "id": "9",
+      "title": "Мастерская проектов",
+      "description": "30 самостоятельных мини-проектов с проверяемым ядром.",
+      "modules": [
+        {
+          "id": "workshop-first",
+          "title": "Первые программы",
+          "lessons": [
+            {
+              "id": "workshop-guess",
+              "title": "Угадай число",
+              "file": "workshop-guess.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 31 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-clues",
+              "title": "Логическая игра с подсказками",
+              "file": "workshop-clues.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 1 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-bitmap",
+              "title": "Пиксельный текст",
+              "file": "workshop-bitmap.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 3 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-shift",
+              "title": "Шифр со сдвигом",
+              "file": "workshop-shift.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 6 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-countdown",
+              "title": "Текстовый таймер",
+              "file": "workshop-countdown.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 14 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-diamond",
+              "title": "Генератор узоров",
+              "file": "workshop-diamond.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 16 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-clock",
+              "title": "Цифровые часы",
+              "file": "workshop-clock.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 19 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-table",
+              "title": "Таблица умножения",
+              "file": "workshop-table.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 49 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-bases",
+              "title": "Конвертер систем счисления",
+              "file": "workshop-bases.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 52 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-rps",
+              "title": "Камень, ножницы, бумага",
+              "file": "workshop-rps.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 59 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            }
+          ]
+        },
+        {
+          "id": "workshop-data",
+          "title": "Данные и алгоритмы",
+          "lessons": [
+            {
+              "id": "workshop-birthday",
+              "title": "Симуляция дней рождения",
+              "file": "workshop-birthday.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 2 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-calendar",
+              "title": "Генератор календаря",
+              "file": "workshop-calendar.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 8 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-collatz",
+              "title": "Исследователь последовательности",
+              "file": "workshop-collatz.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 12 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-dice",
+              "title": "Разбор записи броска кубиков",
+              "file": "workshop-dice.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 18 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-factors",
+              "title": "Поиск делителей",
+              "file": "workshop-factors.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 24 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-fib",
+              "title": "Генератор Фибоначчи",
+              "file": "workshop-fib.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 26 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-histogram",
+              "title": "Статистика бросков",
+              "file": "workshop-histogram.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 46 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-monty",
+              "title": "Симулятор стратегии выбора",
+              "file": "workshop-monty.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 48 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-catalog",
+              "title": "CSV-каталог",
+              "file": "workshop-catalog.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 53 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-primes",
+              "title": "Исследователь простых чисел",
+              "file": "workshop-primes.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 56 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            }
+          ]
+        },
+        {
+          "id": "workshop-games",
+          "title": "Игры и моделирование",
+          "lessons": [
+            {
+              "id": "workshop-progress",
+              "title": "Индикатор выполнения",
+              "file": "workshop-progress.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 57 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-word",
+              "title": "Игра с угадыванием слова",
+              "file": "workshop-word.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 34 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-connect",
+              "title": "Четыре в ряд",
+              "file": "workshop-connect.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 30 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-maze",
+              "title": "Поиск выхода из лабиринта",
+              "file": "workshop-maze.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 44 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-life",
+              "title": "Клеточный автомат",
+              "file": "workshop-life.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 13 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-flood",
+              "title": "Заливка области",
+              "file": "workshop-flood.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 28 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-tiles",
+              "title": "Сдвиг плиток",
+              "file": "workshop-tiles.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 79 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-sudoku",
+              "title": "Проверка Sudoku",
+              "file": "workshop-sudoku.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 73 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-tic",
+              "title": "Крестики-нолики",
+              "file": "workshop-tic.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 76 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            },
+            {
+              "id": "workshop-hanoi",
+              "title": "Ханойская башня",
+              "file": "workshop-hanoi.json",
+              "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 77 (идея; собственная реализация PyLearn)",
+              "academy": true,
+              "project": true,
+              "minutes": 120
+            }
+          ]
+        }
+      ],
+      "plannedHours": 60
     },
     {
       "id": "5",
@@ -527,29 +1543,34 @@
               "id": "project-domain",
               "title": "BookFlow · бизнес-правила выдачи",
               "file": "project-domain.json",
-              "source": "Паттерны разработки на Python, гл. 1, 7"
+              "source": "Паттерны разработки на Python, гл. 1, 7",
+              "minutes": 300
             },
             {
               "id": "project-service",
               "title": "BookFlow · сценарий и транзакция",
               "file": "project-service.json",
-              "source": "Паттерны разработки на Python, гл. 4, 6"
+              "source": "Паттерны разработки на Python, гл. 4, 6",
+              "minutes": 300
             },
             {
               "id": "project-events",
               "title": "BookFlow · события и отчёт",
               "file": "project-events.json",
-              "source": "Паттерны разработки на Python, гл. 8–12"
+              "source": "Паттерны разработки на Python, гл. 8–12",
+              "minutes": 300
             },
             {
               "id": "project-final",
               "title": "BookFlow · итоговая проверка",
               "file": "project-final.json",
-              "source": "Fluent Python, 2-е изд., гл. 6; Паттерны разработки на Python, гл. 1–13"
+              "source": "Fluent Python, 2-е изд., гл. 6; Паттерны разработки на Python, гл. 1–13",
+              "minutes": 300
             }
           ]
         }
-      ]
+      ],
+      "plannedHours": 20
     }
   ],
   "version": 2

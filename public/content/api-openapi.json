@@ -1,0 +1,42 @@
+{
+  "id": "api-openapi",
+  "module": "backend",
+  "title": "OpenAPI и Swagger UI",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 3",
+  "academy": true,
+  "local": true,
+  "theory": "FastAPI строит OpenAPI-описание по маршрутам и моделям. Swagger UI помогает исследовать контракт, но не заменяет тесты. Обычно схема доступна по /openapi.json, интерфейс по /docs.",
+  "example": "GET /openapi.json\nGET /docs",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Скачай /openapi.json локального API и найди схему BookIn.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что описывает OpenAPI?",
+      "options": [
+        "Маршруты, параметры и схемы API",
+        "Только цвет интерфейса",
+        "Только исходный код Python"
+      ],
+      "answer": 0,
+      "explain": "FastAPI строит OpenAPI-описание по маршрутам и моделям. Swagger UI помогает исследовать контракт, но не заменяет тесты. Обычно схема доступна по /openapi.json, интерфейс по /docs."
+    },
+    {
+      "type": "code",
+      "prompt": "Из словаря OpenAPI верни отсортированные пути, поддерживающие метод get.",
+      "starter": "def get_paths(spec):\n    pass",
+      "solution": "def get_paths(spec):\n    return sorted(p for p,methods in spec.get('paths',{}).items() if 'get' in methods)",
+      "tests": [
+        "assert get_paths({'paths':{'/b':{'post':{}},'/a':{'get':{}}}})==['/a']",
+        "assert get_paths({})==[]"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

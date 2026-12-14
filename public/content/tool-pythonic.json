@@ -1,0 +1,41 @@
+{
+  "id": "tool-pythonic",
+  "module": "tools",
+  "title": "Pythonic обход коллекций",
+  "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 6",
+  "academy": true,
+  "theory": "Итерируйся непосредственно по значениям, если индекс не нужен. Когда индекс важен, enumerate делает намерение явным. Используй any/all для логических сводок и короткое замыкание вместо ручных флагов.",
+  "example": "print(any(n<0 for n in [2,-1,4]))",
+  "lecture": [
+    {
+      "title": "Рабочий сценарий",
+      "text": "Сравни читаемость решения с ручным циклом и флагом.",
+      "note": "Команды терминала выполняются на компьютере; браузерная практика проверяет Python-логику."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что возвращает any для пустой коллекции?",
+      "options": [
+        "True",
+        "False",
+        "None"
+      ],
+      "answer": 1,
+      "explain": "Итерируйся непосредственно по значениям, если индекс не нужен. Когда индекс важен, enumerate делает намерение явным. Используй any/all для логических сводок и короткое замыкание вместо ручных флагов."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни True, если хотя бы одна строка начинается с prefix.",
+      "starter": "def has_prefix(values,prefix):\n    pass",
+      "solution": "def has_prefix(values,prefix):\n    return any(s.startswith(prefix) for s in values)",
+      "tests": [
+        "assert has_prefix(['abc','xyz'],'xy')",
+        "assert not has_prefix([],'a')"
+      ],
+      "hint": "Проверь входные данные, контракт и граничный случай.",
+      "explain": "Сравни поведение с требованиями задания."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "api-http",
+  "module": "backend",
+  "title": "HTTP: запрос и ответ",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 1",
+  "academy": true,
+  "local": true,
+  "theory": "HTTP связывает клиент и сервер. Запрос содержит метод, адрес, заголовки и иногда тело; ответ — статус, заголовки и тело. Контракт API определяет, что означает каждый запрос.",
+  "example": "GET /books HTTP/1.1\nHost: localhost:8000",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Запусти учебный API, открой /docs, посмотри запрос и ответ в DevTools.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Класс 2xx означает…",
+      "options": [
+        "Успешную обработку",
+        "Любую ошибку клиента",
+        "Перенаправление"
+      ],
+      "answer": 0,
+      "explain": "HTTP связывает клиент и сервер. Запрос содержит метод, адрес, заголовки и иногда тело; ответ — статус, заголовки и тело. Контракт API определяет, что означает каждый запрос."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши status_class(code), возвращающую 'success' для 2xx, 'client' для 4xx, 'server' для 5xx, иначе 'other'.",
+      "starter": "def status_class(code):\n    pass",
+      "solution": "def status_class(code):\n    return {2:'success',4:'client',5:'server'}.get(code//100,'other')",
+      "tests": [
+        "assert status_class(201)=='success'",
+        "assert status_class(404)=='client'",
+        "assert status_class(503)=='server'"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

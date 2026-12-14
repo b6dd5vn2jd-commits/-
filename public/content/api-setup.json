@@ -1,0 +1,42 @@
+{
+  "id": "api-setup",
+  "module": "backend",
+  "title": "Локальный FastAPI и Uvicorn",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 2",
+  "academy": true,
+  "local": true,
+  "theory": "FastAPI — ASGI-фреймворк, Uvicorn запускает ASGI-приложение. В отдельном окружении установи зависимости и запусти модуль с объектом app. Браузерный Python не слушает сетевой порт.",
+  "example": "python -m venv .venv\n# активируй окружение\npython -m pip install fastapi uvicorn\npython -m uvicorn main:app --reload",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Скачай локальный Book API, установи зависимости по README, запусти Uvicorn.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Где запускается настоящий сервер в этом курсе?",
+      "options": [
+        "В CSS",
+        "Внутри обычного браузерного Worker",
+        "В локальной среде Python"
+      ],
+      "answer": 2,
+      "explain": "FastAPI — ASGI-фреймворк, Uvicorn запускает ASGI-приложение. В отдельном окружении установи зависимости и запусти модуль с объектом app. Браузерный Python не слушает сетевой порт."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни список аргументов запуска python -m uvicorn <module>:<object> --port <port>.",
+      "starter": "def server_command(module,obj,port):\n    pass",
+      "solution": "def server_command(module,obj,port):\n    return ['python','-m','uvicorn',f'{module}:{obj}','--port',str(port)]",
+      "tests": [
+        "assert server_command('main','app',8000)==['python','-m','uvicorn','main:app','--port','8000']",
+        "assert server_command('api','application',9000)[3:] == ['api:application','--port','9000']"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "api-cors",
+  "module": "backend",
+  "title": "CORS и middleware",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 11",
+  "academy": true,
+  "local": true,
+  "theory": "CORS контролирует доступ браузерного JavaScript к ответам другого origin. Origin — схема, хост и порт. Разрешай только нужные источники, особенно при credentials. CORS не заменяет авторизацию.",
+  "example": "# app.add_middleware(CORSMiddleware,\n#   allow_origins=['https://example.test'],\n#   allow_methods=['GET'], allow_headers=['Authorization'])",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Локально добавь CORSMiddleware только для своего тестового origin; проверь preflight.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что не заменяет CORS?",
+      "options": [
+        "Настройку браузерного доступа к другому origin",
+        "Аутентификацию и авторизацию",
+        "Явный allowlist origin"
+      ],
+      "answer": 1,
+      "explain": "CORS контролирует доступ браузерного JavaScript к ответам другого origin. Origin — схема, хост и порт. Разрешай только нужные источники, особенно при credentials. CORS не заменяет авторизацию."
+    },
+    {
+      "type": "code",
+      "prompt": "Проверь, разрешён ли origin при точном сравнении с allowlist.",
+      "starter": "def allowed_origin(origin,allowlist):\n    pass",
+      "solution": "def allowed_origin(origin,allowlist):\n    return origin in allowlist",
+      "tests": [
+        "assert allowed_origin('https://app.test',['https://app.test'])",
+        "assert not allowed_origin('https://evil.app.test',['https://app.test'])",
+        "assert not allowed_origin('http://app.test',['https://app.test'])"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

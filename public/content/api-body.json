@@ -1,0 +1,42 @@
+{
+  "id": "api-body",
+  "module": "backend",
+  "title": "JSON и тело POST",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 3",
+  "academy": true,
+  "local": true,
+  "theory": "JSON представляет структурированные данные. Для POST с телом JSON клиент указывает Content-Type: application/json. На сервере Pydantic-модель описывает допустимые поля; JSON сам по себе не проверяет бизнес-правила.",
+  "example": "class BookIn(BaseModel):\n    title: str\n    pages: int\n@app.post('/books')\ndef create(book:BookIn):\n    return book",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "В /docs отправь корректное тело и тело без обязательного title.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что описывает модель тела?",
+      "options": [
+        "Допустимую структуру входных данных",
+        "DNS-адрес",
+        "Размер шрифта"
+      ],
+      "answer": 0,
+      "explain": "JSON представляет структурированные данные. Для POST с телом JSON клиент указывает Content-Type: application/json. На сервере Pydantic-модель описывает допустимые поля; JSON сам по себе не проверяет бизнес-правила."
+    },
+    {
+      "type": "code",
+      "prompt": "Разбери JSON-строку, верни кортеж (title,pages) из объекта с этими полями.",
+      "starter": "def decode_book(text):\n    pass",
+      "solution": "import json\ndef decode_book(text):\n    data=json.loads(text)\n    return data['title'],data['pages']",
+      "tests": [
+        "assert decode_book('{\"title\":\"SQL\",\"pages\":100}')==('SQL',100)",
+        "assert decode_book('{\"pages\":0,\"title\":\"API\"}')==('API',0)"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

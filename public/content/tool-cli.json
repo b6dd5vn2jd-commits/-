@@ -1,0 +1,41 @@
+{
+  "id": "tool-cli",
+  "module": "tools",
+  "title": "Аргументы командной строки",
+  "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 2",
+  "academy": true,
+  "theory": "Аргументы отделяют настройки запуска от исходного кода. argparse описывает параметры, преобразует типы и генерирует справку. Передача списка в parse_args позволяет проверить разбор без запуска отдельного процесса.",
+  "example": "import argparse\np=argparse.ArgumentParser()\np.add_argument('--count',type=int,default=1)\nprint(p.parse_args(['--count','3']).count)",
+  "lecture": [
+    {
+      "title": "Рабочий сценарий",
+      "text": "Локально создай CLI и проверь python script.py --help.",
+      "note": "Команды терминала выполняются на компьютере; браузерная практика проверяет Python-логику."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Как получить целое число из --count?",
+      "options": [
+        "Указать type=int",
+        "Использовать print",
+        "Добавить глобальную переменную"
+      ],
+      "answer": 0,
+      "explain": "Аргументы отделяют настройки запуска от исходного кода. argparse описывает параметры, преобразует типы и генерирует справку. Передача списка в parse_args позволяет проверить разбор без запуска отдельного процесса."
+    },
+    {
+      "type": "code",
+      "prompt": "Разбери аргументы --name (по умолчанию Ada) и --repeat (целое, по умолчанию 1); верни кортеж.",
+      "starter": "def parse_args(args):\n    pass",
+      "solution": "import argparse\ndef parse_args(args):\n    p=argparse.ArgumentParser()\n    p.add_argument('--name',default='Ada')\n    p.add_argument('--repeat',type=int,default=1)\n    v=p.parse_args(args)\n    return v.name,v.repeat",
+      "tests": [
+        "assert parse_args([])==('Ada',1)",
+        "assert parse_args(['--name','Lin','--repeat','3'])==('Lin',3)"
+      ],
+      "hint": "Проверь входные данные, контракт и граничный случай.",
+      "explain": "Сравни поведение с требованиями задания."
+    }
+  ]
+}

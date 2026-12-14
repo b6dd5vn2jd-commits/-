@@ -5,9 +5,9 @@ import {getAllLessons} from '../src/services/content.js';
 import {checkAnswer} from '../src/services/checker.js';
 const root=new URL('../public/content/',import.meta.url),read=f=>JSON.parse(readFileSync(new URL(f,root),'utf8'));
 const index=read('index.json'),lessons=getAllLessons(index);
-test('five coherent stages and unique lesson identifiers',()=>{
- assert.equal(index.levels.length,5);
- assert.equal(lessons.length,84);
+test('nine coherent stages and unique lesson identifiers',()=>{
+ assert.equal(index.levels.length,9);
+ assert.equal(lessons.length,180);
  assert.equal(new Set(lessons.map(l=>l.id)).size,lessons.length);
  assert.equal(new Set(lessons.map(l=>l.file)).size,lessons.length);
  assert.deepEqual(new Set(lessons.map(l=>l.file)),new Set(readdirSync(root).filter(f=>f.endsWith('.json')&&f!=='index.json')));
@@ -26,6 +26,14 @@ test('every lesson is loadable and every task has a valid schema',()=>{
 });
 test('new source-backed lessons have runnable solutions and multiple checks',()=>{
  const newLessons=lessons.filter(x=>x.source);
- assert.equal(newLessons.length,24);
+ assert.equal(newLessons.length,120);
  for(const item of newLessons){const l=read(item.file);assert.equal(l.source,item.source);const code=l.tasks.find(t=>t.type==='code');assert.ok(code.solution&&code.tests.length>=2,item.id)}
+});
+
+test('academy scope and estimated hours',()=>{
+ assert.equal(lessons.filter(l=>l.academy).length,96);
+ assert.equal(lessons.filter(l=>l.project).length,30);
+ assert.equal(lessons.filter(l=>l.local).length,30);
+ assert.equal(lessons.reduce((n,l)=>n+l.minutes,0),18000);
+ assert.equal(index.levels.reduce((n,l)=>n+l.plannedHours,0),300);
 });

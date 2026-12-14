@@ -1,0 +1,41 @@
+{
+  "id": "sql-constraints",
+  "module": "database",
+  "title": "PRIMARY KEY и CHECK",
+  "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+  "academy": true,
+  "theory": "Ограничения защищают целостность данных независимо от интерфейса. PRIMARY KEY обеспечивает идентичность, NOT NULL требует значение, CHECK проверяет условие, UNIQUE запрещает повтор.",
+  "example": "CREATE TABLE stock(id INTEGER PRIMARY KEY, qty INTEGER NOT NULL CHECK(qty>=0))",
+  "lecture": [
+    {
+      "title": "Рабочая база",
+      "text": "В автотестах db — настоящее соединение sqlite3 с таблицами books(id, title, pages, category, author_id) и authors(id, name). Данные создаются заново. Для экспериментов используй SQL Lab.",
+      "note": "CHECK должен быть частью схемы."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какое описание соответствует теме «PRIMARY KEY и CHECK»?",
+      "options": [
+        "Ограничения защищают целостность данных независимо от интерфейса.",
+        "SQL гарантирует порядок строк без ORDER BY.",
+        "Любые SQL-операции автоматически безопасны независимо от параметров."
+      ],
+      "answer": 0,
+      "explain": "Ограничения защищают целостность данных независимо от интерфейса. PRIMARY KEY обеспечивает идентичность, NOT NULL требует значение, CHECK проверяет условие, UNIQUE запрещает повтор."
+    },
+    {
+      "type": "code",
+      "prompt": "Создай таблицу stock с id INTEGER PRIMARY KEY и qty INTEGER NOT NULL CHECK(qty>=0).",
+      "starter": "def create_stock(db):\n    pass",
+      "solution": "def create_stock(db):\n    db.execute('CREATE TABLE stock(id INTEGER PRIMARY KEY, qty INTEGER NOT NULL CHECK(qty>=0))')",
+      "tests": [
+        "import sqlite3\ndef setup(extra=False):\n    con=sqlite3.connect(':memory:')\n    con.executescript('CREATE TABLE authors(id INTEGER PRIMARY KEY,name TEXT); CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT,pages INTEGER,category TEXT,author_id INTEGER REFERENCES authors(id));')\n    con.executemany('INSERT INTO authors VALUES(?,?)',[(1,'Ada'),(2,'Lin')])\n    con.executemany('INSERT INTO books VALUES(?,?,?,?,?)',[(1,'Linux',150,'general',1),(2,'HTTP',250,'backend',None)] if extra else [(1,'Python',320,'general',1),(2,'SQL',250,'backend',2),(3,'API',160,'backend',2),(4,'Git',100,'general',None)])\n    con.commit()\n    return con\ndb=setup()\ncreate_stock(db)\ndb.execute('INSERT INTO stock VALUES(1,0)')\nassert db.execute('SELECT qty FROM stock').fetchone()==(0,)",
+        "try: db.execute('INSERT INTO stock VALUES(2,-1)')\nexcept sqlite3.IntegrityError: pass\nelse: raise AssertionError('CHECK missing')"
+      ],
+      "hint": "CHECK должен быть частью схемы.",
+      "explain": "Проверка выполняет запросы на реальном SQLite."
+    }
+  ]
+}

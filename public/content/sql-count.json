@@ -1,0 +1,41 @@
+{
+  "id": "sql-count",
+  "module": "database",
+  "title": "COUNT и SUM",
+  "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+  "academy": true,
+  "theory": "COUNT(*) считает строки. SUM суммирует ненулевые значения и возвращает NULL для пустого набора. COALESCE подставляет запасное значение.",
+  "example": "SELECT COUNT(*), COALESCE(SUM(pages),0) FROM books",
+  "lecture": [
+    {
+      "title": "Рабочая база",
+      "text": "В автотестах db — настоящее соединение sqlite3 с таблицами books(id, title, pages, category, author_id) и authors(id, name). Данные создаются заново. Для экспериментов используй SQL Lab.",
+      "note": "Используй COALESCE для пустой таблицы."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какое описание соответствует теме «COUNT и SUM»?",
+      "options": [
+        "COUNT(*) считает строки.",
+        "SQL гарантирует порядок строк без ORDER BY.",
+        "Любые SQL-операции автоматически безопасны независимо от параметров."
+      ],
+      "answer": 0,
+      "explain": "COUNT(*) считает строки. SUM суммирует ненулевые значения и возвращает NULL для пустого набора. COALESCE подставляет запасное значение."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни список с одним кортежем (число книг, сумма страниц).",
+      "starter": "def query(db):\n    pass",
+      "solution": "def query(db):\n    return db.execute('SELECT COUNT(*), COALESCE(SUM(pages),0) FROM books').fetchall()",
+      "tests": [
+        "import sqlite3\ndef setup(extra=False):\n    con=sqlite3.connect(':memory:')\n    con.executescript('CREATE TABLE authors(id INTEGER PRIMARY KEY,name TEXT); CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT,pages INTEGER,category TEXT,author_id INTEGER REFERENCES authors(id));')\n    con.executemany('INSERT INTO authors VALUES(?,?)',[(1,'Ada'),(2,'Lin')])\n    con.executemany('INSERT INTO books VALUES(?,?,?,?,?)',[(1,'Linux',150,'general',1),(2,'HTTP',250,'backend',None)] if extra else [(1,'Python',320,'general',1),(2,'SQL',250,'backend',2),(3,'API',160,'backend',2),(4,'Git',100,'general',None)])\n    con.commit()\n    return con\ndb=setup()\nassert query(db)==[(4,830)]",
+        "db=setup(True)\nassert query(db)==[(2,400)]"
+      ],
+      "hint": "Используй COALESCE для пустой таблицы.",
+      "explain": "Проверка выполняет запросы на реальном SQLite."
+    }
+  ]
+}

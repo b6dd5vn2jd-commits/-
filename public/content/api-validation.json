@@ -1,0 +1,43 @@
+{
+  "id": "api-validation",
+  "module": "backend",
+  "title": "Ограничения полей",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 5",
+  "academy": true,
+  "local": true,
+  "theory": "Field задаёт ограничения: min_length для строки, gt для строгой нижней границы числа. В API невалидный запрос обычно вызывает 422. Уточняй, требуется ли строгая проверка типов или допустимо преобразование.",
+  "example": "from pydantic import BaseModel,Field\nclass BookIn(BaseModel):\n    title:str=Field(min_length=1,max_length=120)\n    pages:int=Field(gt=0)",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Отправь тело с pages=0 и изучи структуру ошибки 422.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Как описать строго положительное число?",
+      "options": [
+        "Field(max_length=0)",
+        "Field(lt=0)",
+        "Field(gt=0)"
+      ],
+      "answer": 2,
+      "explain": "Field задаёт ограничения: min_length для строки, gt для строгой нижней границы числа. В API невалидный запрос обычно вызывает 422. Уточняй, требуется ли строгая проверка типов или допустимо преобразование."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни список имён невалидных полей в порядке title,pages: title длины 1..120, pages целое строго положительное.",
+      "starter": "def errors(data):\n    pass",
+      "solution": "def errors(data):\n    result=[]\n    t=data.get('title'); p=data.get('pages')\n    if not isinstance(t,str) or not 1<=len(t)<=120: result.append('title')\n    if type(p) is not int or p<=0: result.append('pages')\n    return result",
+      "tests": [
+        "assert errors({'title':'A','pages':1})==[]",
+        "assert errors({'title':'','pages':0})==['title','pages']",
+        "assert errors({'title':'A','pages':True})==['pages']"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "sql-group",
+  "module": "database",
+  "title": "GROUP BY",
+  "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+  "academy": true,
+  "theory": "GROUP BY объединяет строки с одинаковыми ключами. Агрегаты вычисляются отдельно для каждой группы. Не выбирай случайные неагрегированные поля.",
+  "example": "SELECT category, COUNT(*) FROM books GROUP BY category ORDER BY category",
+  "lecture": [
+    {
+      "title": "Рабочая база",
+      "text": "В автотестах db — настоящее соединение sqlite3 с таблицами books(id, title, pages, category, author_id) и authors(id, name). Данные создаются заново. Для экспериментов используй SQL Lab.",
+      "note": "Группируй по category."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какое описание соответствует теме «GROUP BY»?",
+      "options": [
+        "GROUP BY объединяет строки с одинаковыми ключами.",
+        "SQL гарантирует порядок строк без ORDER BY.",
+        "Любые SQL-операции автоматически безопасны независимо от параметров."
+      ],
+      "answer": 0,
+      "explain": "GROUP BY объединяет строки с одинаковыми ключами. Агрегаты вычисляются отдельно для каждой группы. Не выбирай случайные неагрегированные поля."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни (category, count) по алфавиту категории.",
+      "starter": "def query(db):\n    pass",
+      "solution": "def query(db):\n    return db.execute('SELECT category, COUNT(*) FROM books GROUP BY category ORDER BY category').fetchall()",
+      "tests": [
+        "import sqlite3\ndef setup(extra=False):\n    con=sqlite3.connect(':memory:')\n    con.executescript('CREATE TABLE authors(id INTEGER PRIMARY KEY,name TEXT); CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT,pages INTEGER,category TEXT,author_id INTEGER REFERENCES authors(id));')\n    con.executemany('INSERT INTO authors VALUES(?,?)',[(1,'Ada'),(2,'Lin')])\n    con.executemany('INSERT INTO books VALUES(?,?,?,?,?)',[(1,'Linux',150,'general',1),(2,'HTTP',250,'backend',None)] if extra else [(1,'Python',320,'general',1),(2,'SQL',250,'backend',2),(3,'API',160,'backend',2),(4,'Git',100,'general',None)])\n    con.commit()\n    return con\ndb=setup()\nassert query(db)==[('backend',2),('general',2)]",
+        "db=setup(True)\nassert query(db)==[('backend',1),('general',1)]"
+      ],
+      "hint": "Группируй по category.",
+      "explain": "Проверка выполняет запросы на реальном SQLite."
+    }
+  ]
+}

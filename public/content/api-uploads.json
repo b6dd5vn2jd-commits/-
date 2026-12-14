@@ -1,0 +1,43 @@
+{
+  "id": "api-uploads",
+  "module": "backend",
+  "title": "Файлы и ограничения загрузки",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 15",
+  "academy": true,
+  "local": true,
+  "theory": "UploadFile предоставляет загружаемый файл. Ограничивай размер, проверяй тип содержимого и не доверяй исходному имени как пути хранения. Для больших файлов используй потоковую обработку, а не неограниченное чтение в память.",
+  "example": "@app.post('/upload')\nasync def upload(file:UploadFile): ...",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "В локальном примере протестируй ограничение размера на безопасных текстовых файлах.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Почему нельзя сохранять файл напрямую по имени от клиента?",
+      "options": [
+        "Файл всегда является картинкой",
+        "Имя всегда шифруется",
+        "Имя может содержать опасный путь или конфликтовать"
+      ],
+      "answer": 2,
+      "explain": "UploadFile предоставляет загружаемый файл. Ограничивай размер, проверяй тип содержимого и не доверяй исходному имени как пути хранения. Для больших файлов используй потоковую обработку, а не неограниченное чтение в память."
+    },
+    {
+      "type": "code",
+      "prompt": "Проверь метаданные: размер от 1 до limit, content_type входит в allowlist. Верни bool; это только предварительная проверка.",
+      "starter": "def upload_allowed(size,content_type,limit,allowlist):\n    pass",
+      "solution": "def upload_allowed(size,content_type,limit,allowlist):\n    return 1<=size<=limit and content_type in allowlist",
+      "tests": [
+        "assert upload_allowed(5,'text/plain',5,['text/plain'])",
+        "assert not upload_allowed(6,'text/plain',5,['text/plain'])",
+        "assert not upload_allowed(2,'image/png',5,['text/plain'])"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

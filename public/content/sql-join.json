@@ -1,0 +1,41 @@
+{
+  "id": "sql-join",
+  "module": "database",
+  "title": "INNER JOIN",
+  "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+  "academy": true,
+  "theory": "JOIN связывает строки по условию ON. INNER JOIN сохраняет только совпадающие пары. Квалифицируй имена одинаковых столбцов.",
+  "example": "SELECT b.title, a.name FROM books b JOIN authors a ON a.id=b.author_id ORDER BY b.id",
+  "lecture": [
+    {
+      "title": "Рабочая база",
+      "text": "В автотестах db — настоящее соединение sqlite3 с таблицами books(id, title, pages, category, author_id) и authors(id, name). Данные создаются заново. Для экспериментов используй SQL Lab.",
+      "note": "Git и HTTP не имеют автора."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какое описание соответствует теме «INNER JOIN»?",
+      "options": [
+        "JOIN связывает строки по условию ON.",
+        "SQL гарантирует порядок строк без ORDER BY.",
+        "Любые SQL-операции автоматически безопасны независимо от параметров."
+      ],
+      "answer": 0,
+      "explain": "JOIN связывает строки по условию ON. INNER JOIN сохраняет только совпадающие пары. Квалифицируй имена одинаковых столбцов."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни (название, автор) книг с существующим автором по id книги.",
+      "starter": "def query(db):\n    pass",
+      "solution": "def query(db):\n    return db.execute('SELECT b.title, a.name FROM books b JOIN authors a ON a.id=b.author_id ORDER BY b.id').fetchall()",
+      "tests": [
+        "import sqlite3\ndef setup(extra=False):\n    con=sqlite3.connect(':memory:')\n    con.executescript('CREATE TABLE authors(id INTEGER PRIMARY KEY,name TEXT); CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT,pages INTEGER,category TEXT,author_id INTEGER REFERENCES authors(id));')\n    con.executemany('INSERT INTO authors VALUES(?,?)',[(1,'Ada'),(2,'Lin')])\n    con.executemany('INSERT INTO books VALUES(?,?,?,?,?)',[(1,'Linux',150,'general',1),(2,'HTTP',250,'backend',None)] if extra else [(1,'Python',320,'general',1),(2,'SQL',250,'backend',2),(3,'API',160,'backend',2),(4,'Git',100,'general',None)])\n    con.commit()\n    return con\ndb=setup()\nassert query(db)==[('Python','Ada'),('SQL','Lin'),('API','Lin')]",
+        "db=setup(True)\nassert query(db)==[('Linux','Ada')]"
+      ],
+      "hint": "Git и HTTP не имеют автора.",
+      "explain": "Проверка выполняет запросы на реальном SQLite."
+    }
+  ]
+}

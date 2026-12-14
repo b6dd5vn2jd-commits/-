@@ -1,0 +1,43 @@
+{
+  "id": "api-query",
+  "module": "backend",
+  "title": "Query-параметры",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 3",
+  "academy": true,
+  "local": true,
+  "theory": "Query-параметры передаются после знака ?. Их удобно использовать для поиска, фильтров и пагинации. FastAPI преобразует типы и применяет значения по умолчанию.",
+  "example": "@app.get('/books')\ndef books(limit:int=10):\n    return {'limit':limit}",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Добавь query-параметр q в маршрут списка книг.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Где передаётся limit в /books?limit=5?",
+      "options": [
+        "В заголовке Authorization",
+        "В пути между слешами",
+        "В query-строке"
+      ],
+      "answer": 2,
+      "explain": "Query-параметры передаются после знака ?. Их удобно использовать для поиска, фильтров и пагинации. FastAPI преобразует типы и применяет значения по умолчанию."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни словарь параметров из query-строки без начального ?, выбирая первое значение для каждого ключа.",
+      "starter": "def parse_query(text):\n    pass",
+      "solution": "from urllib.parse import parse_qs\ndef parse_query(text):\n    return {k:v[0] for k,v in parse_qs(text,keep_blank_values=True).items()}",
+      "tests": [
+        "assert parse_query('limit=5&q=web+api')=={'limit':'5','q':'web api'}",
+        "assert parse_query('')=={}",
+        "assert parse_query('q=')=={'q':''}"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

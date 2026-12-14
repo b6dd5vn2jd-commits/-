@@ -1,0 +1,43 @@
+{
+  "id": "api-path",
+  "module": "backend",
+  "title": "Параметры пути",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 3",
+  "academy": true,
+  "local": true,
+  "theory": "Фрагмент {book_id} в маршруте извлекается из URL. Аннотация int позволяет FastAPI преобразовать и проверить значение. Идентификатор ресурса удобно задавать в пути.",
+  "example": "@app.get('/books/{book_id}')\ndef book(book_id:int):\n    return {'id':book_id}",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "В /docs проверь запрос с целым id и с некорректным текстовым id.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что описывает /books/{book_id}?",
+      "options": [
+        "Заголовок ответа",
+        "Параметр пути",
+        "Имя базы данных"
+      ],
+      "answer": 1,
+      "explain": "Фрагмент {book_id} в маршруте извлекается из URL. Аннотация int позволяет FastAPI преобразовать и проверить значение. Идентификатор ресурса удобно задавать в пути."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши parse_book_id(path): для пути /books/<целое> верни число; иначе None.",
+      "starter": "def parse_book_id(path):\n    pass",
+      "solution": "def parse_book_id(path):\n    parts=path.split('/')\n    if len(parts)!=3 or parts[:2]!=['','books']: return None\n    try: return int(parts[2])\n    except ValueError: return None",
+      "tests": [
+        "assert parse_book_id('/books/7')==7",
+        "assert parse_book_id('/books/x') is None",
+        "assert parse_book_id('/users/7') is None"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

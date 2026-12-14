@@ -1,0 +1,41 @@
+{
+  "id": "sql-params",
+  "module": "database",
+  "title": "Параметризованные запросы",
+  "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+  "academy": true,
+  "theory": "Параметры DB-API передают значения отдельно от текста SQL. Не вставляй пользовательский ввод через f-строки: это может изменить структуру запроса.",
+  "example": "db.execute('SELECT id FROM books WHERE title=?', ('Python',))",
+  "lecture": [
+    {
+      "title": "Рабочая база",
+      "text": "В автотестах db — настоящее соединение sqlite3 с таблицами books(id, title, pages, category, author_id) и authors(id, name). Данные создаются заново. Для экспериментов используй SQL Lab.",
+      "note": "Передай кортеж с одним элементом: (title,)."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какое описание соответствует теме «Параметризованные запросы»?",
+      "options": [
+        "Параметры DB-API передают значения отдельно от текста SQL.",
+        "SQL гарантирует порядок строк без ORDER BY.",
+        "Любые SQL-операции автоматически безопасны независимо от параметров."
+      ],
+      "answer": 0,
+      "explain": "Параметры DB-API передают значения отдельно от текста SQL. Не вставляй пользовательский ввод через f-строки: это может изменить структуру запроса."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй find(db,title), возвращающую список (id,) точных совпадений; строка с кавычками должна оставаться данными.",
+      "starter": "def find(db,title):\n    pass",
+      "solution": "def find(db,title):\n    return db.execute('SELECT id FROM books WHERE title=? ORDER BY id',(title,)).fetchall()",
+      "tests": [
+        "import sqlite3\ndef setup(extra=False):\n    con=sqlite3.connect(':memory:')\n    con.executescript('CREATE TABLE authors(id INTEGER PRIMARY KEY,name TEXT); CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT,pages INTEGER,category TEXT,author_id INTEGER REFERENCES authors(id));')\n    con.executemany('INSERT INTO authors VALUES(?,?)',[(1,'Ada'),(2,'Lin')])\n    con.executemany('INSERT INTO books VALUES(?,?,?,?,?)',[(1,'Linux',150,'general',1),(2,'HTTP',250,'backend',None)] if extra else [(1,'Python',320,'general',1),(2,'SQL',250,'backend',2),(3,'API',160,'backend',2),(4,'Git',100,'general',None)])\n    con.commit()\n    return con\ndb=setup()\nassert find(db,'Python')==[(1,)]",
+        "assert find(db,\"x' OR 1=1 --\")==[]"
+      ],
+      "hint": "Передай кортеж с одним элементом: (title,).",
+      "explain": "Проверка выполняет запросы на реальном SQLite."
+    }
+  ]
+}

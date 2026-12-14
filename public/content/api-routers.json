@@ -1,0 +1,43 @@
+{
+  "id": "api-routers",
+  "module": "backend",
+  "title": "APIRouter и организация маршрутов",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 8",
+  "academy": true,
+  "local": true,
+  "theory": "APIRouter объединяет связанные маршруты, а include_router подключает группу к приложению. prefix задаёт общий префикс, tags группируют документацию. Разделение роутеров облегчает поддержку.",
+  "example": "router=APIRouter(prefix='/books',tags=['books'])\n@router.get('/')\ndef list_books(): ...\napp.include_router(router)",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Вынеси маршруты книг в отдельный router.py, подключи в main.py.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что делает prefix='/books'?",
+      "options": [
+        "Меняет HTTP-метод",
+        "Добавляет общий префикс маршрутов группы",
+        "Открывает соединение с базой"
+      ],
+      "answer": 1,
+      "explain": "APIRouter объединяет связанные маршруты, а include_router подключает группу к приложению. prefix задаёт общий префикс, tags группируют документацию. Разделение роутеров облегчает поддержку."
+    },
+    {
+      "type": "code",
+      "prompt": "Соедини prefix и path в один путь с единственным разделителем; оба аргумента — обычные сегменты или пустые строки.",
+      "starter": "def route_path(prefix,path):\n    pass",
+      "solution": "def route_path(prefix,path):\n    return '/'+'/'.join(s.strip('/') for s in (prefix,path) if s.strip('/'))",
+      "tests": [
+        "assert route_path('/books/','/new')=='/books/new'",
+        "assert route_path('','/health')=='/health'",
+        "assert route_path('','')=='/'"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

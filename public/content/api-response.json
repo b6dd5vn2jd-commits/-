@@ -1,0 +1,42 @@
+{
+  "id": "api-response",
+  "module": "backend",
+  "title": "Модель ответа и фильтрация полей",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 3",
+  "academy": true,
+  "local": true,
+  "theory": "response_model документирует и валидирует ответ и ограничивает его объявленными полями. Внутренние данные, например хеш пароля, не должны случайно попасть в публичное представление.",
+  "example": "class PublicBook(BaseModel):\n    id: int\n    title: str\n@app.get('/books/{book_id}',response_model=PublicBook)\ndef get_book(book_id:int): ...",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Добавь response_model и убедись, что внутреннее поле отсутствует в JSON.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Зачем отдельная модель ответа?",
+      "options": [
+        "Отключать HTTP",
+        "Автоматически создавать таблицу SQL",
+        "Определять публичный контракт и исключать лишние поля"
+      ],
+      "answer": 2,
+      "explain": "response_model документирует и валидирует ответ и ограничивает его объявленными полями. Внутренние данные, например хеш пароля, не должны случайно попасть в публичное представление."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй public_book(record), возвращающую только id и title.",
+      "starter": "def public_book(record):\n    pass",
+      "solution": "def public_book(record):\n    return {k:record[k] for k in ('id','title')}",
+      "tests": [
+        "assert public_book({'id':1,'title':'A','private':'x'})=={'id':1,'title':'A'}",
+        "assert public_book({'id':0,'title':''})=={'id':0,'title':''}"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

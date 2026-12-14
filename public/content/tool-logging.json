@@ -1,0 +1,41 @@
+{
+  "id": "tool-logging",
+  "module": "tools",
+  "title": "Логирование вместо случайных print",
+  "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 5",
+  "academy": true,
+  "theory": "Логирование отделяет сообщения диагностики от пользовательского вывода. Уровни DEBUG, INFO, WARNING и ERROR помогают фильтровать события. Не записывай пароли и токены. Тестируй формирование сообщения отдельно.",
+  "example": "import logging\nlogging.getLogger('app').warning('retry')",
+  "lecture": [
+    {
+      "title": "Рабочий сценарий",
+      "text": "Локально настрой logging.basicConfig и проверь уровень WARNING.",
+      "note": "Команды терминала выполняются на компьютере; браузерная практика проверяет Python-логику."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что не следует писать в журнал?",
+      "options": [
+        "Пароль пользователя",
+        "Имя операции",
+        "Код ошибки"
+      ],
+      "answer": 0,
+      "explain": "Логирование отделяет сообщения диагностики от пользовательского вывода. Уровни DEBUG, INFO, WARNING и ERROR помогают фильтровать события. Не записывай пароли и токены. Тестируй формирование сообщения отдельно."
+    },
+    {
+      "type": "code",
+      "prompt": "Сформируй словарь журнала с action, status; дополнительные данные не копируй.",
+      "starter": "def event(action,status,details):\n    pass",
+      "solution": "def event(action,status,details):\n    return {'action':action,'status':status}",
+      "tests": [
+        "assert event('login','failed',{'password':'secret'})=={'action':'login','status':'failed'}",
+        "assert event('save','ok',{})['status']=='ok'"
+      ],
+      "hint": "Проверь входные данные, контракт и граничный случай.",
+      "explain": "Сравни поведение с требованиями задания."
+    }
+  ]
+}

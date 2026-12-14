@@ -1,0 +1,43 @@
+{
+  "id": "api-models",
+  "module": "backend",
+  "title": "Pydantic и модели данных",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 5",
+  "academy": true,
+  "local": true,
+  "theory": "Pydantic описывает поля модели через аннотации и выполняет проверку при создании экземпляра. В Pydantic v2 model_dump() превращает модель в словарь. Валидация границы не отменяет доменные правила.",
+  "example": "from pydantic import BaseModel\nclass BookIn(BaseModel):\n    title:str\n    pages:int",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Сравни ручную проверку с Pydantic-моделью из локального проекта.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "В отличие от обычных type hints, Pydantic…",
+      "options": [
+        "Меняет SQL-индексы",
+        "Выполняет валидацию при создании модели",
+        "Всегда запрещает любые преобразования типов"
+      ],
+      "answer": 1,
+      "explain": "Pydantic описывает поля модели через аннотации и выполняет проверку при создании экземпляра. В Pydantic v2 model_dump() превращает модель в словарь. Валидация границы не отменяет доменные правила."
+    },
+    {
+      "type": "code",
+      "prompt": "Проверь словарь: title — непустая строка, pages — положительное целое (bool не подходит); верни bool.",
+      "starter": "def valid_book(data):\n    pass",
+      "solution": "def valid_book(data):\n    t=data.get('title'); p=data.get('pages')\n    return isinstance(t,str) and bool(t.strip()) and type(p) is int and p>0",
+      "tests": [
+        "assert valid_book({'title':'A','pages':1})",
+        "assert not valid_book({'title':' ','pages':10})",
+        "assert not valid_book({'title':'A','pages':True})"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

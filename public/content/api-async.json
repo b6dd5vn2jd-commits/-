@@ -1,0 +1,42 @@
+{
+  "id": "api-async",
+  "module": "backend",
+  "title": "async/await в маршрутах",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 4",
+  "academy": true,
+  "local": true,
+  "theory": "async def создаёт корутину. await уступает управление при ожидании совместимой асинхронной операции. Блокирующий ввод-вывод внутри async-маршрута может блокировать event loop; не превращай синхронный код в async механически.",
+  "example": "@app.get('/status')\nasync def status():\n    return {'status':'ok'}",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Сравни локальные sync и async маршруты; не используй time.sleep в async def.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что делает await при ожидании неблокирующего I/O?",
+      "options": [
+        "Запускает новый процесс для каждой строки",
+        "Позволяет циклу событий выполнять другие задачи",
+        "Гарантирует параллельность CPU"
+      ],
+      "answer": 1,
+      "explain": "async def создаёт корутину. await уступает управление при ожидании совместимой асинхронной операции. Блокирующий ввод-вывод внутри async-маршрута может блокировать event loop; не превращай синхронный код в async механически."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй async def collect(fetch,ids), конкурентно получающую результаты в исходном порядке.",
+      "starter": "async def collect(fetch,ids):\n    pass",
+      "solution": "import asyncio\nasync def collect(fetch,ids):\n    return await asyncio.gather(*(fetch(i) for i in ids))",
+      "tests": [
+        "async def fetch(i): return i*2\nassert await collect(fetch,[3,1])==[6,2]",
+        "assert await collect(fetch,[])==[]"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

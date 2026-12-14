@@ -1,0 +1,41 @@
+{
+  "id": "sql-indexes",
+  "module": "database",
+  "title": "Индексы и план запроса",
+  "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+  "academy": true,
+  "theory": "Индекс может уменьшить объём поиска, но требует места и обновлений при записи. EXPLAIN QUERY PLAN показывает выбранную стратегию; не обещай ускорение без измерения.",
+  "example": "CREATE INDEX idx_books_title ON books(title)",
+  "lecture": [
+    {
+      "title": "Рабочая база",
+      "text": "В автотестах db — настоящее соединение sqlite3 с таблицами books(id, title, pages, category, author_id) и authors(id, name). Данные создаются заново. Для экспериментов используй SQL Lab.",
+      "note": "Проверка смотрит реальную схему SQLite."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какое описание соответствует теме «Индексы и план запроса»?",
+      "options": [
+        "Индекс может уменьшить объём поиска, но требует места и обновлений при записи.",
+        "SQL гарантирует порядок строк без ORDER BY.",
+        "Любые SQL-операции автоматически безопасны независимо от параметров."
+      ],
+      "answer": 0,
+      "explain": "Индекс может уменьшить объём поиска, но требует места и обновлений при записи. EXPLAIN QUERY PLAN показывает выбранную стратегию; не обещай ускорение без измерения."
+    },
+    {
+      "type": "code",
+      "prompt": "Создай индекс idx_books_category на столбце category; верни его имя.",
+      "starter": "def create_index(db):\n    pass",
+      "solution": "def create_index(db):\n    db.execute('CREATE INDEX IF NOT EXISTS idx_books_category ON books(category)')\n    return 'idx_books_category'",
+      "tests": [
+        "import sqlite3\ndef setup(extra=False):\n    con=sqlite3.connect(':memory:')\n    con.executescript('CREATE TABLE authors(id INTEGER PRIMARY KEY,name TEXT); CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT,pages INTEGER,category TEXT,author_id INTEGER REFERENCES authors(id));')\n    con.executemany('INSERT INTO authors VALUES(?,?)',[(1,'Ada'),(2,'Lin')])\n    con.executemany('INSERT INTO books VALUES(?,?,?,?,?)',[(1,'Linux',150,'general',1),(2,'HTTP',250,'backend',None)] if extra else [(1,'Python',320,'general',1),(2,'SQL',250,'backend',2),(3,'API',160,'backend',2),(4,'Git',100,'general',None)])\n    con.commit()\n    return con\ndb=setup()\nassert create_index(db)=='idx_books_category'",
+        "assert any(r[1]=='idx_books_category' for r in db.execute('PRAGMA index_list(books)'))"
+      ],
+      "hint": "Проверка смотрит реальную схему SQLite.",
+      "explain": "Проверка выполняет запросы на реальном SQLite."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "tool-git",
+  "module": "tools",
+  "title": "Git: рабочее дерево и коммиты",
+  "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 12",
+  "academy": true,
+  "theory": "Git различает рабочие файлы, staging area и историю коммитов. git add выбирает изменения для следующего снимка, git commit фиксирует снимок. Перед коммитом просматривай git diff и git diff --staged.",
+  "example": "# git status\n# git add main.py\n# git diff --staged\n# git commit -m 'Add report'",
+  "lecture": [
+    {
+      "title": "Рабочий сценарий",
+      "text": "В отдельном тестовом репозитории создай первый коммит. Не запускай команды на чужом проекте.",
+      "note": "Команды терминала выполняются на компьютере; браузерная практика проверяет Python-логику."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что делает git add?",
+      "options": [
+        "Удаляет предыдущие коммиты",
+        "Отправляет их на сервер",
+        "Помещает изменения в staging area"
+      ],
+      "answer": 2,
+      "explain": "Git различает рабочие файлы, staging area и историю коммитов. git add выбирает изменения для следующего снимка, git commit фиксирует снимок. Перед коммитом просматривай git diff и git diff --staged."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни список аргументов команды git commit с переданным сообщением.",
+      "starter": "def commit_command(message):\n    pass",
+      "solution": "def commit_command(message):\n    return ['git','commit','-m',message]",
+      "tests": [
+        "assert commit_command('Add report')==['git','commit','-m','Add report']",
+        "assert commit_command('Fix: test')[-1]=='Fix: test'"
+      ],
+      "hint": "Проверь входные данные, контракт и граничный случай.",
+      "explain": "Сравни поведение с требованиями задания."
+    }
+  ]
+}

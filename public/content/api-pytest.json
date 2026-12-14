@@ -1,0 +1,42 @@
+{
+  "id": "api-pytest",
+  "module": "backend",
+  "title": "Тестирование API через TestClient",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 12",
+  "academy": true,
+  "local": true,
+  "theory": "TestClient вызывает ASGI-приложение без настоящего сетевого сервера. Проверяй статус, JSON и ошибочные запросы. pytest собирает тесты с именами test_*. Для браузерной практики используем эквивалентные проверки чистой функции.",
+  "example": "from fastapi.testclient import TestClient\nclient=TestClient(app)\ndef test_health():\n    assert client.get('/health').status_code==200",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Запусти pytest для учебного Book API, затем измени ожидаемый статус и увидь сбой.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что должен проверять тест API?",
+      "options": [
+        "Только имя файла",
+        "Только факт импорта модуля",
+        "Статус и контракт ответа"
+      ],
+      "answer": 2,
+      "explain": "TestClient вызывает ASGI-приложение без настоящего сетевого сервера. Проверяй статус, JSON и ошибочные запросы. pytest собирает тесты с именами test_*. Для браузерной практики используем эквивалентные проверки чистой функции."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши check_health(response): объект с status_code и json(); верни True, если статус 200 и JSON {'status':'ok'}.",
+      "starter": "def check_health(response):\n    pass",
+      "solution": "def check_health(response):\n    return response.status_code==200 and response.json()=={'status':'ok'}",
+      "tests": [
+        "class Response:\n    status_code=200\n    def json(self): return {'status':'ok'}\nassert check_health(Response())",
+        "class Bad:\n    status_code=500\n    def json(self): return {'status':'ok'}\nassert not check_health(Bad())"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

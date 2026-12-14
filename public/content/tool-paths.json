@@ -1,0 +1,41 @@
+{
+  "id": "tool-paths",
+  "module": "tools",
+  "title": "Пути и рабочая директория",
+  "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 2",
+  "academy": true,
+  "theory": "Относительный путь разрешается относительно текущего рабочего каталога, не обязательно каталога программы. pathlib.Path помогает работать с путями без ручной конкатенации. Для чистых операций над путями используй PurePosixPath.",
+  "example": "from pathlib import PurePosixPath\nprint(PurePosixPath('reports')/'daily.csv')",
+  "lecture": [
+    {
+      "title": "Рабочий сценарий",
+      "text": "В терминале проверь pwd (macOS/Linux) или Get-Location (PowerShell).",
+      "note": "Команды терминала выполняются на компьютере; браузерная практика проверяет Python-логику."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Откуда разрешается относительный путь при open()?",
+      "options": [
+        "Из домашнего каталога",
+        "Всегда из каталога Python",
+        "Из текущего рабочего каталога"
+      ],
+      "answer": 2,
+      "explain": "Относительный путь разрешается относительно текущего рабочего каталога, не обязательно каталога программы. pathlib.Path помогает работать с путями без ручной конкатенации. Для чистых операций над путями используй PurePosixPath."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни строку POSIX-пути reports/<day>.csv для заданного day.",
+      "starter": "def report_path(day):\n    pass",
+      "solution": "from pathlib import PurePosixPath\ndef report_path(day):\n    return str(PurePosixPath('reports')/(day+'.csv'))",
+      "tests": [
+        "assert report_path('mon')=='reports/mon.csv'",
+        "assert report_path('2026-01-01')=='reports/2026-01-01.csv'"
+      ],
+      "hint": "Проверь входные данные, контракт и граничный случай.",
+      "explain": "Сравни поведение с требованиями задания."
+    }
+  ]
+}

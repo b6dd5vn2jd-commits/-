@@ -1,0 +1,42 @@
+{
+  "id": "api-overrides",
+  "module": "backend",
+  "title": "Тестовые зависимости и подмены",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 12",
+  "academy": true,
+  "local": true,
+  "theory": "Подмена зависимости позволяет тестировать маршрут с контролируемым хранилищем. FastAPI предоставляет app.dependency_overrides. После теста очисти override, чтобы состояние не влияло на другие тесты.",
+  "example": "app.dependency_overrides[get_repo]=lambda: fake_repo\n# после теста: app.dependency_overrides.clear()",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "В локальном тесте подмени get_repo и восстанови его через fixture с yield.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Почему подмену нужно очистить?",
+      "options": [
+        "Чтобы тесты не зависели от порядка выполнения",
+        "Чтобы сделать пароли видимыми",
+        "Чтобы SQL стал синхронным"
+      ],
+      "answer": 0,
+      "explain": "Подмена зависимости позволяет тестировать маршрут с контролируемым хранилищем. FastAPI предоставляет app.dependency_overrides. После теста очисти override, чтобы состояние не влияло на другие тесты."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй with_override(mapping,key,value,work): временно замени ключ, вызови work(), восстанови прежнее состояние даже при исключении.",
+      "starter": "def with_override(mapping,key,value,work):\n    pass",
+      "solution": "def with_override(mapping,key,value,work):\n    marker=object(); old=mapping.get(key,marker)\n    mapping[key]=value\n    try: return work()\n    finally:\n        if old is marker: mapping.pop(key,None)\n        else: mapping[key]=old",
+      "tests": [
+        "m={'repo':1}; assert with_override(m,'repo',2,lambda:m['repo'])==2 and m=={'repo':1}",
+        "m={}\ndef fail(): raise ValueError()\ntry: with_override(m,'x',1,fail)\nexcept ValueError: pass\nassert m=={}"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

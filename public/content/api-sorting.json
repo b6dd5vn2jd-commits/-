@@ -1,0 +1,43 @@
+{
+  "id": "api-sorting",
+  "module": "backend",
+  "title": "Фильтрация и сортировка API",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 8",
+  "academy": true,
+  "local": true,
+  "theory": "Разрешай только заранее определённые ключи сортировки. Никогда не вставляй непроверенное имя столбца в SQL. Фильтры и сортировка образуют часть публичного контракта.",
+  "example": "# Разрешённые ключи:\nallowed={'title','pages'}",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Добавь параметр сортировки с Literal['title','pages'] или enum.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Почему нужен список разрешённых полей?",
+      "options": [
+        "Чтобы ограничить контракт и избежать произвольного SQL",
+        "Чтобы автоматически добавить токен",
+        "Чтобы вернуть все данные без сортировки"
+      ],
+      "answer": 0,
+      "explain": "Разрешай только заранее определённые ключи сортировки. Никогда не вставляй непроверенное имя столбца в SQL. Фильтры и сортировка образуют часть публичного контракта."
+    },
+    {
+      "type": "code",
+      "prompt": "Отсортируй список словарей по ключу title или pages; для другого ключа подними ValueError; не меняй список.",
+      "starter": "def sort_books(items,key):\n    pass",
+      "solution": "def sort_books(items,key):\n    if key not in ('title','pages'): raise ValueError('invalid sort key')\n    return sorted(items,key=lambda b:b[key])",
+      "tests": [
+        "a=[{'title':'B','pages':1},{'title':'A','pages':3}]; assert sort_books(a,'title')[0]['title']=='A' and a[0]['title']=='B'",
+        "assert sort_books([],'pages')==[]",
+        "try: sort_books([],'other')\nexcept ValueError: pass\nelse: raise AssertionError('key')"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

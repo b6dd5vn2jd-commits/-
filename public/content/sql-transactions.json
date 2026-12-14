@@ -1,0 +1,41 @@
+{
+  "id": "sql-transactions",
+  "module": "database",
+  "title": "Транзакции и rollback",
+  "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+  "academy": true,
+  "theory": "Транзакция объединяет изменения в логическое целое. commit фиксирует, rollback отменяет незавершённые изменения. Контекстный менеджер соединения SQLite коммитит при успехе и откатывает при исключении.",
+  "example": "with db:\n    db.execute('UPDATE books SET pages=100 WHERE id=1')",
+  "lecture": [
+    {
+      "title": "Рабочая база",
+      "text": "В автотестах db — настоящее соединение sqlite3 с таблицами books(id, title, pages, category, author_id) и authors(id, name). Данные создаются заново. Для экспериментов используй SQL Lab.",
+      "note": "Проверяй rowcount обеих операций; amount в тестах положительный."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какое описание соответствует теме «Транзакции и rollback»?",
+      "options": [
+        "Транзакция объединяет изменения в логическое целое.",
+        "SQL гарантирует порядок строк без ORDER BY.",
+        "Любые SQL-операции автоматически безопасны независимо от параметров."
+      ],
+      "answer": 0,
+      "explain": "Транзакция объединяет изменения в логическое целое. commit фиксирует, rollback отменяет незавершённые изменения. Контекстный менеджер соединения SQLite коммитит при успехе и откатывает при исключении."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши transfer(db,src,dst,amount) для таблицы wallet(id,balance). При нехватке средств подними ValueError; оба UPDATE должны быть атомарными.",
+      "starter": "def transfer(db,src,dst,amount):\n    pass",
+      "solution": "def transfer(db,src,dst,amount):\n    with db:\n        cur=db.execute('UPDATE wallet SET balance=balance-? WHERE id=? AND balance>=?',(amount,src,amount))\n        if cur.rowcount!=1: raise ValueError('funds')\n        cur=db.execute('UPDATE wallet SET balance=balance+? WHERE id=?',(amount,dst))\n        if cur.rowcount!=1: raise ValueError('destination')",
+      "tests": [
+        "import sqlite3\ndef setup(extra=False):\n    con=sqlite3.connect(':memory:')\n    con.executescript('CREATE TABLE authors(id INTEGER PRIMARY KEY,name TEXT); CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT,pages INTEGER,category TEXT,author_id INTEGER REFERENCES authors(id));')\n    con.executemany('INSERT INTO authors VALUES(?,?)',[(1,'Ada'),(2,'Lin')])\n    con.executemany('INSERT INTO books VALUES(?,?,?,?,?)',[(1,'Linux',150,'general',1),(2,'HTTP',250,'backend',None)] if extra else [(1,'Python',320,'general',1),(2,'SQL',250,'backend',2),(3,'API',160,'backend',2),(4,'Git',100,'general',None)])\n    con.commit()\n    return con\ndb=setup()\ndb.execute('CREATE TABLE wallet(id INTEGER PRIMARY KEY,balance INTEGER)')\ndb.executemany('INSERT INTO wallet VALUES(?,?)',[(1,10),(2,0)])\ndb.commit()\ntransfer(db,1,2,4)\nassert db.execute('SELECT balance FROM wallet ORDER BY id').fetchall()==[(6,),(4,)]",
+        "try: transfer(db,1,999,2)\nexcept ValueError: pass\nelse: raise AssertionError('expected failure')\nassert db.execute('SELECT balance FROM wallet ORDER BY id').fetchall()==[(6,),(4,)]"
+      ],
+      "hint": "Проверяй rowcount обеих операций; amount в тестах положительный.",
+      "explain": "Проверка выполняет запросы на реальном SQLite."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "api-dependency",
+  "module": "backend",
+  "title": "Depends и внедрение зависимостей",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 6",
+  "academy": true,
+  "local": true,
+  "theory": "Зависимость вычисляет общий объект или проверку для обработчика. Depends позволяет FastAPI разрешать её автоматически. Передача зависимости явно отделяет бизнес-логику от конкретной базы или конфигурации.",
+  "example": "def get_repo(): ...\n@app.get('/books')\ndef list_books(repo=Depends(get_repo)):\n    return repo.list()",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "В локальном проекте проследи получение соединения через Depends.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Зачем Depends?",
+      "options": [
+        "Предоставлять зависимости обработчику",
+        "Подменять JSON на HTML",
+        "Отключать валидацию"
+      ],
+      "answer": 0,
+      "explain": "Зависимость вычисляет общий объект или проверку для обработчика. Depends позволяет FastAPI разрешать её автоматически. Передача зависимости явно отделяет бизнес-логику от конкретной базы или конфигурации."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши list_titles(repo), вызывающую repo.list() и возвращающую названия.",
+      "starter": "def list_titles(repo):\n    pass",
+      "solution": "def list_titles(repo):\n    return [book['title'] for book in repo.list()]",
+      "tests": [
+        "class Repo:\n    def list(self): return [{'title':'A'},{'title':'B'}]\nassert list_titles(Repo())==['A','B']",
+        "class Empty:\n    def list(self): return []\nassert list_titles(Empty())==[]"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

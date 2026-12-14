@@ -14,6 +14,6 @@ export function runPython(code,tests=[],onStatus=()=>{},signal,input=""){
    else if(data.type==='result')finish(null,data);
    else if(data.type==='error')finish(new Error(data.message));
   };
-  onStatus('Загрузка Python…');worker.postMessage({type:'init'});
+  onStatus('Загрузка Python…');worker.postMessage({type:'init',sqlite:/\bsqlite3\b/.test([code,...tests].join('\n'))});
  });
 }

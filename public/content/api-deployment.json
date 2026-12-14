@@ -1,0 +1,43 @@
+{
+  "id": "api-deployment",
+  "module": "backend",
+  "title": "Развёртывание и production",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 13",
+  "academy": true,
+  "local": true,
+  "theory": "Production отличается от разработки. Не включай --reload в рабочем процессе, настрой HTTPS через платформу, хранение конфигурации в окружении и постоянную базу. Добавь health check, тесты, журналы и процедуру отката.",
+  "example": "# Пример запуска процесса:\npython -m uvicorn main:app --host 0.0.0.0 --port 8000",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Собери README с командой запуска, health check, конфигурацией и инструкцией восстановления.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какой флаг не нужен в production?",
+      "options": [
+        "--port",
+        "--reload",
+        "--host"
+      ],
+      "answer": 1,
+      "explain": "Production отличается от разработки. Не включай --reload в рабочем процессе, настрой HTTPS через платформу, хранение конфигурации в окружении и постоянную базу. Добавь health check, тесты, журналы и процедуру отката."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни список отсутствующих обязательных ключей конфигурации DATABASE_URL, APP_ENV, если значение отсутствует или пусто; сохрани порядок.",
+      "starter": "def missing_config(env):\n    pass",
+      "solution": "def missing_config(env):\n    return [k for k in ('DATABASE_URL','APP_ENV') if not env.get(k)]",
+      "tests": [
+        "assert missing_config({})==['DATABASE_URL','APP_ENV']",
+        "assert missing_config({'DATABASE_URL':'db','APP_ENV':'prod'})==[]",
+        "assert missing_config({'DATABASE_URL':'','APP_ENV':'dev'})==['DATABASE_URL']"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

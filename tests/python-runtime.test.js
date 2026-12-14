@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadPyodide} from 'pyodide';
 import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import {getAllLessons} from '../src/services/content.js';
 const root=new URL('../public/content/',import.meta.url);
 const read=f=>JSON.parse(readFileSync(new URL(f,root),'utf8'));
-test('new exercises execute in real Pyodide', {timeout:120000}, async()=>{
- const runtime=await loadPyodide();
+test('new exercises execute in real Pyodide', {timeout:180000}, async()=>{
+ const runtime=await loadPyodide({indexURL:fileURLToPath(new URL('../public/pyodide/',import.meta.url))});
+ await runtime.loadPackage('sqlite3');
  for(const item of getAllLessons(read('index.json')).filter(x=>x.source)){
   const task=read(item.file).tasks.find(t=>t.type==='code');
   const globals=runtime.toPy({});

@@ -1,0 +1,41 @@
+{
+  "id": "tool-traceback",
+  "module": "tools",
+  "title": "Чтение traceback",
+  "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 1",
+  "academy": true,
+  "theory": "Последняя строка traceback описывает тип исключения и сообщение. Строки выше показывают цепочку вызовов. Найди последний кадр своего кода, воспроизведи сбой минимальным примером, а затем исправь причину, а не только симптом.",
+  "example": "try:\n    int('abc')\nexcept ValueError as exc:\n    print(type(exc).__name__)",
+  "lecture": [
+    {
+      "title": "Рабочий сценарий",
+      "text": "Локально запусти файл с ошибкой и найди строку в traceback.",
+      "note": "Команды терминала выполняются на компьютере; браузерная практика проверяет Python-логику."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какой тип ошибки даёт int('abc')?",
+      "options": [
+        "ValueError",
+        "IndexError",
+        "KeyError"
+      ],
+      "answer": 0,
+      "explain": "Последняя строка traceback описывает тип исключения и сообщение. Строки выше показывают цепочку вызовов. Найди последний кадр своего кода, воспроизведи сбой минимальным примером, а затем исправь причину, а не только симптом."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни имя типа исключения при попытке преобразовать строку в int; при успехе верни 'ok'.",
+      "starter": "def diagnose(text):\n    pass",
+      "solution": "def diagnose(text):\n    try: int(text)\n    except ValueError as exc: return type(exc).__name__\n    return 'ok'",
+      "tests": [
+        "assert diagnose('abc')=='ValueError'",
+        "assert diagnose('12')=='ok'"
+      ],
+      "hint": "Проверь входные данные, контракт и граничный случай.",
+      "explain": "Сравни поведение с требованиями задания."
+    }
+  ]
+}

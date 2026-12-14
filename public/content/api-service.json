@@ -1,0 +1,42 @@
+{
+  "id": "api-service",
+  "module": "backend",
+  "title": "Сервисный слой",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 9",
+  "academy": true,
+  "local": true,
+  "theory": "Обработчик HTTP адаптирует вход и выход, сервис реализует бизнес-правила, слой данных сохраняет состояние. Сервис можно проверить без HTTP и базы, передав тестовую зависимость.",
+  "example": "def register_book(repo,book):\n    if book['pages']<=0: raise ValueError('pages')\n    return repo.add(book)",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Раздели обработчик создания книги и бизнес-функцию в локальном проекте.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Где хранить бизнес-правило о количестве страниц?",
+      "options": [
+        "Только в CSS",
+        "В сервисе или доменной модели",
+        "В строке Uvicorn"
+      ],
+      "answer": 1,
+      "explain": "Обработчик HTTP адаптирует вход и выход, сервис реализует бизнес-правила, слой данных сохраняет состояние. Сервис можно проверить без HTTP и базы, передав тестовую зависимость."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй register(repo,book): pages>0, иначе ValueError; при успехе вызови repo.add(book).",
+      "starter": "def register(repo,book):\n    pass",
+      "solution": "def register(repo,book):\n    if book['pages']<=0: raise ValueError('pages')\n    return repo.add(book)",
+      "tests": [
+        "class Repo:\n    def add(self,b): return b['title']\nassert register(Repo(),{'title':'A','pages':1})=='A'",
+        "try: register(None,{'pages':0})\nexcept ValueError: pass\nelse: raise AssertionError('validation')"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

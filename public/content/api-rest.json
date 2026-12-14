@@ -1,0 +1,43 @@
+{
+  "id": "api-rest",
+  "module": "backend",
+  "title": "REST и CRUD",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 1",
+  "academy": true,
+  "local": true,
+  "theory": "RESTful API оперирует ресурсами. GET читает, POST обычно создаёт, PUT заменяет, PATCH частично изменяет, DELETE удаляет. HTTP-методы имеют семантику; один и тот же URL может поддерживать разные действия.",
+  "example": "GET /books/7\nPATCH /books/7\nDELETE /books/7",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "В /docs сопоставь методы учебного API с операциями над книгами.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какой метод предназначен для частичного изменения ресурса?",
+      "options": [
+        "GET",
+        "PATCH",
+        "HEAD"
+      ],
+      "answer": 1,
+      "explain": "RESTful API оперирует ресурсами. GET читает, POST обычно создаёт, PUT заменяет, PATCH частично изменяет, DELETE удаляет. HTTP-методы имеют семантику; один и тот же URL может поддерживать разные действия."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни действие по методу: GET read, POST create, PUT replace, PATCH update, DELETE delete; иначе None.",
+      "starter": "def action(method):\n    pass",
+      "solution": "def action(method):\n    return {'GET':'read','POST':'create','PUT':'replace','PATCH':'update','DELETE':'delete'}.get(method)",
+      "tests": [
+        "assert action('PATCH')=='update'",
+        "assert action('GET')=='read'",
+        "assert action('OPTIONS') is None"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

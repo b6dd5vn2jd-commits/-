@@ -1,0 +1,41 @@
+{
+  "id": "tool-performance",
+  "module": "tools",
+  "title": "Измерение производительности",
+  "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 13",
+  "academy": true,
+  "theory": "Сначала измеряй, затем оптимизируй. time.perf_counter измеряет прошедшее время, timeit повторяет небольшие операции. Измерения зависят от среды, поэтому не утверждай скорость по одному запуску.",
+  "example": "# import timeit\n# timeit.timeit('sum(range(100))',number=1000)",
+  "lecture": [
+    {
+      "title": "Рабочий сценарий",
+      "text": "Замерь одну операцию через timeit на компьютере и повтори эксперимент.",
+      "note": "Команды терминала выполняются на компьютере; браузерная практика проверяет Python-логику."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что сделать до оптимизации?",
+      "options": [
+        "Переписать всё на классы",
+        "Измерить исходное поведение",
+        "Удалить тесты"
+      ],
+      "answer": 1,
+      "explain": "Сначала измеряй, затем оптимизируй. time.perf_counter измеряет прошедшее время, timeit повторяет небольшие операции. Измерения зависят от среды, поэтому не утверждай скорость по одному запуску."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни медиану списка измерений; пустой список — None.",
+      "starter": "def median_time(samples):\n    pass",
+      "solution": "from statistics import median\ndef median_time(samples):\n    return median(samples) if samples else None",
+      "tests": [
+        "assert median_time([10,1,2])==2",
+        "assert median_time([1,3])==2 and median_time([]) is None"
+      ],
+      "hint": "Проверь входные данные, контракт и граничный случай.",
+      "explain": "Сравни поведение с требованиями задания."
+    }
+  ]
+}

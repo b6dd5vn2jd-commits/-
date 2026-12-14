@@ -1,0 +1,37 @@
+{
+  "id": "workshop-dice",
+  "module": "workshop",
+  "title": "Разбор записи броска кубиков",
+  "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 18 (идея; собственная реализация PyLearn)",
+  "academy": true,
+  "project": true,
+  "theory": "Запись NdM означает N кубиков с M гранями. Проверяй положительные значения, отделяй разбор от случайной генерации.",
+  "example": "Навыки: Разбор строк, валидация\n1. Определи входные данные и результат.\n2. Напиши независимое ядро.\n3. Проверь обычный и граничный случаи.\n4. Добавь интерфейс самостоятельно.",
+  "lecture": [
+    {
+      "title": "Техническое задание",
+      "text": "Реализуй parse_dice(text) для корректной записи NdM (регистр не важен), верни (N,M).",
+      "note": "Сначала напиши код сам. Автотесты проверяют ядро, а не весь интерфейс."
+    },
+    {
+      "title": "Расширение проекта",
+      "text": "Добавь бросок через внедряемый random.Random и проверку диапазона результата.",
+      "note": "Самостоятельный результат: работающий файл .py, README с примером запуска и минимум три теста. Расширение проверяется вручную."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "code",
+      "prompt": "Реализуй parse_dice(text) для корректной записи NdM (регистр не важен), верни (N,M).",
+      "starter": "def parse_dice(text):\n    pass",
+      "solution": "def parse_dice(text):\n    n,m=map(int,text.lower().split('d'))\n    if n<=0 or m<=0: raise ValueError('positive values required')\n    return n,m",
+      "tests": [
+        "assert parse_dice('2d6')==(2,6)",
+        "assert parse_dice('1D20')==(1,20)",
+        "try: parse_dice('0d6')\nexcept ValueError: pass\nelse: raise AssertionError('invalid count')"
+      ],
+      "hint": "Разбей задачу на небольшие действия. Начни с простого входа.",
+      "explain": "Автотесты проверяют ядро проекта. После решения выполни самостоятельное расширение."
+    }
+  ]
+}

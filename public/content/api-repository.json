@@ -1,0 +1,42 @@
+{
+  "id": "api-repository",
+  "module": "backend",
+  "title": "Слой данных и Repository",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 10",
+  "academy": true,
+  "local": true,
+  "theory": "Repository скрывает детали SQL и предоставляет операции над сущностями. Контракт должен быть одинаковым для реального и тестового хранилища. Состояние разных экземпляров не должно случайно разделяться.",
+  "example": "class MemoryRepo:\n    def __init__(self): self.items={}\n    def get(self,id): return self.items.get(id)",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Сравни интерфейс MemoryRepo с реализацией SQLite и напиши общий тест контракта.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Зачем тестовый MemoryRepo?",
+      "options": [
+        "Гарантировать производительность SQL",
+        "Обойти проверку прав",
+        "Проверять сервис без реальной БД"
+      ],
+      "answer": 2,
+      "explain": "Repository скрывает детали SQL и предоставляет операции над сущностями. Контракт должен быть одинаковым для реального и тестового хранилища. Состояние разных экземпляров не должно случайно разделяться."
+    },
+    {
+      "type": "code",
+      "prompt": "Создай MemoryRepo с put(id,value) и get(id), возвращающим None при отсутствии.",
+      "starter": "class MemoryRepo:\n    pass",
+      "solution": "class MemoryRepo:\n    def __init__(self): self.items={}\n    def put(self,id,value): self.items[id]=value\n    def get(self,id): return self.items.get(id)",
+      "tests": [
+        "r=MemoryRepo(); r.put(1,'A'); assert r.get(1)=='A' and r.get(2) is None",
+        "assert MemoryRepo().get(1) is None"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

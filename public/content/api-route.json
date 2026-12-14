@@ -1,0 +1,42 @@
+{
+  "id": "api-route",
+  "module": "backend",
+  "title": "Первый маршрут GET",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 3",
+  "academy": true,
+  "local": true,
+  "theory": "Декоратор app.get связывает путь и HTTP-метод с функцией. Возвращаемый словарь автоматически превращается в JSON. Внутреннюю функцию можно тестировать без HTTP.",
+  "example": "from fastapi import FastAPI\napp=FastAPI()\n@app.get('/health')\ndef health():\n    return {'status':'ok'}",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Добавь маршрут GET /health в локальный проект; проверь HTTP 200 и JSON.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что связывает @app.get('/health')?",
+      "options": [
+        "Метод GET и URL с функцией",
+        "Таблицу SQL с CSS",
+        "Любой POST с /health"
+      ],
+      "answer": 0,
+      "explain": "Декоратор app.get связывает путь и HTTP-метод с функцией. Возвращаемый словарь автоматически превращается в JSON. Внутреннюю функцию можно тестировать без HTTP."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй health(version), возвращающую {'status':'ok','version':version}.",
+      "starter": "def health(version):\n    pass",
+      "solution": "def health(version):\n    return {'status':'ok','version':version}",
+      "tests": [
+        "assert health('1.0')=={'status':'ok','version':'1.0'}",
+        "assert health('dev')['version']=='dev'"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

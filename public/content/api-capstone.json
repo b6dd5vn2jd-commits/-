@@ -1,0 +1,43 @@
+{
+  "id": "api-capstone",
+  "module": "backend",
+  "title": "Backend-проект: Book API",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 8",
+  "academy": true,
+  "local": true,
+  "theory": "Объедини HTTP-контракт, сервис и хранилище. Сначала определи операции, модели и ошибки, затем реализуй маршруты и интеграционные тесты. Учебный API запускается локально; браузер проверяет доменную часть.",
+  "example": "GET /books\nGET /books/{id}\nPOST /books\nPATCH /books/{id}\nDELETE /books/{id}",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Скачай Book API, запусти тесты, затем самостоятельно добавь поиск, пагинацию, уникальность названия и тесты ошибок.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что лучше всего подтверждает готовность API?",
+      "options": [
+        "Число строк исходного кода",
+        "Только успешный запуск редактора",
+        "Тесты реальных маршрутов и ошибок"
+      ],
+      "answer": 2,
+      "explain": "Объедини HTTP-контракт, сервис и хранилище. Сначала определи операции, модели и ошибки, затем реализуй маршруты и интеграционные тесты. Учебный API запускается локально; браузер проверяет доменную часть."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй BookService: add(title) возвращает возрастающий id начиная с 1, get(id) возвращает название или None, delete(id) возвращает bool.",
+      "starter": "class BookService:\n    pass",
+      "solution": "class BookService:\n    def __init__(self): self.items={}; self.next_id=1\n    def add(self,title):\n        id=self.next_id; self.next_id+=1; self.items[id]=title; return id\n    def get(self,id): return self.items.get(id)\n    def delete(self,id):\n        if id not in self.items: return False\n        del self.items[id]; return True",
+      "tests": [
+        "s=BookService(); a=s.add('A'); b=s.add('B'); assert (a,b,s.get(a))==(1,2,'A')",
+        "s=BookService(); a=s.add('A'); assert s.delete(a) and not s.delete(a) and s.get(a) is None",
+        "s=BookService(); a=s.add('A'); s.delete(a); assert s.add('B')==2"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

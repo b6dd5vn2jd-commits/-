@@ -1,0 +1,43 @@
+{
+  "id": "api-pagination",
+  "module": "backend",
+  "title": "Пагинация и лимиты",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 8",
+  "academy": true,
+  "local": true,
+  "theory": "Пагинация ограничивает объём ответа. offset пропускает строки, limit ограничивает количество. Стабильный порядок необходим, иначе между запросами возможны пропуски и дубли.",
+  "example": "@app.get('/books')\ndef list_books(offset:int=0,limit:int=20): ...",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Добавь ограничения Query(ge=0) и Query(ge=1,le=100) в локальный API.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Зачем фиксировать ORDER BY при пагинации?",
+      "options": [
+        "Чтобы GET стал POST",
+        "Чтобы хранить пароль",
+        "Чтобы страницы имели стабильный порядок"
+      ],
+      "answer": 2,
+      "explain": "Пагинация ограничивает объём ответа. offset пропускает строки, limit ограничивает количество. Стабильный порядок необходим, иначе между запросами возможны пропуски и дубли."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни {'items':items[offset:offset+limit], 'total':len(items)}; offset>=0, 1<=limit<=100, иначе ValueError.",
+      "starter": "def page(items,offset,limit):\n    pass",
+      "solution": "def page(items,offset,limit):\n    if offset<0 or not 1<=limit<=100: raise ValueError('invalid pagination')\n    return {'items':items[offset:offset+limit],'total':len(items)}",
+      "tests": [
+        "assert page([1,2,3],1,1)=={'items':[2],'total':3}",
+        "assert page([],0,10)=={'items':[],'total':0}",
+        "try: page([],0,0)\nexcept ValueError: pass\nelse: raise AssertionError('limit')"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}

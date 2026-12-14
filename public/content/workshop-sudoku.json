@@ -1,0 +1,37 @@
+{
+  "id": "workshop-sudoku",
+  "module": "workshop",
+  "title": "Проверка Sudoku",
+  "source": "Эл Свейгарт · The Big Book of Small Python Projects, проект 73 (идея; собственная реализация PyLearn)",
+  "academy": true,
+  "project": true,
+  "theory": "Правильная завершённая сетка 9×9 должна содержать цифры 1–9 в каждой строке, столбце и блоке 3×3. Проверка не требует решать головоломку.",
+  "example": "Навыки: Множества, матрицы\n1. Определи входные данные и результат.\n2. Напиши независимое ядро.\n3. Проверь обычный и граничный случаи.\n4. Добавь интерфейс самостоятельно.",
+  "lecture": [
+    {
+      "title": "Техническое задание",
+      "text": "Реализуй valid(grid) для сетки 9×9 из целых чисел.",
+      "note": "Сначала напиши код сам. Автотесты проверяют ядро, а не весь интерфейс."
+    },
+    {
+      "title": "Расширение проекта",
+      "text": "Добавь диагностику: указывай первую неправильную строку, колонку или блок.",
+      "note": "Самостоятельный результат: работающий файл .py, README с примером запуска и минимум три теста. Расширение проверяется вручную."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "code",
+      "prompt": "Реализуй valid(grid) для сетки 9×9 из целых чисел.",
+      "starter": "def valid(grid):\n    pass",
+      "solution": "def valid(grid):\n    target=set(range(1,10))\n    return all(set(row)==target for row in grid) and all(set(col)==target for col in zip(*grid)) and all({grid[r+i][c+j] for i in range(3) for j in range(3)}==target for r in range(0,9,3) for c in range(0,9,3))",
+      "tests": [
+        "g=[[(r*3+r//3+c)%9+1 for c in range(9)] for r in range(9)]; assert valid(g)",
+        "assert not valid([list(range(1,10)) for _ in range(9)])",
+        "assert not valid([[0]*9 for _ in range(9)])"
+      ],
+      "hint": "Разбей задачу на небольшие действия. Начни с простого входа.",
+      "explain": "Автотесты проверяют ядро проекта. После решения выполни самостоятельное расширение."
+    }
+  ]
+}

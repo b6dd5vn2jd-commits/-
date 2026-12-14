@@ -1,0 +1,41 @@
+{
+  "id": "tool-venv",
+  "module": "tools",
+  "title": "Виртуальные окружения",
+  "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 2",
+  "academy": true,
+  "theory": "Виртуальное окружение изолирует установленные зависимости проекта от других проектов. Создание venv не устанавливает автоматически библиотеки приложения. На компьютере используй интерпретатор из окружения и python -m pip, чтобы pip соответствовал выбранному Python.",
+  "example": "# Локально:\n# python -m venv .venv\n# .venv/bin/python -m pip install -r requirements.txt",
+  "lecture": [
+    {
+      "title": "Рабочий сценарий",
+      "text": "Создай .venv локально; не добавляй каталог окружения в Git.",
+      "note": "Команды терминала выполняются на компьютере; браузерная практика проверяет Python-логику."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Зачем нужно отдельное venv для каждого проекта?",
+      "options": [
+        "Ускорить все алгоритмы",
+        "Изолировать зависимости",
+        "Заменить Git"
+      ],
+      "answer": 1,
+      "explain": "Виртуальное окружение изолирует установленные зависимости проекта от других проектов. Создание venv не устанавливает автоматически библиотеки приложения. На компьютере используй интерпретатор из окружения и python -m pip, чтобы pip соответствовал выбранному Python."
+    },
+    {
+      "type": "code",
+      "prompt": "Верни команду запуска pip для указанного пути к Python в виде списка аргументов.",
+      "starter": "def pip_command(python,package):\n    pass",
+      "solution": "def pip_command(python,package):\n    return [python,'-m','pip','install',package]",
+      "tests": [
+        "assert pip_command('.venv/bin/python','pytest')==['.venv/bin/python','-m','pip','install','pytest']",
+        "assert pip_command('python','black')[0]=='python'"
+      ],
+      "hint": "Проверь входные данные, контракт и граничный случай.",
+      "explain": "Сравни поведение с требованиями задания."
+    }
+  ]
+}

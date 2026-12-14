@@ -1,0 +1,41 @@
+{
+  "id": "tool-naming",
+  "module": "tools",
+  "title": "Осмысленные имена",
+  "source": "Эл Свейгарт · Beyond the Basic Stuff with Python, гл. 4",
+  "academy": true,
+  "theory": "Имена описывают роль значения: total_minutes яснее x. Не затеняй встроенные имена list, sum, id. Имена функций обычно выражают действие, классов — понятие предметной области.",
+  "example": "def total_minutes(sessions):\n    return sum(sessions)",
+  "lecture": [
+    {
+      "title": "Рабочий сценарий",
+      "text": "Переименуй три неясных имени в своём старом проекте; проверь все ссылки.",
+      "note": "Команды терминала выполняются на компьютере; браузерная практика проверяет Python-логику."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какое имя лучше для суммы в минутах?",
+      "options": [
+        "x7",
+        "total_minutes",
+        "list"
+      ],
+      "answer": 1,
+      "explain": "Имена описывают роль значения: total_minutes яснее x. Не затеняй встроенные имена list, sum, id. Имена функций обычно выражают действие, классов — понятие предметной области."
+    },
+    {
+      "type": "code",
+      "prompt": "Реализуй total_minutes(sessions) для списка длительностей.",
+      "starter": "def total_minutes(sessions):\n    pass",
+      "solution": "def total_minutes(sessions):\n    return sum(sessions)",
+      "tests": [
+        "assert total_minutes([15,20])==35",
+        "assert total_minutes([])==0"
+      ],
+      "hint": "Проверь входные данные, контракт и граничный случай.",
+      "explain": "Сравни поведение с требованиями задания."
+    }
+  ]
+}

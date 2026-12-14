@@ -1,0 +1,41 @@
+{
+  "id": "sql-insert",
+  "module": "database",
+  "title": "INSERT и идентификаторы",
+  "source": "Билл Любанович · FastAPI, гл. 10 и 14 (SQL и SQLite); авторская практика PyLearn",
+  "academy": true,
+  "theory": "INSERT создаёт запись. Явное перечисление столбцов делает контракт понятным. В SQLite INTEGER PRIMARY KEY может автоматически назначаться при вставке.",
+  "example": "db.execute('INSERT INTO books(title,pages,category) VALUES (?,?,?)', ('Web',90,'backend'))",
+  "lecture": [
+    {
+      "title": "Рабочая база",
+      "text": "В автотестах db — настоящее соединение sqlite3 с таблицами books(id, title, pages, category, author_id) и authors(id, name). Данные создаются заново. Для экспериментов используй SQL Lab.",
+      "note": "lastrowid доступен у курсора INSERT."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Какое описание соответствует теме «INSERT и идентификаторы»?",
+      "options": [
+        "INSERT создаёт запись.",
+        "SQL гарантирует порядок строк без ORDER BY.",
+        "Любые SQL-операции автоматически безопасны независимо от параметров."
+      ],
+      "answer": 0,
+      "explain": "INSERT создаёт запись. Явное перечисление столбцов делает контракт понятным. В SQLite INTEGER PRIMARY KEY может автоматически назначаться при вставке."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши add_book(db,title,pages), добавляющую книгу категории general; верни id новой записи.",
+      "starter": "def add_book(db,title,pages):\n    pass",
+      "solution": "def add_book(db,title,pages):\n    cur=db.execute('INSERT INTO books(title,pages,category) VALUES (?,?,?)',(title,pages,'general'))\n    return cur.lastrowid",
+      "tests": [
+        "import sqlite3\ndef setup(extra=False):\n    con=sqlite3.connect(':memory:')\n    con.executescript('CREATE TABLE authors(id INTEGER PRIMARY KEY,name TEXT); CREATE TABLE books(id INTEGER PRIMARY KEY,title TEXT,pages INTEGER,category TEXT,author_id INTEGER REFERENCES authors(id));')\n    con.executemany('INSERT INTO authors VALUES(?,?)',[(1,'Ada'),(2,'Lin')])\n    con.executemany('INSERT INTO books VALUES(?,?,?,?,?)',[(1,'Linux',150,'general',1),(2,'HTTP',250,'backend',None)] if extra else [(1,'Python',320,'general',1),(2,'SQL',250,'backend',2),(3,'API',160,'backend',2),(4,'Git',100,'general',None)])\n    con.commit()\n    return con\ndb=setup()\nnew=add_book(db,'Web',90)\nassert db.execute('SELECT title,pages,category FROM books WHERE id=?',(new,)).fetchone()==('Web',90,'general')",
+        "new=add_book(db,'X',1)\nassert isinstance(new,int) and db.execute('SELECT COUNT(*) FROM books').fetchone()==(6,)"
+      ],
+      "hint": "lastrowid доступен у курсора INSERT.",
+      "explain": "Проверка выполняет запросы на реальном SQLite."
+    }
+  ]
+}

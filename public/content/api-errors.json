@@ -1,0 +1,43 @@
+{
+  "id": "api-errors",
+  "module": "backend",
+  "title": "HTTPException и доменные ошибки",
+  "source": "Билл Любанович · FastAPI: Modern Python Web Development, гл. 8",
+  "academy": true,
+  "local": true,
+  "theory": "Доменные исключения описывают нарушение правил. HTTP-слой отображает их на коды ответа, не раскрывая внутренний traceback клиенту. HTTPException прерывает обработку маршрута.",
+  "example": "if item is None:\n    raise HTTPException(status_code=404,detail='Book not found')",
+  "lecture": [
+    {
+      "title": "Локальная лаборатория",
+      "text": "Проверь 404 в локальном API и не публикуй внутренние исключения.",
+      "note": "Пример выше иллюстрирует серверную часть и может требовать контекста проекта. В браузере проверяется независимая Python-логика; настоящий FastAPI запускай на компьютере."
+    }
+  ],
+  "tasks": [
+    {
+      "type": "quiz",
+      "question": "Что не нужно возвращать клиенту при внутренней ошибке?",
+      "options": [
+        "Полный traceback и секреты",
+        "Безопасное сообщение об ошибке",
+        "HTTP-статус"
+      ],
+      "answer": 0,
+      "explain": "Доменные исключения описывают нарушение правил. HTTP-слой отображает их на коды ответа, не раскрывая внутренний traceback клиенту. HTTPException прерывает обработку маршрута."
+    },
+    {
+      "type": "code",
+      "prompt": "Напиши map_error(kind): 'missing' → (404,'not found'), 'duplicate' → (409,'conflict'), остальное → (500,'internal error').",
+      "starter": "def map_error(kind):\n    pass",
+      "solution": "def map_error(kind):\n    return {'missing':(404,'not found'),'duplicate':(409,'conflict')}.get(kind,(500,'internal error'))",
+      "tests": [
+        "assert map_error('missing')==(404,'not found')",
+        "assert map_error('duplicate')==(409,'conflict')",
+        "assert map_error('secret')==(500,'internal error')"
+      ],
+      "hint": "Сначала реализуй независимую функцию и проверь её контракт.",
+      "explain": "Это проверка Python-логики; серверный сценарий выполняется отдельно."
+    }
+  ]
+}
