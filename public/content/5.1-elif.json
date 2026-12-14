@@ -28,7 +28,8 @@
         "assert grade(70)=='B'",
         "assert grade(69)=='C'"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def grade(n):\n    if n >= 90:\n        return \"A\"\n    elif n >= 70:\n        return \"B\"\n    return \"C\""
     }
   ]
 }

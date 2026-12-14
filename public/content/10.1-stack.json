@@ -29,7 +29,8 @@
         "assert balanced('(') is False",
         "assert balanced('') is True"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def balanced(s):\n    depth = 0\n    for char in s:\n        if char == \"(\":\n            depth += 1\n        elif char == \")\":\n            depth -= 1\n            if depth < 0:\n                return False\n    return depth == 0"
     }
   ]
 }

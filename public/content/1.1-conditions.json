@@ -31,7 +31,8 @@
         "assert is_adult(17) is False",
         "assert is_adult(80) is True"
       ],
-      "hint": "Сравни age >= 18."
+      "hint": "Сравни age >= 18.",
+      "solution": "def is_adult(age):\n    return age >= 18"
     },
     {
       "type": "predict",

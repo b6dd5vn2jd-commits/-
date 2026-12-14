@@ -37,7 +37,8 @@
         "assert bounds([3,1,7])==(1,7)",
         "assert bounds([4])==(4,4)"
       ],
-      "hint": "Используй min и max."
+      "hint": "Используй min и max.",
+      "solution": "def bounds(items):\n    return min(items), max(items)"
     }
   ]
 }

@@ -27,7 +27,8 @@
         "assert scaled(3,4)==12",
         "assert scaled(-2,3)==-6"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def scaled(x,factor):\n    return x * factor"
     }
   ]
 }

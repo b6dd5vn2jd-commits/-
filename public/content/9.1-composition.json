@@ -24,9 +24,10 @@
       "prompt": "Вызови start() у атрибута engine объекта car.",
       "starter": "def start_car(car):\n    pass",
       "tests": [
-        "assert start_car(type('C',(),{'engine':type('E',(),{'start':lambda self:'go'})()})())=='go"
+        "assert start_car(type('C',(),{'engine':type('E',(),{'start':lambda self:'go'})()})())=='go'"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def start_car(car):\n    return car.engine.start()"
     }
   ]
 }

@@ -27,7 +27,8 @@
         "assert by_length(['bb','a','cc'])==['a','bb','cc']",
         "assert by_length([])==[]"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def by_length(words):\n    return sorted(words, key=len)"
     }
   ]
 }

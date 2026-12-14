@@ -26,7 +26,8 @@
       "tests": [
         "assert negate(lambda x:x+1)(3)==-4"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def negate(f):\n    def wrapped(*args, **kwargs):\n        return -f(*args, **kwargs)\n    return wrapped"
     }
   ]
 }

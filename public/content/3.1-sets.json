@@ -37,7 +37,8 @@
         "assert common([1,2],[2,3])=={2}",
         "assert common([], [1])==set()"
       ],
-      "hint": "Преобразуй списки в set."
+      "hint": "Преобразуй списки в set.",
+      "solution": "def common(a,b):\n    return set(a) & set(b)"
     }
   ]
 }

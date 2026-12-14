@@ -27,7 +27,8 @@
         "assert normalize(' a  b ')=='a b'",
         "assert normalize('')==''"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def normalize(s):\n    return \" \".join(s.split())"
     }
   ]
 }

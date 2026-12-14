@@ -38,7 +38,8 @@
         "assert safe_int('x') is None",
         "assert safe_int('-3')==-3"
       ],
-      "hint": "Используй try и except ValueError."
+      "hint": "Используй try и except ValueError.",
+      "solution": "def safe_int(s):\n    try:\n        return int(s)\n    except ValueError:\n        return None"
     }
   ]
 }

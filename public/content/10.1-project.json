@@ -28,7 +28,8 @@
         "assert word_counts('  ')=={}",
         "assert word_counts('a, a')=={'a,':1,'a':1}"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def word_counts(text):\n    result = {}\n    for word in text.lower().split():\n        result[word] = result.get(word, 0) + 1\n    return result"
     }
   ]
 }

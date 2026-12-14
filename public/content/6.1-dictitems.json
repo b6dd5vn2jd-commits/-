@@ -27,7 +27,8 @@
         "assert positives({'a':0,'b':2})=={'b':2}",
         "assert positives({})=={}"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def positives(d):\n    return {k: v for k, v in d.items() if v > 0}"
     }
   ]
 }

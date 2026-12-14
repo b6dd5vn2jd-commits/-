@@ -27,7 +27,8 @@
         "assert first([4,5])==4",
         "assert first([]) is None"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def first(items):\n    return next(iter(items), None)"
     }
   ]
 }

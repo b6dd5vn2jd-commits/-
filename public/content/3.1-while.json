@@ -38,7 +38,8 @@
         "assert digits(123)==3",
         "assert digits(1000)==4"
       ],
-      "hint": "Дели на 10 через //, пока число не станет нулём."
+      "hint": "Дели на 10 через //, пока число не станет нулём.",
+      "solution": "def digits(n):\n    n = abs(n)\n    count = 1\n    while n >= 10:\n        n //= 10\n        count += 1\n    return count"
     }
   ]
 }

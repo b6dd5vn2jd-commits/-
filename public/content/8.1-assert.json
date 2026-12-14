@@ -28,7 +28,8 @@
         "assert is_sorted([2,1]) is False",
         "assert is_sorted([]) is True"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def is_sorted(items):\n    return all(a <= b for a, b in zip(items, items[1:]))"
     }
   ]
 }

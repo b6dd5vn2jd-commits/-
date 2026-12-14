@@ -27,7 +27,8 @@
         "assert line_count('a\\nb\\n')==2",
         "assert line_count('')==0"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def line_count(text):\n    return len(text.splitlines())"
     }
   ]
 }

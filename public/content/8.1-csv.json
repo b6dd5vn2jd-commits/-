@@ -27,7 +27,8 @@
         "assert fields('a,\"b,c\"')==['a','b,c']",
         "assert fields('a,b')==['a','b']"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def fields(line):\n    import csv\n    return next(csv.reader([line]))"
     }
   ]
 }

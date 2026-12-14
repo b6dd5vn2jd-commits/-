@@ -27,7 +27,8 @@
         "assert rotate_left([1,2,3])==[2,3,1]",
         "assert rotate_left([])==[]"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def rotate_left(items):\n    return items[1:] + items[:1]"
     }
   ]
 }

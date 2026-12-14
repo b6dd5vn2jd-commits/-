@@ -27,7 +27,8 @@
         "assert divide(6,2)==3",
         "assert divide(1,0) is None"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def divide(a,b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None"
     }
   ]
 }

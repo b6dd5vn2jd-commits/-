@@ -37,7 +37,8 @@
         "assert even_squares([1,2,-4,3])==[4,16]",
         "assert even_squares([])==[]"
       ],
-      "hint": "Добавь if x % 2 == 0."
+      "hint": "Добавь if x % 2 == 0.",
+      "solution": "def even_squares(items):\n    return [x*x for x in items if x % 2 == 0]"
     }
   ]
 }

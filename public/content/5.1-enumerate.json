@@ -27,7 +27,8 @@
         "assert positions([2,1,2],2)==[0,2]",
         "assert positions([],1)==[]"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def positions(items,target):\n    return [i for i, item in enumerate(items) if item == target]"
     }
   ]
 }

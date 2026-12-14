@@ -17,7 +17,8 @@
       "tests": [
         "assert positive_sum([-2,3,0,4])==7",
         "assert positive_sum([])==0"
-      ]
+      ],
+      "solution": "def positive_sum(items):\n    return sum(x for x in items if x > 0)"
     },
     {
       "type": "code",
@@ -26,7 +27,8 @@
       "tests": [
         "assert count_chars('aba')=={'a':2,'b':1}",
         "assert count_chars('')=={}"
-      ]
+      ],
+      "solution": "def count_chars(s):\n    result = {}\n    for char in s:\n        result[char] = result.get(char, 0) + 1\n    return result"
     }
   ],
   "module": "4.1"

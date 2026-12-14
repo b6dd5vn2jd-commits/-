@@ -27,7 +27,8 @@
         "assert list(squares(4))==[0,1,4,9]",
         "assert list(squares(0))==[]"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def squares(n):\n    for i in range(n):\n        yield i * i"
     }
   ]
 }

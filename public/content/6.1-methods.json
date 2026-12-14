@@ -27,7 +27,8 @@
         "assert clean(' HI ')=='hi'",
         "assert clean('')==''"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def clean(s):\n    return s.strip().lower()"
     }
   ]
 }

@@ -26,7 +26,8 @@
       "tests": [
         "assert describe(type('A',(),{'describe':lambda self:'ok'})())=='ok'"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def describe(obj):\n    return obj.describe()"
     }
   ]
 }

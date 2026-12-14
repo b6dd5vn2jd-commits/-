@@ -38,7 +38,8 @@
         "assert square(3) == 9",
         "assert square(-2) == 4"
       ],
-      "hint": "Используй n * n."
+      "hint": "Используй n * n.",
+      "solution": "def square(n):\n    return n * n"
     },
     {
       "type": "predict",

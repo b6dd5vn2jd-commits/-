@@ -27,7 +27,8 @@
         "assert factorial(0)==1",
         "assert factorial(5)==120"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)"
     }
   ]
 }

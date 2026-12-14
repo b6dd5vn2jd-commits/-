@@ -28,7 +28,8 @@
         "assert nonnegative(4)==4",
         "assert exec('try:\\n nonnegative(-1)\\nexcept ValueError:\\n pass\\nelse:\\n raise AssertionError()') is None"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def nonnegative(n):\n    if n < 0:\n        raise ValueError(\"negative\")\n    return n"
     }
   ]
 }

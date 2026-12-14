@@ -27,7 +27,8 @@
         "assert pair_sums([1,2],[3])==[4]",
         "assert pair_sums([],[])==[]"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def pair_sums(a,b):\n    return [x + y for x, y in zip(a, b)]"
     }
   ]
 }

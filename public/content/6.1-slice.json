@@ -27,7 +27,8 @@
         "assert reverse_copy([1,2])==[2,1]",
         "assert reverse_copy([])==[]"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def reverse_copy(items):\n    return items[::-1]"
     }
   ]
 }

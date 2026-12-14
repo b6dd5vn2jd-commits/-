@@ -31,7 +31,8 @@
         "assert double_all([])==[]",
         "a=[3]; assert double_all(a)==[6] and a==[3]"
       ],
-      "hint": "Создай новый список и добавляй x*2."
+      "hint": "Создай новый список и добавляй x*2.",
+      "solution": "def double_all(items):\n    return [x * 2 for x in items]"
     },
     {
       "type": "predict",

@@ -27,7 +27,8 @@
         "assert truth_count([0,1,'', 'x',None])==2",
         "assert truth_count([])==0"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def truth_count(items):\n    return sum(bool(x) for x in items)"
     }
   ]
 }

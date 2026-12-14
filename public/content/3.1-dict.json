@@ -37,7 +37,8 @@
         "assert frequencies(['a','b','a'])=={'a':2,'b':1}",
         "assert frequencies([])=={}"
       ],
-      "hint": "Используй get(item, 0)."
+      "hint": "Используй get(item, 0).",
+      "solution": "def frequencies(items):\n    result = {}\n    for item in items:\n        result[item] = result.get(item, 0) + 1\n    return result"
     }
   ]
 }

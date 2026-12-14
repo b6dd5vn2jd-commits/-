@@ -27,7 +27,8 @@
         "assert make_box(3)=={'value':3}",
         "assert make_box(None)=={'value':None}"
       ],
-      "hint": "Проверь обычный случай и границы входных данных."
+      "hint": "Проверь обычный случай и границы входных данных.",
+      "solution": "def make_box(x):\n    return {\"value\": x}"
     }
   ]
 }

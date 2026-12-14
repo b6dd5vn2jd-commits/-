@@ -17,7 +17,8 @@
       "tests": [
         "assert totals([('food',12),('food',8),('travel',5)])=={'food':20,'travel':5}",
         "assert totals([])=={}"
-      ]
+      ],
+      "solution": "def totals(expenses):\n    result = {}\n    for category, amount in expenses:\n        result[category] = result.get(category, 0) + amount\n    return result"
     },
     {
       "type": "code",
@@ -27,7 +28,8 @@
         "assert over_budget([('b',8),('a',9),('c',5)],5)==['a','b']",
         "assert over_budget([('a',3),('a',3)],5)==['a']",
         "assert over_budget([],0)==[]"
-      ]
+      ],
+      "solution": "def over_budget(expenses, limit):\n    result = {}\n    for category, amount in expenses:\n        result[category] = result.get(category, 0) + amount\n    return sorted(k for k, v in result.items() if v > limit)"
     }
   ],
   "module": "4.1"
